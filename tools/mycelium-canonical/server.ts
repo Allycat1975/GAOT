@@ -200,7 +200,9 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
 
     if (req.method === "GET" && url.pathname === "/v1/health") {
-      send(res, 200, { status: "HEALTHY", checkedAt: now().toISOString(), version: VERSION });
+      // `live`/`observedAt` is the shape `MyceliumHealthPort` declares and the
+      // one GAOT's read client validates; anything else reads as offline.
+      send(res, 200, { status: "live", observedAt: now().toISOString(), version: VERSION });
       return;
     }
     if (req.method !== "POST" || url.pathname !== "/v1/commands/work-unit/create") {
@@ -281,6 +283,9 @@ async function selfCheck(): Promise<void> {
   try {
     const health = await fetch(`${base}/v1/health`);
     assert(health.status === 200, "health answers 200");
+    const healthBody = (await health.json()) as { status: string; observedAt: string };
+    assert(healthBody.status === "live", "health reports live");
+    assert(!Number.isNaN(Date.parse(healthBody.observedAt)), "health carries an observedAt timestamp");
 
     assert((await call(packet)).status === 401, "no service token is refused");
     assert(
