@@ -4,9 +4,11 @@
  *
  * GAOT must never mint the receipt that proves a work unit was accepted, so this
  * runs as its own process on its own port (default 127.0.0.1:3200) rather than
- * inside the console. It implements exactly the one command GAOT's governed
- * client calls, `POST /v1/commands/work-unit/create`, plus `/v1/health` — the
- * two routes the A1–A10 rehearsal probe and the handoff proofs need.
+ * inside the console. It implements the one command GAOT's governed client
+ * calls, `POST /v1/commands/work-unit/create`, the company projection read
+ * `GET /v1/companies/:id`, the acknowledgement read
+ * `GET /v1/commands/receipts/:id`, and `/v1/health` — the routes the A1–A10
+ * rehearsal probe and the handoff proofs need.
  *
  * What it is not: a policy engine. It refuses a packet it cannot dispatch by
  * name and records the acknowledgement it issued; it never infers approval from
@@ -16,9 +18,15 @@
  *   node_modules/.bin/tsx tools/mycelium-canonical/server.ts --self-check
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { appendFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { createRequire } from "node:module";
+
+// `tools/` carries no node_modules of its own, so borrow the driver the
+// `@paperclipai/db` package already resolves and uses (`postgres.js`).
+const requireFromDb = createRequire(new URL("../../packages/db/package.json", import.meta.url));
+const postgres = requireFromDb("postgres");
 
 const SERVICE = "mycelium-canonical";
 const VERSION = "1.0.0";
@@ -45,6 +53,9 @@ function envOrThrow(name: string): string {
   if (!value) throw new Error(`${name} must be set.`);
   return value;
 }
+
+const bearerToken = (req: IncomingMessage): string | undefined =>
+  req.headers.authorization?.replace(/^Bearer\s+/i, "").trim() || undefined;
 
 function tokenMatches(actual: string | undefined, expected: string): boolean {
   if (!actual) return false;
@@ -91,6 +102,7 @@ const str = (value: unknown): string | undefined =>
 class CommandLedger {
   private readonly byIdempotencyKey = new Map<string, StoredCommand>();
   private readonly byCorrelation = new Map<string, string>();
+  private readonly byCommandId = new Map<string, Receipt>();
 
   constructor(private readonly file: string) {
     if (!existsSync(file)) return;
@@ -109,6 +121,10 @@ class CommandLedger {
     return this.byCorrelation.has(correlationId);
   }
 
+  findReceipt(commandId: string): Receipt | undefined {
+    return this.byCommandId.get(commandId);
+  }
+
   record(idempotencyKey: string, command: StoredCommand): void {
     appendFileSync(
       this.file,
@@ -121,12 +137,15 @@ class CommandLedger {
   private remember(idempotencyKey: string, command: StoredCommand): void {
     this.byIdempotencyKey.set(idempotencyKey, command);
     this.byCorrelation.set(command.correlationId, idempotencyKey);
+    this.byCommandId.set(command.receipt.commandId, command.receipt);
   }
 }
 
 export interface CanonicalServiceOptions {
   serviceToken: string;
   stateDirectory: string;
+  /** Where the company projection is read from. Absent: reads answer 503. */
+  databaseUrl?: string;
   now?: () => Date;
 }
 
@@ -137,6 +156,64 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
   const now = options.now ?? (() => new Date());
   mkdirSync(options.stateDirectory, { recursive: true, mode: 0o700 });
   const ledger = new CommandLedger(path.join(options.stateDirectory, "receipts.jsonl"));
+  // Lazy by nature: postgres.js connects on the first query, so a database that
+  // is down is a 503 on the read, not a crash at boot.
+  const sql = options.databaseUrl
+    ? postgres(options.databaseUrl, { max: 2, connect_timeout: 2, onnotice: () => {} })
+    : undefined;
+
+  const COMPANY_STATUS: Record<string, string> = {
+    active: "ACTIVE",
+    paused: "PAUSED",
+    suspended: "SUSPENDED",
+    archived: "ARCHIVED",
+  };
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  async function readCompany(companyId: string): Promise<{ status: number; payload: unknown }> {
+    if (!sql) return { status: 503, payload: { error: "canonical_state_unavailable" } };
+    if (!UUID.test(companyId)) {
+      return { status: 404, payload: { error: "canonical_company_not_found" } };
+    }
+    let rows: Array<{ id: string; name: string; status: string; updated_at: Date }>;
+    try {
+      rows = await sql`select id, name, status, updated_at
+        from public.companies where id = ${companyId}::uuid limit 1`;
+    } catch {
+      // A database that is down or unmigrated is unavailable, never "not found".
+      return { status: 503, payload: { error: "canonical_state_unavailable" } };
+    }
+    const row = rows[0];
+    if (!row) return { status: 404, payload: { error: "canonical_company_not_found" } };
+    const status = COMPANY_STATUS[row.status.toLowerCase()];
+    if (!status) {
+      // A status the client's union cannot carry is not silently reshaped.
+      return { status: 503, payload: { error: "canonical_company_status_unsupported" } };
+    }
+    const updatedAt = new Date(row.updated_at);
+    const observedAt = updatedAt.toISOString();
+    return {
+      status: 200,
+      payload: {
+        canonicalId: row.id,
+        // shortcut: the row's own revision clock stands in for a canonical
+        // version column; replace it when lifecycle tables exist.
+        canonicalVersion: Math.floor(updatedAt.getTime() / 1000),
+        sourceHash: createHash("sha256")
+          .update(`${row.id}|${row.name}|${row.status}|${observedAt}`)
+          .digest("hex"),
+        observedAt,
+        name: row.name,
+        status,
+      },
+    };
+  }
+
+  function readReceipt(receiptId: string): { status: number; payload: unknown } {
+    const receipt = ledger.findReceipt(receiptId);
+    if (!receipt) return { status: 404, payload: { error: "canonical_receipt_not_found" } };
+    return { status: 200, payload: receipt };
+  }
 
   /** One immutable command. Everything below refuses before a row is written. */
   function createWorkUnit(body: Record<string, unknown>): { status: number; payload: unknown } {
@@ -205,12 +282,16 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
       send(res, 200, { status: "live", observedAt: now().toISOString(), version: VERSION });
       return;
     }
-    if (req.method !== "POST" || url.pathname !== "/v1/commands/work-unit/create") {
+    const companyRoute = req.method === "GET" ? /^\/v1\/companies\/([^/]+)$/.exec(url.pathname) : null;
+    const receiptRoute = req.method === "GET" ? /^\/v1\/commands\/receipts\/([^/]+)$/.exec(url.pathname) : null;
+
+    if (!companyRoute && !receiptRoute
+      && (req.method !== "POST" || url.pathname !== "/v1/commands/work-unit/create")) {
       send(res, 404, { error: "canonical_command_route_missing" });
       return;
     }
 
-    const serviceToken = req.headers.authorization?.replace(/^Bearer\s+/i, "").trim();
+    const serviceToken = bearerToken(req);
     if (!serviceToken) {
       send(res, 401, { error: "service_token_required" });
       return;
@@ -219,6 +300,16 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
       send(res, 403, { error: "service_token_invalid" });
       return;
     }
+    if (companyRoute || receiptRoute) {
+      // A read carries the service token only: GAOT's read client sends no actor
+      // token, and serving a projection is not an authority decision.
+      const outcome = receiptRoute
+        ? readReceipt(decodeURIComponent(receiptRoute[1]))
+        : await readCompany(decodeURIComponent((companyRoute as RegExpExecArray)[1]));
+      send(res, outcome.status, outcome.payload);
+      return;
+    }
+
     // The actor's own token, passed through by GAOT; the canonical service is
     // the only thing that decides whether that actor may dispatch.
     if (!str(req.headers["x-supabase-access-token"])) {
@@ -240,6 +331,7 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
     send(res, outcome.status, outcome.payload);
   });
 
+  server.on("close", () => void sql?.end({ timeout: 5 }));
   return { server, createWorkUnit };
 }
 
@@ -332,6 +424,24 @@ async function selfCheck(): Promise<void> {
       "the refusal names the mismatch",
     );
 
+    const withToken = { authorization: `Bearer ${token}` };
+    const stored = await fetch(`${base}/v1/commands/receipts/${receipt.commandId}`, { headers: withToken });
+    assert(stored.status === 200, "a receipt is readable by its command id");
+    assert(((await stored.json()) as Receipt).commandId === receipt.commandId, "the receipt keeps its command id");
+    assert(
+      (await fetch(`${base}/v1/commands/receipts/unknown-command`, { headers: withToken })).status === 404,
+      "an unknown receipt is not found",
+    );
+    assert(
+      (await fetch(`${base}/v1/commands/receipts/${receipt.commandId}`)).status === 401,
+      "a receipt read needs the service token",
+    );
+
+    // No databaseUrl here: the read must say unavailable, never "no companies".
+    const company = `${base}/v1/companies/11111111-1111-4111-8111-111111111111`;
+    assert((await fetch(company, { headers: withToken })).status === 503, "a company read without a database is 503");
+    assert((await fetch(company)).status === 401, "a company read needs the service token");
+
     console.log("self-check: ok");
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -352,7 +462,11 @@ if (invokedDirectly) {
       process.env.MYCELIUM_CANONICAL_STATE?.trim() ||
       path.join(process.env.HOME ?? ".", ".mycelium-canonical");
 
-    const { server } = createMyceliumCanonicalService({ serviceToken, stateDirectory });
+    const { server } = createMyceliumCanonicalService({
+      serviceToken,
+      stateDirectory,
+      databaseUrl: process.env.DATABASE_URL?.trim(),
+    });
     server.listen(port, "127.0.0.1", () => {
       console.log(
         JSON.stringify({ service: SERVICE, version: VERSION, listening: `127.0.0.1:${port}`, stateDirectory }),
