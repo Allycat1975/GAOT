@@ -1,0 +1,12 @@
+{
+  "extends": "../server/tsconfig.json",
+  "include": [
+    "../server/src/types/**/*.d.ts",
+    "../server/src/routes/mycelium-work-unit-handoff.ts",
+    "../server/src/mycelium/work-unit-handoff-client.ts",
+    "../server/src/mycelium/work-unit-handoff-receipts.ts",
+    "../server/src/routes/console-demotion.ts",
+    "../server/src/__tests__/mycelium-work-unit-handoff.test.ts",
+    "../server/src/__tests__/console-demotion-routes.test.ts"
+  ]
+}
