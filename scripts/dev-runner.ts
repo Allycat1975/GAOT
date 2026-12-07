@@ -196,7 +196,7 @@ if (tailscaleAuth || bindMode) {
     delete env.PAPERCLIP_BIND_HOST;
   }
   if (effectiveBind === "loopback" && !tailscaleAuth) {
-    delete env.PAPERCLIP_DEPLOYMENT_MODE;
+    env.PAPERCLIP_DEPLOYMENT_MODE = "local_trusted";
     delete env.PAPERCLIP_DEPLOYMENT_EXPOSURE;
     delete env.PAPERCLIP_AUTH_BASE_URL_MODE;
     console.log("[paperclip] dev mode: local_trusted (bind=loopback)");
@@ -211,7 +211,7 @@ if (tailscaleAuth || bindMode) {
 } else {
   delete env.PAPERCLIP_BIND;
   delete env.PAPERCLIP_BIND_HOST;
-  delete env.PAPERCLIP_DEPLOYMENT_MODE;
+  env.PAPERCLIP_DEPLOYMENT_MODE = "local_trusted";
   delete env.PAPERCLIP_DEPLOYMENT_EXPOSURE;
   delete env.PAPERCLIP_AUTH_BASE_URL_MODE;
   console.log("[paperclip] dev mode: local_trusted (default)");

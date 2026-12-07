@@ -10649,6 +10649,7 @@ export function issueRoutes(
       const product = existingRunAttachmentProduct
         ? await workProductsSvc.update(
             existingRunAttachmentProduct.id,
+            issue.id,
             createInput,
           )
         : await workProductsSvc.createForIssue(
@@ -11044,7 +11045,7 @@ export function issueRoutes(
         }
       }
       const sourceTrust = await sourceTrustForActorWrite(issue, actor);
-      const product = await workProductsSvc.update(id, {
+      const product = await workProductsSvc.update(id, existing.issueId, {
         ...patch,
         ...(sourceTrust ? { sourceTrust } : {}),
       });
@@ -11108,7 +11109,7 @@ export function issueRoutes(
     if (!(await assertAgentIssueMutationAllowed(req, res, issue))) return;
     if (!(await assertDeliverableMutationAllowedByRunContext(req, res, issue)))
       return;
-    const removed = await workProductsSvc.remove(id);
+    const removed = await workProductsSvc.remove(id, existing.issueId);
     if (!removed) {
       res.status(404).json({ error: "Work product not found" });
       return;

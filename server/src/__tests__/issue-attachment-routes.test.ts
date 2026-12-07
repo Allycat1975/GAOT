@@ -837,6 +837,7 @@ describe("issue attachment routes", () => {
     expect(res.status).toBe(200);
     expect(mockWorkProductService.update).toHaveBeenCalledWith(
       "work-product-1",
+      issue.id,
       expect.objectContaining({
         metadata: {
           attachmentId: "22222222-2222-4222-8222-222222222222",

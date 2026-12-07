@@ -101,6 +101,7 @@ if (tailscaleAuth) {
   env.HOST = "0.0.0.0";
   console.log("[paperclip] dev mode: authenticated/private (tailscale-friendly) on 0.0.0.0");
 } else {
+  env.PAPERCLIP_DEPLOYMENT_MODE = "local_trusted";
   console.log("[paperclip] dev mode: local_trusted (default)");
 }
 
