@@ -270,14 +270,15 @@ export function workProductService(
       return row ? toIssueWorkProduct(row) : null;
     },
 
-    update: async (id: string, patch: Partial<typeof issueWorkProducts.$inferInsert>) => {
+    update: async (id: string, issueId: string, patch: Partial<typeof issueWorkProducts.$inferInsert>) => {
       const row = await db.transaction(async (tx) => {
         const existing = await tx
           .select()
           .from(issueWorkProducts)
-          .where(eq(issueWorkProducts.id, id))
+          .where(and(eq(issueWorkProducts.id, id), eq(issueWorkProducts.issueId, issueId)))
           .then((rows) => rows[0] ?? null);
         if (!existing) return null;
+        if (existing.issueId !== issueId) throw new Error("Binding mismatch");
 
         if (patch.isPrimary === true) {
           await tx
@@ -295,7 +296,7 @@ export function workProductService(
         return await tx
           .update(issueWorkProducts)
           .set({ ...patch, updatedAt: new Date() })
-          .where(eq(issueWorkProducts.id, id))
+          .where(and(eq(issueWorkProducts.id, id), eq(issueWorkProducts.issueId, issueId)))
           .returning()
           .then((rows) => rows[0] ?? null);
       });
@@ -348,12 +349,13 @@ export function workProductService(
       });
     },
 
-    remove: async (id: string) => {
-      const row = await db
-        .delete(issueWorkProducts)
-        .where(eq(issueWorkProducts.id, id))
-        .returning()
-        .then((rows) => rows[0] ?? null);
+    remove: async (id: string, issueId: string) => {
+      const row = await db.transaction(async (tx) => {
+        const existing = await tx.select().from(issueWorkProducts).where(eq(issueWorkProducts.id, id)).then(r => r[0] ?? null);
+        if (!existing) return null;
+        if (existing.issueId !== issueId) throw new Error("Binding mismatch");
+        return await tx.delete(issueWorkProducts).where(eq(issueWorkProducts.id, id)).returning().then(r => r[0] ?? null);
+      });
       return row ? toIssueWorkProduct(row) : null;
     },
   };
