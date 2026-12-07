@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Approval } from "@paperclipai/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { accessApi } from "../api/access";
 import { ApiError } from "../api/client";
 import { inboxDismissalsApi } from "../api/inboxDismissals";
-import { approvalsApi } from "../api/approvals";
 import { authApi } from "../api/auth";
 import { dashboardApi } from "../api/dashboard";
 import { heartbeatsApi } from "../api/heartbeats";
@@ -29,6 +29,7 @@ const INBOX_ISSUE_STATUSES = "backlog,todo,in_progress,in_review,blocked,done";
 const INBOX_BADGE_ISSUE_LIMIT = 500;
 const INBOX_BADGE_HEARTBEAT_RUN_LIMIT = 200;
 const INBOX_BADGE_HOT_PATH_STALE_MS = 30_000;
+const NO_APPROVALS: Approval[] = [];
 
 export function useDismissedInboxAlerts() {
   const [dismissed, setDismissed] = useState<Set<string>>(loadDismissedInboxAlerts);
@@ -186,11 +187,9 @@ export function useInboxBadge(companyId: string | null | undefined) {
     queryFn: () => authApi.getSession(),
   });
 
-  const { data: approvals = [] } = useQuery({
-    queryKey: queryKeys.approvals.list(companyId!),
-    queryFn: () => approvalsApi.list(companyId!),
-    enabled: !!companyId,
-  });
+  // The approvals list route is demoted (server/src/routes/console-demotion.ts), so the
+  // badge counts none of them rather than polling a 404 from every route.
+  const approvals = NO_APPROVALS;
 
   const { data: joinRequests = [] } = useQuery({
     queryKey: queryKeys.access.joinRequests(companyId!),
