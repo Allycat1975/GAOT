@@ -4,11 +4,12 @@
  *
  * GAOT must never mint the receipt that proves a work unit was accepted, so this
  * runs as its own process on its own port (default 127.0.0.1:3200) rather than
- * inside the console. It implements the one command GAOT's governed client
- * calls, `POST /v1/commands/work-unit/create`, the company projection read
+ * inside the console. It implements the commands GAOT's governed client and the
+ * Guardian's own acts need — `POST /v1/commands/work-unit/create`,
+ * `POST /v1/commands/verdict/create` (accept or refuse a run's result) and
+ * `POST /v1/commands/company/create` — the company projection read
  * `GET /v1/companies/:id`, the acknowledgement read
- * `GET /v1/commands/receipts/:id`, and `/v1/health` — the routes the A1–A10
- * rehearsal probe and the handoff proofs need.
+ * `GET /v1/commands/receipts/:id`, and `/v1/health`.
  *
  * What it is not: a policy engine. It refuses a packet it cannot dispatch by
  * name and records the acknowledgement it issued; it never infers approval from
@@ -41,12 +42,23 @@ interface Receipt {
   acceptedAt: string;
   canonicalVersion: number;
   correlationId?: string;
+  /** The state a command without a correlation id wrote, so the receipt names it. */
+  verdictId?: string;
+  companyId?: string;
 }
 
 interface StoredCommand {
   receipt: Receipt;
-  correlationId: string;
+  correlationId?: string;
 }
+
+type Outcome = { status: number; payload: unknown };
+
+/** The two decisions a Guardian may give, and the approval status each records. */
+const VERDICT_STATUS: Record<string, string> = { accepted: "approved", refused: "rejected" };
+/** Projection kinds a canonical run and work unit are bound under, as GAOT writes them. */
+const RUN_KINDS = ["run", "heartbeat_run", "heartbeat-run"];
+const WORK_UNIT_KINDS = ["issue", "work_unit", "work-unit"];
 
 function envOrThrow(name: string): string {
   const value = process.env[name]?.trim();
@@ -108,7 +120,11 @@ class CommandLedger {
     if (!existsSync(file)) return;
     for (const line of readFileSync(file, "utf8").split("\n")) {
       if (!line.trim()) continue;
-      const entry = JSON.parse(line) as { idempotencyKey: string } & StoredCommand;
+      const entry = JSON.parse(line) as { idempotencyKey?: string } & StoredCommand;
+      if (!entry.idempotencyKey) {
+        this.byCommandId.set(entry.receipt.commandId, entry.receipt);
+        continue;
+      }
       this.remember(entry.idempotencyKey, entry);
     }
   }
@@ -134,9 +150,15 @@ class CommandLedger {
     this.remember(idempotencyKey, command);
   }
 
+  /** A command that carries no idempotency key: the receipt is the whole record. */
+  recordReceipt(receipt: Receipt): void {
+    appendFileSync(this.file, `${JSON.stringify({ receipt })}\n`, { mode: 0o600 });
+    this.byCommandId.set(receipt.commandId, receipt);
+  }
+
   private remember(idempotencyKey: string, command: StoredCommand): void {
     this.byIdempotencyKey.set(idempotencyKey, command);
-    this.byCorrelation.set(command.correlationId, idempotencyKey);
+    if (command.correlationId) this.byCorrelation.set(command.correlationId, idempotencyKey);
     this.byCommandId.set(command.receipt.commandId, command.receipt);
   }
 }
@@ -273,6 +295,112 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
     return { status: 201, payload: receipt };
   }
 
+  /**
+   * A Guardian verdict on a run's result. Canonical state is the approvals row
+   * the console's demoted "accept a result" screen used to write; the run and
+   * unit are known only through the projection bindings GAOT maintains.
+   */
+  async function createVerdict(body: Record<string, unknown>): Promise<Outcome> {
+    const companyId = str(body.companyId);
+    const runId = str(body.runId);
+    const workUnitId = str(body.workUnitId);
+    const decision = str(body.decision);
+    const actor = str(body.actor);
+    const note = body.note === undefined || body.note === null
+      ? undefined
+      : typeof body.note === "string"
+        ? body.note
+        : null;
+
+    if (!companyId || !runId || !workUnitId || note === null) {
+      return { status: 400, payload: { error: "invalid_command" } };
+    }
+    if (!decision || !VERDICT_STATUS[decision]) {
+      return { status: 422, payload: { error: "verdict_decision_invalid" } };
+    }
+    if (!actor) return { status: 400, payload: { error: "verdict_actor_required" } };
+    if (!UUID.test(companyId)) return { status: 404, payload: { error: "canonical_company_not_found" } };
+    if (!sql) return { status: 503, payload: { error: "canonical_state_unavailable" } };
+
+    const acceptedAt = now();
+    let verdictId: string;
+    try {
+      const company = await sql`select 1 from public.companies where id = ${companyId}::uuid limit 1`;
+      if (!company[0]) return { status: 404, payload: { error: "canonical_company_not_found" } };
+      const bindings = await sql`select canonical_id, projection_kind from public.genesis_projection_bindings
+        where company_id = ${companyId}::uuid and canonical_id in (${runId}, ${workUnitId})`;
+      const isKnown = (id: string, kinds: string[]): boolean =>
+        bindings.some(
+          (row: { canonical_id: string; projection_kind: string }) =>
+            row.canonical_id === id && kinds.includes(row.projection_kind),
+        );
+      if (!isKnown(workUnitId, WORK_UNIT_KINDS)) {
+        return { status: 422, payload: { error: "verdict_work_unit_unknown" } };
+      }
+      if (!isKnown(runId, RUN_KINDS)) return { status: 422, payload: { error: "verdict_run_unknown" } };
+
+      // The actor and the note go in verbatim: a verdict names who decided and why.
+      const rows = await sql`insert into public.approvals
+          (company_id, type, status, payload, decision_note, decided_by_user_id, decided_at)
+        values (${companyId}::uuid, 'guardian_verdict', ${VERDICT_STATUS[decision]},
+          ${sql.json({ decision, runId, workUnitId })}, ${note ?? null}, ${actor}, ${acceptedAt})
+        returning id`;
+      verdictId = rows[0].id as string;
+    } catch {
+      return { status: 503, payload: { error: "canonical_state_unavailable" } };
+    }
+
+    const receipt: Receipt = {
+      commandId: randomUUID(),
+      acceptedAt: acceptedAt.toISOString(),
+      canonicalVersion: CANONICAL_VERSION,
+      verdictId,
+    };
+    // shortcut: no idempotency key, so a repeated verdict writes a second row;
+    // add one when GAOT starts retrying verdicts.
+    ledger.recordReceipt(receipt);
+    return { status: 201, payload: { receiptId: receipt.commandId, verdictId, acceptedAt: receipt.acceptedAt } };
+  }
+
+  /** A company is a row in `public.companies`; its prefix is unique by index. */
+  async function createCompany(body: Record<string, unknown>): Promise<Outcome> {
+    const name = str(body.name)?.trim();
+    const issuePrefix = str(body.issuePrefix)?.trim();
+    const actor = str(body.actor);
+
+    if (!name) return { status: 400, payload: { error: "company_name_required" } };
+    if (!issuePrefix) return { status: 400, payload: { error: "company_issue_prefix_required" } };
+    if (!actor) return { status: 400, payload: { error: "company_actor_required" } };
+    if (!sql) return { status: 503, payload: { error: "canonical_state_unavailable" } };
+
+    let companyId: string;
+    let storedPrefix: string;
+    try {
+      const rows = await sql`insert into public.companies (name, issue_prefix)
+        values (${name}, ${issuePrefix}) returning id, issue_prefix`;
+      companyId = rows[0].id as string;
+      storedPrefix = rows[0].issue_prefix as string;
+    } catch (error) {
+      // 23505 is the unique index on issue_prefix; anything else is the store.
+      if ((error as { code?: string }).code === "23505") {
+        return { status: 409, payload: { error: "company_issue_prefix_taken" } };
+      }
+      return { status: 503, payload: { error: "canonical_state_unavailable" } };
+    }
+
+    const receipt: Receipt = {
+      commandId: randomUUID(),
+      acceptedAt: now().toISOString(),
+      canonicalVersion: CANONICAL_VERSION,
+      companyId,
+    };
+    ledger.recordReceipt(receipt);
+    return {
+      status: 201,
+      payload: { receiptId: receipt.commandId, companyId, issuePrefix: storedPrefix },
+    };
+  }
+
   const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
 
@@ -284,9 +412,14 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
     }
     const companyRoute = req.method === "GET" ? /^\/v1\/companies\/([^/]+)$/.exec(url.pathname) : null;
     const receiptRoute = req.method === "GET" ? /^\/v1\/commands\/receipts\/([^/]+)$/.exec(url.pathname) : null;
+    const commands: Record<string, (body: Record<string, unknown>) => Outcome | Promise<Outcome>> = {
+      "/v1/commands/work-unit/create": createWorkUnit,
+      "/v1/commands/verdict/create": createVerdict,
+      "/v1/commands/company/create": createCompany,
+    };
+    const handler = req.method === "POST" ? commands[url.pathname] : undefined;
 
-    if (!companyRoute && !receiptRoute
-      && (req.method !== "POST" || url.pathname !== "/v1/commands/work-unit/create")) {
+    if (!companyRoute && !receiptRoute && !handler) {
       send(res, 404, { error: "canonical_command_route_missing" });
       return;
     }
@@ -309,6 +442,11 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
       send(res, outcome.status, outcome.payload);
       return;
     }
+    // Not a read, so a command: the gate above already refused an unknown one.
+    if (!handler) {
+      send(res, 404, { error: "canonical_command_route_missing" });
+      return;
+    }
 
     // The actor's own token, passed through by GAOT; the canonical service is
     // the only thing that decides whether that actor may dispatch.
@@ -327,7 +465,7 @@ export function createMyceliumCanonicalService(options: CanonicalServiceOptions)
       return;
     }
 
-    const outcome = createWorkUnit(body);
+    const outcome = await handler(body);
     send(res, outcome.status, outcome.payload);
   });
 
@@ -441,6 +579,46 @@ async function selfCheck(): Promise<void> {
     const company = `${base}/v1/companies/11111111-1111-4111-8111-111111111111`;
     assert((await fetch(company, { headers: withToken })).status === 503, "a company read without a database is 503");
     assert((await fetch(company)).status === 401, "a company read needs the service token");
+
+    // The two commands refuse before they reach a store they do not have.
+    const command = (route: string, body: unknown) =>
+      fetch(`${base}/v1/commands/${route}/create`, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...auth },
+        body: JSON.stringify(body),
+      });
+    const verdict = {
+      companyId: "11111111-1111-4111-8111-111111111111",
+      runId: "run-1",
+      workUnitId: "wu-1",
+      actor: "guardian-1",
+    };
+    const badDecision = await command("verdict", { ...verdict, decision: "maybe" });
+    assert(badDecision.status === 422, "a verdict decision outside the two is refused");
+    assert(
+      ((await badDecision.json()) as { error: string }).error === "verdict_decision_invalid",
+      "the refusal names the decision",
+    );
+    const noActor = await command("verdict", { ...verdict, decision: "accepted", actor: "  " });
+    assert(noActor.status === 400, "a verdict without an actor is refused");
+    assert(
+      ((await noActor.json()) as { error: string }).error === "verdict_actor_required",
+      "the refusal names the actor",
+    );
+    const noStore = await command("verdict", { ...verdict, decision: "accepted" });
+    assert(noStore.status === 503, "a verdict without a store is unavailable, not accepted");
+
+    assert((await command("company", { name: "  ", issuePrefix: "X", actor: "guardian-1" })).status === 400,
+      "a company without a name is refused");
+    assert((await command("company", { name: "Acme", issuePrefix: "", actor: "guardian-1" })).status === 400,
+      "a company without a prefix is refused");
+    assert((await command("company", { name: "Acme", issuePrefix: "ACME" })).status === 400,
+      "a company without an actor is refused");
+    assert((await command("company", { name: "Acme", issuePrefix: "ACME", actor: "guardian-1" })).status === 503,
+      "a company without a store is unavailable, not created");
+    assert((await command("verdict", {})).status === 400, "an empty verdict body is refused");
+    assert((await fetch(`${base}/v1/commands/nothing/create`, { method: "POST" })).status === 404,
+      "an unknown command route is 404");
 
     console.log("self-check: ok");
   } finally {
