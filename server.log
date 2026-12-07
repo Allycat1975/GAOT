@@ -1,0 +1,46 @@
+{"level":30,"time":1795439515142,"pid":2712672,"hostname":"server1.node1.forest.digital","msg":"Using external PostgreSQL via DATABASE_URL/config"}
+{"level":30,"time":1795439515224,"pid":2712672,"hostname":"server1.node1.forest.digital","proxyForwardingEnabled":false,"reason":"no_proxy_allowlist_local_trusted_loopback_only","deploymentMode":"local_trusted","msg":"Setup-token login confidential transport startup assessment"}
+{"level":30,"time":1795439515285,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-job-coordinator","msg":"plugin job coordinator started — listening to lifecycle events"}
+{"level":30,"time":1795439515285,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-job-scheduler","tickIntervalMs":30000,"maxConcurrentJobs":10,"msg":"plugin job scheduler started"}
+{"level":30,"time":1795439515287,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-tool-dispatcher","msg":"initializing plugin tool dispatcher"}
+{"level":30,"time":1795439515287,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-dev-watcher","resolvesInstalledPlugins":true,"msg":"plugin-dev-watcher: initialized"}
+{"level":30,"time":1795439515301,"pid":2712672,"hostname":"server1.node1.forest.digital","msg":"Server listener bound on 127.0.0.1:3100; startup recovery in progress"}
+{"level":30,"time":1795439515344,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-tool-dispatcher","readyPlugins":0,"registeredTools":0,"msg":"loaded tools from ready plugins"}
+{"level":30,"time":1795439515344,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-tool-dispatcher","totalTools":0,"msg":"plugin tool dispatcher initialized"}
+{"level":30,"time":1795439515345,"pid":2712672,"hostname":"server1.node1.forest.digital","pluginKey":"paperclip.kubernetes-sandbox-provider","pluginPath":"/app/packages/plugins/sandbox-providers/kubernetes","msg":"bundled plugin bundle not present; skipping auto-install"}
+{"level":30,"time":1795439515345,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-loader","msg":"plugin-loader: loading all ready plugins"}
+{"level":30,"time":1795439515370,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-loader","msg":"plugin-loader: no ready plugins to load"}
+{"level":30,"time":1795439515401,"pid":2712672,"hostname":"server1.node1.forest.digital","state":"disarmed","cutoff":null,"msg":"worktree run-execution cutoff state"}
+{"level":30,"time":1795439515447,"pid":2712672,"hostname":"server1.node1.forest.digital","reaped":0,"runIds":[],"msg":"startup reap of orphaned heartbeat runs complete"}
+{"level":50,"time":1795439515531,"pid":2712672,"hostname":"server1.node1.forest.digital","err":{"type":"ConsoleAuthorityRemoved","message":"ConsoleAuthorityRemoved: heartbeat scheduler tick is retired and may not run. PRD §3.1 invariant 5 — Heartbeat processing cannot dispatch Mycelium work. The console may not mint runs on a timer; every run must trace to a confirmed Mycelium WorkUnit claimed by the harness (§7.1, §3.1 invariant 9).","stack":"ConsoleAuthorityRemoved: ConsoleAuthorityRemoved: heartbeat scheduler tick is retired and may not run. PRD §3.1 invariant 5 — Heartbeat processing cannot dispatch Mycelium work. The console may not mint runs on a timer; every run must trace to a confirmed Mycelium WorkUnit claimed by the harness (§7.1, §3.1 invariant 9).\n    at consoleAuthorityRemoved (/home/hermes/gaot/server/src/console-authority-removed.ts:66:10)\n    at startRunMintingTimer (/home/hermes/gaot/server/src/console-scheduler-guard.ts:49:9)\n    at startRunMintingSchedulerInterval (/home/hermes/gaot/server/src/index.ts:1244:7)\n    at startServerWithDatabaseTeardown (/home/hermes/gaot/server/src/index.ts:1707:5)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async startServer (/home/hermes/gaot/server/src/index.ts:190:12)","code":"console_authority_removed","surface":"heartbeat scheduler tick","invariant":"5","name":"ConsoleAuthorityRemoved"},"msg":"heartbeat scheduler tick NOT registered — the console may not mint runs (PRD §3.1 invariant 5)"}
+
+[36m██████╗  █████╗ ██████╗ ███████╗██████╗  ██████╗██╗     ██╗██████╗ [0m
+[36m██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██║     ██║██╔══██╗[0m
+[36m██████╔╝███████║██████╔╝█████╗  ██████╔╝██║     ██║     ██║██████╔╝[0m
+[36m██╔═══╝ ██╔══██║██╔═══╝ ██╔══╝  ██╔══██╗██║     ██║     ██║██╔═══╝ [0m
+[36m██║     ██║  ██║██║     ███████╗██║  ██║╚██████╗███████╗██║██║     [0m
+[36m╚═╝     ╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚═╝╚═╝     [0m
+[34m  ───────────────────────────────────────────────────────[0m
+[2mMode            [0m [33mexternal-postgres[0m  |  [35mstatic-ui[0m
+[2mDeploy          [0m local_trusted (private)
+[2mBind            [0m loopback [2m(127.0.0.1)[0m
+[2mAuth            [0m [32mready[0m
+[2mServer          [0m 3100
+[2mAPI             [0m http://127.0.0.1:3100/api [2m(health: http://127.0.0.1:3100/api/health)[0m
+[2mUI              [0m http://127.0.0.1:3100
+[2mDatabase        [0m postgresql://paperclip:***@127.0.0.1:5432/lex_corpus
+[2mMigrations      [0m already applied
+[2mAgent JWT       [0m [33mmissing (run `npx paperclipai onboard`)[0m
+[2mHeartbeat       [0m enabled [2m(30000ms)[0m
+[2mDB Backup       [0m enabled [2m(every 60m, keep 7d)[0m
+[2mBackup Dir      [0m /home/hermes/.paperclip/instances/default/data/backups
+[2mConfig          [0m /home/hermes/.paperclip/instances/default/config.json
+[33m  ───────────────────────────────────────────────────────[0m
+[34m  ───────────────────────────────────────────────────────[0m
+
+{"level":30,"time":1795439515536,"pid":2712672,"hostname":"server1.node1.forest.digital","intervalMinutes":60,"retentionSource":"instance-settings-db","backupDir":"/home/hermes/.paperclip/instances/default/data/backups","msg":"Automatic database backups enabled"}
+{"level":30,"time":1795439515536,"pid":2712672,"hostname":"server1.node1.forest.digital","msg":"Server startup recovery complete on 127.0.0.1:3100"}
+{"level":30,"time":1795439576425,"pid":2712672,"hostname":"server1.node1.forest.digital","req":{"id":3,"method":"GET","url":"/assets/index-BQSRkLxP.js","params":{},"headers":{"host":"127.0.0.1:3100","user-agent":"curl/8.5.0","accept":"*/*"},"remoteAddress":"127.0.0.1","remotePort":38930},"res":{"statusCode":200,"headers":{"x-powered-by":"Express","accept-ranges":"bytes","cache-control":"public, max-age=31536000, immutable","last-modified":"Mon, 23 Nov 2026 13:02:00 GMT","etag":"W/\"5ac73d-1a2087fc228\"","content-type":"text/javascript; charset=utf-8","content-length":5949245}},"responseTime":13,"msg":"GET /index-BQSRkLxP.js 200"}
+{"level":30,"time":1795439638421,"pid":2712672,"hostname":"server1.node1.forest.digital","signal":"SIGTERM","drain":{"interrupted":0,"interruptedRunIds":[],"retryRunIds":[],"restartSuspendedRunIds":[]},"msg":"graceful heartbeat run drain complete"}
+{"level":30,"time":1795439638422,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-job-scheduler","activeJobCount":0,"msg":"plugin job scheduler stopped"}
+{"level":30,"time":1795439638422,"pid":2712672,"hostname":"server1.node1.forest.digital","service":"plugin-job-coordinator","msg":"plugin job coordinator stopped"}

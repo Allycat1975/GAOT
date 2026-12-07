@@ -1,0 +1,5019 @@
+{
+  "stamp": "2026-12-06_13-04-43",
+  "commit": "1795a2d0b",
+  "branch": "genesis/mycelium-surface",
+  "prefix": "",
+  "baseUrl": "http://127.0.0.1:3197",
+  "totals": {
+    "routes": 86,
+    "rendered": 86,
+    "stuckLoading": 0,
+    "blank": 0,
+    "errorPages": 52,
+    "failed": 0,
+    "consoleErrorRoutes": 83,
+    "pageErrorRoutes": 0,
+    "apiErrorRoutes": 83,
+    "buttonsFound": 367,
+    "buttonsClicked": 356,
+    "buttonsErrored": 45,
+    "buttonsOsDialog": 0,
+    "buttonsNoEffect": 6,
+    "buttonsNotPresent": 11
+  },
+  "routes": [
+    {
+      "path": "/",
+      "slug": "root",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Dashboard • E2E Test Company • Paperclip",
+      "heading": "DASHBOARD",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 615,
+      "counts": {
+        "buttons": 9,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/root.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Create one here",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/dashboard",
+      "slug": "dashboard",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/dashboard",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 505,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/dashboard.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/dashboard/live",
+      "slug": "dashboard-live",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/dashboard/live",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 422,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/dashboard-live.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/mycelium",
+      "slug": "mycelium",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/mycelium",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 386,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/mycelium.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/timeline",
+      "slug": "timeline",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/timeline",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 480,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/timeline.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/companies",
+      "slug": "companies",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/companies",
+      "title": "Organizations • E2E Test Company • Paperclip",
+      "heading": "ORGANIZATIONS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 519,
+      "counts": {
+        "buttons": 8,
+        "roleButtons": 1,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/companies.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Organization",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "E2E Test Company active 0 agents 1 task $0.00Unlimited budget Created 13d ago",
+          "occurrence": 0,
+          "result": "no-effect",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/org",
+      "slug": "org",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/org",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 380,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/org.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/agents/all",
+      "slug": "agents-all",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/all",
+      "title": "Agents • E2E Test Company • Paperclip",
+      "heading": "AGENTS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 500,
+      "counts": {
+        "buttons": 13,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/agents-all.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All",
+          "occurrence": 0,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "Active",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Paused",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Error",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "List view",
+          "occurrence": 0,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "Org chart view",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Agent",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Agent",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/agents/new",
+      "slug": "agents-new",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/new",
+      "title": "New agent • Agents • E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 516,
+      "counts": {
+        "buttons": 8,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 1,
+        "dialogs": 1
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/agents-new.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Cancel",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Close",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/projects",
+      "slug": "projects",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/projects",
+      "title": "Projects • E2E Test Company • Paperclip",
+      "heading": "PROJECTS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 470,
+      "counts": {
+        "buttons": 8,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/projects.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sort: Name",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Add Project",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Add Project",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/workspaces",
+      "slug": "workspaces",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 490,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/workspaces.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/issues",
+      "slug": "issues",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Tasks • E2E Test Company • Paperclip",
+      "heading": "TASKS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 511,
+      "counts": {
+        "buttons": 14,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/issues.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "List view",
+          "occurrence": 0,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "Board view",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Disable parent-child nesting",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Columns",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Filter",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sort",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Group",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Change status (current: Done)",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/search",
+      "slug": "search",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/search",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 334,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/search.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/routines",
+      "slug": "routines",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/routines",
+      "title": "Routines • E2E Test Company • Paperclip",
+      "heading": "ROUTINES",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 550,
+      "counts": {
+        "buttons": 10,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/routines.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Create routine",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sort",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Group",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New folder",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/cases",
+      "slug": "cases",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 484,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/cases.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/status",
+      "slug": "status",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 507,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/status.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/review-queue",
+      "slug": "review-queue",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 474,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/review-queue.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/learnings",
+      "slug": "learnings",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 493,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/learnings.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/pipelines",
+      "slug": "pipelines",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 471,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/pipelines.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/goals",
+      "slug": "goals",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/goals",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 343,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/goals.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/artifacts",
+      "slug": "artifacts",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/artifacts",
+      "title": "Artifacts • E2E Test Company • Paperclip",
+      "heading": "ARTIFACTS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 473,
+      "counts": {
+        "buttons": 12,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/artifacts.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Group artifacts (currently Task)",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All",
+          "occurrence": 0,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "Images",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Videos",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Documents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Text",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Files",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/approvals/pending",
+      "slug": "approvals-pending",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/approvals/pending",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 385,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/approvals-pending.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/approvals/all",
+      "slug": "approvals-all",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/approvals/all",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 388,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/approvals-all.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/activity",
+      "slug": "activity",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity",
+      "title": "Audit • E2E Test Company • Paperclip",
+      "heading": "AUDIT",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 507,
+      "counts": {
+        "buttons": 14,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 2,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/activity.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Runs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Costs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Budgets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Timeline",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 1,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "Agent Actions",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All responsible users",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All actions",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All entities",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/activity/runs",
+      "slug": "activity-runs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/activity/runs",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 389,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/activity-runs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/activity/costs",
+      "slug": "activity-costs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/activity/costs",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 426,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/activity-costs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/activity/budgets",
+      "slug": "activity-budgets",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/activity/budgets",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 473,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/activity-budgets.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/activity/timeline",
+      "slug": "activity-timeline",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/activity/timeline",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 410,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/activity-timeline.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/decisions",
+      "slug": "decisions",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/decisions",
+      "title": "Decisions • E2E Test Company • Paperclip",
+      "heading": "DECISIONS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 469,
+      "counts": {
+        "buttons": 16,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/decisions.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Filter",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Group",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sort",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "All",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Today",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Yesterday",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Last 7 days",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "This month",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Custom",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "DECIDED",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "EXPIRED",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps",
+      "slug": "apps",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 331,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/byo",
+      "slug": "apps-byo",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/byo",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 354,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-byo.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/connect",
+      "slug": "apps-connect",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/connect",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 393,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-connect.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/review",
+      "slug": "apps-review",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/review",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 372,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-review.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/gateways",
+      "slug": "apps-gateways",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/gateways",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 482,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-gateways.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/advanced",
+      "slug": "apps-advanced",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/advanced",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 488,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-advanced.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/skills/studio",
+      "slug": "skills-studio",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/skills/studio",
+      "title": "Studio • Skills • E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 495,
+      "counts": {
+        "buttons": 13,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/skills-studio.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Select skill",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Create a new skill",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings",
+      "slug": "company-settings",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 488,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/members",
+      "slug": "company-settings-members",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/members",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 372,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-members.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/instance/profile",
+      "slug": "company-settings-instance-profile",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/profile",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 384,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-profile.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/instance/environments",
+      "slug": "company-settings-instance-environments",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/environments",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 495,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-environments.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/instance/experimental",
+      "slug": "company-settings-instance-experimental",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/experimental",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 400,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-experimental.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/instance/plugins",
+      "slug": "company-settings-instance-plugins",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/plugins",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 374,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-plugins.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/instance/adapters",
+      "slug": "company-settings-instance-adapters",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/adapters",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 515,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-adapters.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/secrets",
+      "slug": "company-settings-secrets",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/secrets",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 396,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-secrets.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/export",
+      "slug": "company-export",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/export",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 381,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-export.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/board-chat",
+      "slug": "board-chat",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/board-chat",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 374,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/board-chat.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/instance/access",
+      "slug": "company-settings-instance-access",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/access",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 353,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-access.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/onboarding",
+      "slug": "onboarding",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/onboarding",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "What is the name of your organization?",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 261,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 0,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/onboarding.png",
+      "buttons": [
+        {
+          "name": "Continue",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/status-cards",
+      "slug": "status-cards",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 480,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/status-cards.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ]
+    },
+    {
+      "path": "/tasks",
+      "slug": "tasks",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 485,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/tasks.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/audit",
+      "slug": "audit",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity?mode=agents",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 509,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/audit.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/runs",
+      "slug": "runs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/runs",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 512,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/runs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/costs",
+      "slug": "costs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/costs",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 484,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/costs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/budgets",
+      "slug": "budgets",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/budgets",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 484,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/budgets.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/browse",
+      "slug": "apps-browse",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/browse",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 379,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-browse.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/connections",
+      "slug": "apps-connections",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/connections",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 436,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-connections.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/vercel-connect",
+      "slug": "apps-vercel-connect",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/vercel-connect",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 527,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-vercel-connect.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/attention",
+      "slug": "apps-attention",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/attention",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 546,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-attention.png",
+      "buttons": [
+        {
+          "name": "Select organization",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/chat/connect",
+      "slug": "apps-chat-connect",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/chat/connect",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 405,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-chat-connect.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/advanced/gateways",
+      "slug": "apps-advanced-gateways",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/advanced/gateways",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 522,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-advanced-gateways.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/advanced/profiles/new",
+      "slug": "apps-advanced-profiles-new",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/advanced/profiles/new",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 509,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-advanced-profiles-new.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/advanced/audit",
+      "slug": "apps-advanced-audit",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/advanced/audit",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 389,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-advanced-audit.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/apps/advanced/run-your-own",
+      "slug": "apps-advanced-run-your-own",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/apps/advanced/run-your-own",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 530,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/apps-advanced-run-your-own.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "path": "/company/settings/environments",
+      "slug": "company-settings-environments",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/environments",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 492,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-environments.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/cloud-upstream",
+      "slug": "company-settings-cloud-upstream",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/cloud-upstream",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 398,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-cloud-upstream.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/access",
+      "slug": "company-settings-access",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/access",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 375,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-access.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/invites",
+      "slug": "company-settings-invites",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/invites",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 408,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-invites.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/import",
+      "slug": "company-import",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/import",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 462,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-import.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/tools",
+      "slug": "company-settings-tools",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/tools",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 596,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-tools.png",
+      "buttons": []
+    },
+    {
+      "path": "/tools",
+      "slug": "tools",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/tools",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 399,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/tools.png",
+      "buttons": []
+    },
+    {
+      "path": "/settings",
+      "slug": "settings",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 477,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/settings.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/instance",
+      "slug": "company-settings-instance",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 387,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/instance/general",
+      "slug": "company-settings-instance-general",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/general",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 507,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-general.png",
+      "buttons": []
+    },
+    {
+      "path": "/company/settings/instance/heartbeats",
+      "slug": "company-settings-instance-heartbeats",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/company/settings/instance/heartbeats",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 399,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/company-settings-instance-heartbeats.png",
+      "buttons": []
+    },
+    {
+      "path": "/skills/studio/new",
+      "slug": "skills-studio-new",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/skills/studio/new",
+      "title": "New skill • Studio • Skills • E2E Test Company • Paperclip",
+      "heading": "Create a new skill",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 476,
+      "counts": {
+        "buttons": 23,
+        "roleButtons": 0,
+        "links": 18,
+        "inputs": 6,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/skills-studio-new.png",
+      "buttons": []
+    },
+    {
+      "path": "/skills",
+      "slug": "skills",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/skills",
+      "title": "Skills • E2E Test Company • Paperclip",
+      "heading": "SKILLS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 613,
+      "counts": {
+        "buttons": 9,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/skills.png",
+      "buttons": []
+    },
+    {
+      "path": "/issues/all",
+      "slug": "issues-all",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 513,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/issues-all.png",
+      "buttons": []
+    },
+    {
+      "path": "/issues/active",
+      "slug": "issues-active",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 467,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/issues-active.png",
+      "buttons": []
+    },
+    {
+      "path": "/issues/backlog",
+      "slug": "issues-backlog",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 490,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/issues-backlog.png",
+      "buttons": []
+    },
+    {
+      "path": "/issues/done",
+      "slug": "issues-done",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 487,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/issues-done.png",
+      "buttons": []
+    },
+    {
+      "path": "/issues/recent",
+      "slug": "issues-recent",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 475,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/issues-recent.png",
+      "buttons": []
+    },
+    {
+      "path": "/agents",
+      "slug": "agents",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/all",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 476,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/agents.png",
+      "buttons": []
+    },
+    {
+      "path": "/inbox/mine",
+      "slug": "inbox-mine",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/inbox/mine",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 502,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/inbox-mine.png",
+      "buttons": []
+    },
+    {
+      "path": "/inbox/requests",
+      "slug": "inbox-requests",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/inbox/requests",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 416,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/inbox-requests.png",
+      "buttons": []
+    },
+    {
+      "path": "/design-guide",
+      "slug": "design-guide",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/design-guide",
+      "title": "Not Found • E2E Test Company • Paperclip",
+      "heading": "NOT FOUND",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": true,
+      "settleMs": 488,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/design-guide.png",
+      "buttons": []
+    },
+    {
+      "path": "/instance/settings/adapters",
+      "slug": "instance-settings-adapters",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/adapters",
+      "title": "Adapters • Settings • E2E Test Company • E2E Test Company • Paperclip",
+      "heading": "Adapters",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 525,
+      "counts": {
+        "buttons": 18,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-04-43/shots/instance-settings-adapters.png",
+      "buttons": []
+    }
+  ]
+}

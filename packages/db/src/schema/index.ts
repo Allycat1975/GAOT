@@ -46,6 +46,9 @@ export { issuePlanDecompositions } from "./issue_plan_decompositions.js";
 export { issueRecoveryActions } from "./issue_recovery_actions.js";
 export { issueReferenceMentions } from "./issue_reference_mentions.js";
 export { externalObjects } from "./external_objects.js";
+export { genesisProjectionBindings } from "./genesis_projection_bindings.js";
+export { genesisCommandReceipts } from "./genesis_command_receipts.js";
+export { myceliumCapabilityRegistryVersions, myceliumObservations } from "./mycelium_observations.js";
 export { externalObjectMentions } from "./external_object_mentions.js";
 export { connectionEventDeliveries } from "./connection_event_deliveries.js";
 export {

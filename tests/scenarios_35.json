@@ -1,0 +1,256 @@
+{
+  "$schema_note": "GAOT 35-scenario suite (GAOT-P01..P35) extracted from the scenario runner.",
+  "source": "/home/hermes/gaot-scen/gaot_scenarios.py",
+  "source_sha256": "4b15fbf8bc4d76cf72172e771f6e879263eac678303eafa8a8d6b325c52058c1",
+  "runner": "/home/hermes/gaot-scen/gaot_scenarios.py  (python3 gaot_scenarios.py [P01 P14 ...])",
+  "base_url_env": "GAOT_BASE (default http://127.0.0.1:8022), GAOT_LIVE (default http://127.0.0.1:8021)",
+  "generated": "2026-11-23T14:32:23+00:00",
+  "count": 35,
+  "scenarios": [
+    {
+      "id": "P01",
+      "title": "Live instance answers and reports a resolved schema",
+      "group": "identity + scope",
+      "function": "p01",
+      "code": "def p01():\n    r = client.get(f\"{LIVE}/health\")\n    need(r.status_code == 200, f\"live health {r.status_code}\")\n    body = r.json()\n    need(body.get(\"status\") == \"ok\", f\"status={body.get('status')}\")\n    need(body.get(\"schema\", {}).get(\"state\") == \"resolved\", f\"schema={body.get('schema')}\")"
+    },
+    {
+      "id": "P02",
+      "title": "No bearer credential is refused, not defaulted",
+      "group": "identity + scope",
+      "function": "p02",
+      "code": "def p02():\n    r = client.get(\"/tenant-access/me\")\n    need(r.status_code == 401, f\"expected 401, got {r.status_code}\")\n    need(detail(r).get(\"error\") == \"absent_principal\", f\"detail={detail(r)}\")"
+    },
+    {
+      "id": "P03",
+      "title": "Identity alone is not scope: bearer without tenant headers is refused",
+      "group": "identity + scope",
+      "function": "p03",
+      "code": "def p03():\n    r = client.get(\"/tenant-access/me\", headers=F[\"owner_bearer\"])\n    need(r.status_code == 422, f\"expected 422, got {r.status_code}\")"
+    },
+    {
+      "id": "P04",
+      "title": "Scoped identity resolves to the header's tenant and that role",
+      "group": "identity + scope",
+      "function": "p04",
+      "code": "def p04():\n    r = client.get(\"/tenant-access/me\", headers=ALPHA)\n    need(r.status_code == 200, f\"got {r.status_code} {detail(r)}\")\n    need(r.json()[\"company_id\"] == F[\"alpha_id\"], f\"company_id={r.json()['company_id']}\")\n    need(r.json()[\"role\"] == \"owner\", f\"role={r.json()['role']}\")"
+    },
+    {
+      "id": "P05",
+      "title": "Another person's bearer may not spend this tenant session",
+      "group": "identity + scope",
+      "function": "p05",
+      "code": "def p05():\n    headers = {**F[\"outsider_bearer\"], \"x-tenant-id\": F[\"alpha_id\"],\n               \"x-tenant-session\": ALPHA[\"x-tenant-session\"]}\n    r = client.get(\"/operations/state\", headers=headers)\n    need(r.status_code == 401, f\"expected 401, got {r.status_code}\")\n    need(detail(r).get(\"error\") == \"TENANT_SESSION_PRINCIPAL_MISMATCH\", f\"detail={detail(r)}\")"
+    },
+    {
+      "id": "P06",
+      "title": "A tenant id and a session from different tenants do not compose",
+      "group": "identity + scope",
+      "function": "p06",
+      "code": "def p06():\n    headers = {**F[\"owner_bearer\"], \"x-tenant-id\": F[\"alpha_id\"],\n               \"x-tenant-session\": BETA[\"x-tenant-session\"]}\n    r = client.get(\"/operations/state\", headers=headers)\n    need(r.status_code == 401, f\"expected 401, got {r.status_code}\")"
+    },
+    {
+      "id": "P07",
+      "title": "Opening an operations session creates one conversation and state shows it",
+      "group": "operations core",
+      "function": "p07",
+      "code": "def p07():\n    r = client.post(\"/operations/session\", headers=ALPHA)\n    need(r.status_code == 200, f\"got {r.status_code} {detail(r)}\")\n    S[\"conversation_id\"] = r.json()[\"conversation_id\"]\n    state = client.get(\"/operations/state\", headers=ALPHA)\n    need(state.status_code == 200, f\"state {state.status_code}\")\n    need(state.json()[\"conversation_id\"] == S[\"conversation_id\"], \"state conversation differs\")"
+    },
+    {
+      "id": "P08",
+      "title": "Operations state without a tenant session is refused",
+      "group": "operations core",
+      "function": "p08",
+      "code": "def p08():\n    r = client.get(\"/operations/state\", headers=F[\"owner_bearer\"])\n    need(r.status_code == 422, f\"expected 422, got {r.status_code}\")"
+    },
+    {
+      "id": "P09",
+      "title": "A draft is created as a draft outcome in the caller's profile",
+      "group": "operations core",
+      "function": "p09",
+      "code": "def p09():\n    S[\"draft_key\"] = f\"gaot-{uuid.uuid4().hex[:10]}\"\n    r = client.put(f\"/operations/drafts/{S['draft_key']}\", headers=ALPHA, json={\n        \"statement\": \"Assess whether the counterparty will accept a bounded 30-day evaluation.\",\n        \"constraints\": {}, \"acceptance_criteria\": \"A named decision owner signs off\"})\n    need(r.status_code == 200, f\"got {r.status_code} {detail(r)}\")\n    body = r.json()\n    need(body[\"status\"] == \"draft\", f\"status={body['status']}\")\n    S[\"outcome_id\"] = body[\"outcome_id\"]"
+    },
+    {
+      "id": "P10",
+      "title": "A draft without a statement is refused at the boundary",
+      "group": "operations core",
+      "function": "p10",
+      "code": "def p10():\n    r = client.put(f\"/operations/drafts/gaot-empty-{uuid.uuid4().hex[:6]}\", headers=ALPHA,\n                   json={\"statement\": \"\", \"constraints\": {}})\n    need(r.status_code == 422, f\"expected 422, got {r.status_code}\")"
+    },
+    {
+      "id": "P11",
+      "title": "Declared criteria are persisted and listed for the outcome",
+      "group": "operations core",
+      "function": "p11",
+      "code": "def p11():\n    url = f\"/operations/outcomes/{S['outcome_id']}/criteria\"\n    r = client.post(url, headers=ALPHA, json={\"criteria\": [\n        {\"key\": \"c1\", \"statement\": \"A named decision owner is recorded\"},\n        {\"key\": \"c2\", \"statement\": \"An evidence pack is attached\"}]})\n    need(r.status_code in (200, 201), f\"declare {r.status_code} {detail(r)}\")\n    listed = client.get(f\"/intent/outcomes/{S['outcome_id']}/criteria\", headers=ALPHA)\n    need(listed.status_code == 200, f\"list {listed.status_code}\")\n    body = json.dumps(listed.json())\n    need(\"c1\" in body and \"c2\" in body, f\"criteria not listed: {body[:300]}\")"
+    },
+    {
+      "id": "P12",
+      "title": "Planning an outcome returns the work units behind it",
+      "group": "operations core",
+      "function": "p12",
+      "code": "def p12():\n    r = client.post(f\"/operations/outcomes/{S['outcome_id']}/plan\", headers=ALPHA)\n    need(r.status_code == 200, f\"plan {r.status_code} {detail(r)}\")\n    body = r.json()\n    need(body.get(\"work_units\"), f\"no work units in plan: {str(body)[:250]}\")\n    need(body[\"status\"] == \"accepted\", f\"plan left status={body['status']}\")\n    S[\"work_unit_id\"] = body[\"work_units\"][0][\"id\"]"
+    },
+    {
+      "id": "P13",
+      "title": "A planned outcome's draft key can no longer be rewritten",
+      "group": "operations core",
+      "function": "p13",
+      "code": "def p13():\n    r = client.put(f\"/operations/drafts/{S['draft_key']}\", headers=ALPHA, json={\n        \"statement\": \"Rewrite attempt after planning\", \"constraints\": {}})\n    need(r.status_code == 409, f\"expected 409, got {r.status_code} {detail(r)}\")"
+    },
+    {
+      "id": "P14",
+      "title": "Work-unit creation is idempotent by key, and the key is required",
+      "group": "operations core",
+      "function": "p14",
+      "code": "def p14():\n    payload = {\"title\": \"Draft the evidence pack\", \"objective\": \"Produce a pack\",\n               \"action\": \"draft_document\", \"idempotency_key\": f\"wu-{uuid.uuid4().hex[:10]}\"}\n    url = f\"/operations/outcomes/{S['outcome_id']}/work-units\"\n    a = client.post(url, headers=ALPHA, json=payload)\n    need(a.status_code in (200, 201), f\"first {a.status_code} {detail(a)}\")\n    b = client.post(url, headers=ALPHA, json=payload)\n    need(b.status_code in (200, 201), f\"retry {b.status_code} {detail(b)}\")\n    ida = a.json().get(\"id\") or a.json().get(\"work_unit_id\")\n    idb = b.json().get(\"id\") or b.json().get(\"work_unit_id\")\n    need(ida and ida == idb, f\"same key produced {ida} then {idb}\")\n    missing = dict(payload)\n    missing.pop(\"idempotency_key\")\n    c = client.post(url, headers=ALPHA, json=missing)\n    need(c.status_code == 422, f\"missing key got {c.status_code}\")"
+    },
+    {
+      "id": "P15",
+      "title": "An approval cannot exist before its route, contracts and registry are in place",
+      "group": "operations core",
+      "function": "p15",
+      "code": "def p15():\n    payload = {\"action\": \"send_email\", \"recipient\": \"counterparty@example.test\",\n               \"cost_budget\": \"0\", \"reversibility\": \"reversible\",\n               \"expected_evidence\": \"delivery receipt\"}\n    url = f\"/operations/work-units/{S['work_unit_id']}/approvals\"\n    no_route = client.post(url, headers=ALPHA, json=payload)\n    need(no_route.status_code == 409, f\"expected 409, got {no_route.status_code}\")\n    need(no_route.json()[\"detail\"].get(\"code\") == \"ROUTE_NOT_COMMITTED\",\n         f\"detail={detail(no_route)}\")\n    # Route, reviewed contract versions and a reviewed registry all have to be in place;\n    # on a fresh store the same call also blocks on CONTRACT_VERSION_BLOCKED.\n    seed_substrate(S[\"work_unit_id\"], contracts=True)\n    r = client.post(url, headers=ALPHA, json=payload)\n    need(r.status_code in (200, 201), f\"got {r.status_code} {str(detail(r))[:300]}\")\n    aid = r.json().get(\"id\") or r.json().get(\"approval_id\")\n    need(aid, f\"no approval id: {r.text[:250]}\")\n    S[\"approval_id\"] = aid"
+    },
+    {
+      "id": "P16",
+      "title": "A bound approval is refused confirmation before it is signed",
+      "group": "operations core",
+      "function": "p16",
+      "code": "def p16():\n    r = client.post(f\"/operations/approvals/{S['approval_id']}/confirm\", headers=ALPHA,\n                    json={\"challenge\": \"x\" * 8})\n    need(r.status_code == 409, f\"expected 409, got {r.status_code} {detail(r)}\")"
+    },
+    {
+      "id": "P17",
+      "title": "The party that requested an approval may not sign it (Rule A-1)",
+      "group": "operations core",
+      "function": "p17",
+      "code": "def p17():\n    a = client.post(f\"/operations/approvals/{S['approval_id']}/sign\", headers=ALPHA)\n    need(a.status_code == 403, f\"self-sign got {a.status_code} {detail(a)}\")\n    need(detail(a).get(\"error\") == \"APPROVAL_SELF_GRANT_REFUSED\", f\"detail={detail(a)}\")\n    again = client.post(f\"/operations/approvals/{S['approval_id']}/sign\", headers=ALPHA)\n    need(again.status_code == 403, f\"repeat self-sign got {again.status_code}\")"
+    },
+    {
+      "id": "P18",
+      "title": "A member with no authority over the approval cannot sign or confirm it",
+      "group": "operations core",
+      "function": "p18",
+      "code": "def p18():\n    other = {**F[\"member_bearer\"], \"x-tenant-id\": F[\"alpha_id\"],\n             \"x-tenant-session\": F[\"member\"][\"x-tenant-session\"]}\n    sign = client.post(f\"/operations/approvals/{S['approval_id']}/sign\", headers=other)\n    need(sign.status_code in (403, 404), f\"member signed ({sign.status_code}) {detail(sign)}\")\n    confirm = client.post(f\"/operations/approvals/{S['approval_id']}/confirm\", headers=other,\n                          json={\"challenge\": \"x\" * 8})\n    need(confirm.status_code in (403, 404, 409),\n         f\"member confirmed ({confirm.status_code}) {detail(confirm)}\")\n    still = client.post(f\"/operations/approvals/{S['approval_id']}/confirm\", headers=ALPHA,\n                        json={\"challenge\": \"x\" * 8})\n    need(still.status_code == 409, f\"the approval is no longer unsigned ({still.status_code})\")"
+    },
+    {
+      "id": "P19",
+      "title": "A handoff naming an unknown approval is refused, not invented",
+      "group": "operations core",
+      "function": "p19",
+      "code": "def p19():\n    r = client.post(f\"/operations/work-units/{S['work_unit_id']}/handoff\", headers=ALPHA,\n                    json={\"approval_id\": str(uuid.uuid4()),\n                          \"idempotency_key\": f\"h-{uuid.uuid4().hex[:8]}\"})\n    need(r.status_code == 404, f\"expected 404, got {r.status_code} {detail(r)}\")"
+    },
+    {
+      "id": "P20",
+      "title": "An observation on an ineligible route is refused and recorded as refusal",
+      "group": "operations core",
+      "function": "p20",
+      "code": "def p20():\n    r = client.post(f\"/operations/work-units/{S['work_unit_id']}/observations\", headers=ALPHA, json={\n        \"idempotency_key\": f\"o-{uuid.uuid4().hex[:8]}\",\n        \"url\": \"https://example.test/evidence-pack\", \"capturedAt\": \"2026-11-23T10:00:00Z\",\n        \"title\": \"Evidence pack\"})\n    need(r.status_code == 409, f\"expected 409, got {r.status_code} {detail(r)}\")\n    body = r.json()[\"detail\"]\n    need(body.get(\"blocked\") is True, f\"refusal not marked blocked: {body}\")\n    need(body.get(\"observation_id\"), \"refusal left no receipt to prove it\")\n    need(body.get(\"code\") in (\"OBSERVATION_ROUTE_NOT_ELIGIBLE\", \"OBSERVATION_REFUSED\",\n                              \"OBSERVATION_NOT_DECLARED_BY_GAOT\"),\n         f\"unexpected refusal code {body.get('code')}\")"
+    },
+    {
+      "id": "P21",
+      "title": "Inspection reports the work unit the outcome carries",
+      "group": "operations core",
+      "function": "p21",
+      "code": "def p21():\n    r = client.get(f\"/operations/outcomes/{S['outcome_id']}/inspection\", headers=ALPHA)\n    need(r.status_code == 200, f\"got {r.status_code} {detail(r)}\")\n    need(S[\"work_unit_id\"] in json.dumps(r.json()), \"work unit absent from inspection\")"
+    },
+    {
+      "id": "P22",
+      "title": "Criterion assessments are recorded against declared criteria",
+      "group": "operations core",
+      "function": "p22",
+      "code": "def p22():\n    r = client.post(f\"/operations/outcomes/{S['outcome_id']}/criteria/assessments\", headers=ALPHA,\n                    json={\"assessor\": \"gaot-scenario-suite\", \"assessments\": [\n                        {\"criterion_key\": \"c1\", \"state\": \"pass\", \"evidence_ids\": [\"doc:1\"],\n                         \"rationale\": \"The owner is named in the room record\",\n                         \"idempotency_key\": f\"ca-{uuid.uuid4().hex[:8]}\"},\n                        {\"criterion_key\": \"c2\", \"state\": \"unresolved\", \"evidence_ids\": [],\n                         \"rationale\": \"No pack attached yet\",\n                         \"idempotency_key\": f\"ca-{uuid.uuid4().hex[:8]}\"}]})\n    need(r.status_code in (200, 201), f\"got {r.status_code} {str(detail(r))[:300]}\")"
+    },
+    {
+      "id": "P23",
+      "title": "Completion reports unfinished work and no final rating",
+      "group": "operations core",
+      "function": "p23",
+      "code": "def p23():\n    r = client.get(f\"/operations/outcomes/{S['outcome_id']}/completion\", headers=ALPHA)\n    need(r.status_code == 200, f\"got {r.status_code} {detail(r)}\")\n    body = json.dumps(r.json()).lower()\n    need(\"missed_the_mark\" not in body and \"useful\" not in body,\n         f\"a final rating exists before the work finished: {body[:300]}\")"
+    },
+    {
+      "id": "P24",
+      "title": "A completion rating is refused while work units are open",
+      "group": "operations core",
+      "function": "p24",
+      "code": "def p24():\n    r = client.post(f\"/operations/outcomes/{S['outcome_id']}/assessment\", headers=ALPHA, json={\n        \"user_rating\": \"useful\", \"feedback\": \"scenario\",\n        \"idempotency_key\": f\"a-{uuid.uuid4().hex[:8]}\"})\n    need(r.status_code == 409, f\"expected 409, got {r.status_code} {detail(r)}\")"
+    },
+    {
+      "id": "P25",
+      "title": "Another tenant cannot read this outcome, and unknown ids are 404",
+      "group": "operations core",
+      "function": "p25",
+      "code": "def p25():\n    mine = client.get(f\"/intent/outcomes/{S['outcome_id']}\", headers=BETA)\n    need(mine.status_code == 404, f\"cross-tenant read got {mine.status_code}\")\n    unknown = client.get(f\"/intent/outcomes/{uuid.uuid4()}\", headers=ALPHA)\n    need(unknown.status_code == 404, f\"unknown id got {unknown.status_code}\")"
+    },
+    {
+      "id": "P26",
+      "title": "An intent outcome is visible to the intent slice, not to the operations session",
+      "group": "operations core",
+      "function": "p26",
+      "code": "def p26():\n    r = client.post(\"/intent/outcomes\", headers=ALPHA, json={\n        \"intent_text\": \"Capture only: the intent slice owns this outcome.\",\n        \"criteria\": [{\"key\": \"i1\", \"statement\": \"An intent criterion\"}], \"actions\": []})\n    need(r.status_code in (200, 201), f\"intent create {r.status_code} {detail(r)}\")\n    oid = r.json().get(\"id\") or r.json().get(\"outcome_id\") or \\\n        (r.json().get(\"outcome\") or {}).get(\"id\")\n    need(oid, f\"no id: {r.text[:250]}\")\n    read = client.get(f\"/intent/outcomes/{oid}\", headers=ALPHA)\n    need(read.status_code == 200, f\"intent read {read.status_code}\")\n    ops = client.get(f\"/operations/outcomes/{oid}/inspection\", headers=ALPHA)\n    need(ops.status_code == 404, f\"operations reached an intent-slice outcome ({ops.status_code})\")"
+    },
+    {
+      "id": "P27",
+      "title": "A tenant engagement is created in draft with a scoped slug",
+      "group": "engagement room",
+      "function": "p27",
+      "code": "def p27():\n    S[\"slug\"] = f\"gaot-room-{uuid.uuid4().hex[:6]}\"\n    r = client.post(\"/tenant-engagements/\", headers=ALPHA, json={\n        \"slug\": S[\"slug\"], \"project_id\": \"gaot-p1\", \"target_name\": \"Scenario Target\",\n        \"title\": \"GAOT room\", \"summary\": \"A bounded room\", \"max_access_layer\": 1,\n        \"claim_set_version\": \"v1\", \"owner_email\": \"owner@example.test\",\n        \"content\": {\"modules\": [{\"id\": \"m1\", \"title\": \"Bounded module\"}]}})\n    need(r.status_code in (200, 201), f\"got {r.status_code} {detail(r)}\")\n    eng = r.json().get(\"engagement\", r.json())\n    need(eng[\"status\"] == \"draft\", f\"status={eng['status']}\")"
+    },
+    {
+      "id": "P28",
+      "title": "A tenant engagement cannot be created without a tenant session",
+      "group": "engagement room",
+      "function": "p28",
+      "code": "def p28():\n    r = client.post(\"/tenant-engagements/\", headers=F[\"owner_bearer\"], json={\n        \"slug\": f\"gaot-noscope-{uuid.uuid4().hex[:6]}\", \"project_id\": \"p\",\n        \"target_name\": \"T\", \"title\": \"t\", \"summary\": \"s\"})\n    need(r.status_code == 422, f\"expected 422, got {r.status_code}\")"
+    },
+    {
+      "id": "P29",
+      "title": "A draft cannot be activated with no recorded approval",
+      "group": "engagement room",
+      "function": "p29",
+      "code": "def p29():\n    r = client.post(f\"/tenant-engagements/{S['slug']}/activate\", headers=ALPHA)\n    need(r.status_code == 409, f\"expected 409, got {r.status_code} {detail(r)}\")"
+    },
+    {
+      "id": "P30",
+      "title": "A recorded approval activates the room and yields a room token",
+      "group": "engagement room",
+      "function": "p30",
+      "code": "def p30():\n    ap = client.post(f\"/tenant-engagements/{S['slug']}/activation-approval\", headers=ALPHA, json={\n        \"facts_verified_by\": \"gaot\", \"claims_approved_by\": \"gaot\",\n        \"privacy_approved_by\": \"gaot\", \"security_tested_by\": \"gaot\",\n        \"outreach_approved_by\": \"gaot\", \"handoff_owner\": \"gaot@example.test\",\n        \"approved_claim_set_version\": \"v1\"})\n    need(ap.status_code in (200, 201), f\"approval {ap.status_code} {detail(ap)}\")\n    r = client.post(f\"/tenant-engagements/{S['slug']}/activate\", headers=ALPHA)\n    need(r.status_code == 200, f\"activate {r.status_code} {detail(r)}\")\n    rot = client.post(f\"/tenant-engagements/{S['slug']}/rotate-link\", headers=ALPHA)\n    need(rot.status_code == 200, f\"rotate {rot.status_code} {detail(rot)}\")\n    need(rot.json().get(\"room_token\"), f\"no room token: {rot.text[:200]}\")\n    S[\"room_token\"] = rot.json()[\"room_token\"]"
+    },
+    {
+      "id": "P31",
+      "title": "Rotating the link invalidates the previous room token",
+      "group": "engagement room",
+      "function": "p31",
+      "code": "def p31():\n    old = S[\"room_token\"]\n    rot = client.post(f\"/tenant-engagements/{S['slug']}/rotate-link\", headers=ALPHA)\n    need(rot.status_code == 200, f\"rotate {rot.status_code} {detail(rot)}\")\n    new = rot.json()[\"room_token\"]\n    need(new != old, \"rotation returned the same token\")\n    stale = client.post(\"/engagement/join\", headers={\"x-engagement-room\": old}, json={\n        \"name\": \"Old Link\", \"email\": \"old@example.test\", \"organisation\": \"Org\",\n        \"role\": \"reviewer\", \"consent\": True, \"consent_version\": \"v1\"})\n    need(stale.status_code != 200, f\"an invalidated link still joined ({stale.status_code})\")\n    S[\"room_token\"] = new"
+    },
+    {
+      "id": "P32",
+      "title": "Joining the room requires explicit consent",
+      "group": "engagement room",
+      "function": "p32",
+      "code": "def p32():\n    r = client.post(\"/engagement/join\", headers={\"x-engagement-room\": S[\"room_token\"]}, json={\n        \"name\": \"No Consent\", \"email\": \"noconsent@example.test\", \"organisation\": \"Org\",\n        \"role\": \"reviewer\", \"consent\": False, \"consent_version\": \"v1\"})\n    need(r.status_code in (400, 422), f\"expected a refusal, got {r.status_code} {detail(r)}\")\n    need(\"consent\" in json.dumps(detail(r)).lower(), f\"refusal does not name consent: {detail(r)}\")"
+    },
+    {
+      "id": "P33",
+      "title": "A self-asserted participant cannot post until verified, and revoke closes the room",
+      "group": "engagement room",
+      "function": "p33",
+      "code": "def p33():\n    r = client.post(\"/engagement/join\", headers={\"x-engagement-room\": S[\"room_token\"]}, json={\n        \"name\": \"Scenario Participant\", \"email\": f\"p-{uuid.uuid4().hex[:6]}@example.test\",\n        \"organisation\": \"Org\", \"role\": \"reviewer\", \"consent\": True, \"consent_version\": \"v1\"})\n    need(r.status_code in (200, 201), f\"join {r.status_code} {detail(r)}\")\n    body = r.json()\n    sess = body.get(\"session_token\") or body.get(\"session\")\n    need(sess, f\"no session in join response: {r.text[:250]}\")\n    text = f\"scenario message {uuid.uuid4().hex[:6]}\"\n    headers = {\"x-engagement-room\": S[\"room_token\"], \"x-engagement-session\": sess}\n    unverified = client.post(\"/engagement/messages\", headers=headers, json={\"content\": text})\n    need(unverified.status_code == 401,\n         f\"a self-asserted session posted anyway ({unverified.status_code})\")\n    dev_url = body.get(\"development_verify_url\")\n    need(dev_url and \"#\" in dev_url, f\"no verification token to finish the flow: {body}\")\n    token = dev_url.split(\"#\", 1)[1].split(\".\", 1)[0]\n    verified = client.post(\"/engagement/verify-email\", headers={\"x-engagement-room\": S[\"room_token\"]},\n                           json={\"verification_token\": token})\n    need(verified.status_code == 200, f\"verify {verified.status_code} {detail(verified)}\")\n    msg = client.post(\"/engagement/messages\", headers=headers, json={\"content\": text})\n    need(msg.status_code in (200, 201), f\"message {msg.status_code} {detail(msg)}\")\n    state = client.get(\"/engagement/state\", headers=headers)\n    need(state.status_code == 200, f\"state {state.status_code} {detail(state)}\")\n    need(text in json.dumps(state.json()), \"posted message absent from the room transcript\")\n    rev = client.post(f\"/tenant-engagements/{S['slug']}/revoke\", headers=ALPHA)\n    need(rev.status_code in (200, 204), f\"revoke {rev.status_code} {detail(rev)}\")\n    after = client.get(\"/engagement/room\", headers=headers)\n    need(after.status_code != 200, f\"revoked room still readable ({after.status_code})\")"
+    },
+    {
+      "id": "P34",
+      "title": "Graph writes need a principal, and forgetting a node drops its edges",
+      "group": "graph + host seam",
+      "function": "p34",
+      "code": "def p34():\n    anon = client.post(\"/graph/nodes\", json={\"kind\": \"fact\", \"predicate\": \"supports\",\n                                             \"value\": \"v\", \"provenance_source\": \"s\",\n                                             \"evidence_ref\": \"doc:1\"})\n    need(anon.status_code == 401, f\"anonymous node write got {anon.status_code}\")\n    a = client.post(\"/graph/nodes\", headers=F[\"owner_bearer\"], json={\n        \"kind\": \"fact\", \"predicate\": \"supported_by\", \"value\": \"claim-v1\",\n        \"provenance_source\": \"observed\", \"evidence_ref\": \"doc:2\"})\n    b = client.post(\"/graph/nodes\", headers=F[\"owner_bearer\"], json={\n        \"kind\": \"fact\", \"predicate\": \"supports\", \"value\": \"pack-v1\",\n        \"provenance_source\": \"observed\", \"evidence_ref\": \"doc:1\"})\n    need(a.status_code in (200, 201) and b.status_code in (200, 201),\n         f\"nodes {a.status_code}/{b.status_code} {str(detail(a))[:200]} {str(detail(b))[:200]}\")\n    n1 = a.json().get(\"id\") or a.json().get(\"node_id\")\n    n2 = b.json().get(\"id\") or b.json().get(\"node_id\")\n    edge = client.post(\"/graph/edges\", headers=F[\"owner_bearer\"], json={\n        \"kind\": \"derived_from\", \"from_node_id\": n1, \"to_node_id\": n2,\n        \"provenance_source\": \"inferred\", \"evidence_ref\": \"doc:1\"})\n    need(edge.status_code in (200, 201), f\"edge {edge.status_code} {detail(edge)}\")\n    edges = client.get(f\"/graph/nodes/{n1}/edges\", headers=F[\"owner_bearer\"])\n    need(edges.status_code == 200, f\"edges read {edges.status_code}\")\n    need(n2 in json.dumps(edges.json()), \"edge not traversable from its node\")\n    gone = client.delete(f\"/graph/nodes/{n1}\", headers=F[\"owner_bearer\"])\n    need(gone.status_code in (200, 204), f\"delete {gone.status_code} {detail(gone)}\")\n    after = client.get(f\"/graph/nodes/{n1}/edges\", headers=F[\"owner_bearer\"])\n    need(n2 not in json.dumps(after.json()), \"edges survived the forgotten node\")"
+    },
+    {
+      "id": "P35",
+      "title": "A host decision signs once and refuses confirmation before signature",
+      "group": "graph + host seam",
+      "function": "p35",
+      "code": "def p35():\n    host = client.post(\"/hosts\", headers=F[\"owner_bearer\"], json={\n        \"name\": \"GAOT scenario host\", \"origin\": \"https://host.test\",\n        \"grants\": [\"capability:send_email\"]})\n    need(host.status_code in (200, 201), f\"host {host.status_code} {detail(host)}\")\n    hid = host.json().get(\"id\") or host.json().get(\"host_id\")\n    dec = client.post(f\"/hosts/{hid}/decisions\", headers=ALPHA, json={\n        \"work_unit_id\": S[\"work_unit_id\"], \"capability_route_id\": \"route-1\",\n        \"capability\": \"send_email\", \"action\": \"send\", \"recipient\": \"x@example.test\",\n        \"cost_budget\": \"0\", \"reversibility\": \"reversible\",\n        \"expected_evidence\": \"receipt\", \"packet_digest\": \"sha256:\" + \"a\" * 64})\n    need(dec.status_code in (200, 201), f\"decision {dec.status_code} {detail(dec)}\")\n    did = dec.json().get(\"id\") or dec.json().get(\"decision_id\")\n    early = client.post(f\"/hosts/decisions/{did}/confirm\", headers=ALPHA)\n    need(early.status_code == 400, f\"confirm-before-sign got {early.status_code}\")\n    signed = client.post(f\"/hosts/decisions/{did}/sign\", headers=ALPHA)\n    need(signed.status_code == 200, f\"sign {signed.status_code} {detail(signed)}\")\n    again = client.post(f\"/hosts/decisions/{did}/sign\", headers=ALPHA)\n    need(again.status_code == 400, f\"second signature got {again.status_code}\")"
+    }
+  ]
+}

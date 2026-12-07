@@ -60,6 +60,18 @@ import { environmentService } from "./services/environments.js";
 import { environmentRuntimeService } from "./services/environment-runtime.js";
 import { projectRoutes } from "./routes/projects.js";
 import { issueRoutes } from "./routes/issues.js";
+import { myceliumProjectionIngestRoutes } from "./routes/mycelium-projection-ingest.js";
+import { createGaotProjectionTargetWriter } from "./mycelium/projection-target-writer.js";
+import { createDrizzleProjectionBindingStore, MyceliumProjectionWriter } from "./mycelium/projection-writer.js";
+import { createLastKnownProjectionPort } from "./mycelium/last-known-projections.js";
+import { HttpGovernedWorkUnitClient } from "./mycelium/work-unit-handoff-client.js";
+import { createWorkUnitHandoffReceiptStore } from "./mycelium/work-unit-handoff-receipts.js";
+import { myceliumWorkUnitHandoffRoutes } from "./routes/mycelium-work-unit-handoff.js";
+import { myceliumObservationRoutes } from "./routes/mycelium-observations.js";
+import { createCapabilityRegistry } from "./mycelium/capability-registry.js";
+import { createHttpObservationCapture } from "./mycelium/observation-capture.js";
+import { createObservationStore } from "./mycelium/observation-store.js";
+import { myceliumProjectionMutationGuard } from "./mycelium/projection-mutation-guard.js";
 import { issueTreeControlRoutes } from "./routes/issue-tree-control.js";
 import { caseRoutes } from "./routes/cases.js";
 import { fileResourceRoutes } from "./routes/file-resources.js";
@@ -68,9 +80,13 @@ import { pipelineRoutes } from "./routes/pipelines.js";
 import { environmentRoutes } from "./routes/environments.js";
 import { executionWorkspaceRoutes } from "./routes/execution-workspaces.js";
 import { goalRoutes } from "./routes/goals.js";
-import { onboardingSeedRoutes } from "./routes/onboarding-seed.js";
+// W5 console demotion (PRD §7.1): the donor onboarding seed is deliberately not
+// mounted. `routes/onboarding-seed.ts` stays in the tree until the reviewed
+// deletion in doc/genesis/CONSOLE_DEMOTION_INVENTORY_2026-10-26.md §3.
 import { boardChatRoutes } from "./routes/board-chat.js";
-import { approvalRoutes } from "./routes/approvals.js";
+// W5 console demotion (PRD §7.1, invariant 6): the donor approvals flow is
+// deliberately not mounted. `routes/approvals.ts` stays until the reviewed
+// deletion (§3 of the same inventory).
 import { secretRoutes } from "./routes/secrets.js";
 import { toolAccessRoutes } from "./routes/tool-access.js";
 import {
@@ -81,7 +97,14 @@ import { smokeLabRoutes } from "./routes/smoke-lab.js";
 import { costRoutes } from "./routes/costs.js";
 import { activityRoutes } from "./routes/activity.js";
 import { dashboardRoutes } from "./routes/dashboard.js";
+import { createMyceliumCompanyBindingLookup, myceliumProjectionRoutes } from "./routes/mycelium-projections.js";
+import { HttpMyceliumReadClient } from "./mycelium/client.js";
+// W5 console demotion (PRD §7.1, invariant 2): the console no longer originates
+// canonical commands. `myceliumCommandRoutes`, `HttpMyceliumCommandClient` and
+// `createCommandReceiptStore` are deliberately unmounted/imported-nowhere —
+// commands belong to the harness. Deletion is proposed in the W5 inventory §3.
 import { attentionRoutes } from "./routes/attention.js";
+import { consoleDemotedAuthorityRoutes } from "./routes/console-demotion.js";
 import { decisionTrainingRoutes } from "./routes/decision-training.js";
 import { decisionRoutes } from "./routes/decisions.js";
 import { decisionQueueRoutes } from "./routes/decision-queues.js";
@@ -491,6 +514,8 @@ export async function createApp(
     managedPluginAutoInstall?: readonly string[] | null;
     /** Test override for the bundled plugin catalog root. */
     bundledPluginCatalogRoot?: string;
+    /** Optional canonical Mycelium read endpoint; no endpoint is exposed when absent. */
+    myceliumApi?: { baseUrl: string; bearerToken: string };
   },
 ) {
   const app = express();
@@ -631,7 +656,65 @@ export async function createApp(
   );
   api.use(openApiRoutes());
   api.use("/cloud", cloudRoutes());
+  // Install before every donor route so bound target mutations fail before
+  // route validation, storage, queueing, or service-level side effects. This guard
+  // remains active even when the Mycelium read transport is offline.
+  api.use(myceliumProjectionMutationGuard(db));
+  // W5 console demotion floor (PRD §7.1, §7.3; invariants 5, 6, 9).
+  //
+  // Mounted BEFORE every router that still contains a donor-authority handler:
+  // agents (wakeup / heartbeat invoke), routines (run / public trigger fire),
+  // issues (create / checkout), execution workspaces (runtime control) and
+  // companies (create). The handlers below keep serving the retained company,
+  // organisational and projection UX; these specific paths answer 404 and never
+  // reach them. Unconditional — no flag, no env, no DB read — because "disabled
+  // by config" does not satisfy §7.3. Each entry names the handler to delete in
+  // doc/genesis/CONSOLE_DEMOTION_INVENTORY_2026-10-26.md §3.
+  api.use(consoleDemotedAuthorityRoutes());
   api.use("/companies", companyRoutes(db, opts.storageService));
+  if (opts.myceliumApi) {
+    const projectionWriter = new MyceliumProjectionWriter(
+      createDrizzleProjectionBindingStore(db),
+      createGaotProjectionTargetWriter(db),
+    );
+    const companyBindings = createMyceliumCompanyBindingLookup(db);
+    api.use(myceliumProjectionRoutes(
+      new HttpMyceliumReadClient(opts.myceliumApi),
+      companyBindings,
+      createLastKnownProjectionPort(db),
+    ));
+    // W5 console demotion (PRD §7.1, invariant 2): the `/mycelium/*` command
+    // routes are NOT mounted. Only projections (above) and the MYCELIUM -> GAOT
+    // ingest remain, so the console reads canonical state and never originates
+    // a command. `routes/mycelium-commands.ts` stays in the tree until the
+    // reviewed deletion (W5 inventory §3).
+    api.use(myceliumProjectionIngestRoutes(projectionWriter, opts.myceliumApi.bearerToken));
+    app.locals.myceliumProjectionWriter = projectionWriter;
+    // The one governed write GENIE's B5 gate calls. Not the demoted donor proxy:
+    // it accepts one immutable packet, refuses by name, and claims execution only
+    // from a real canonical acceptance. Its response object is the only shape
+    // GENIE's adapter and receipt validator both accept, so GENIE reads it
+    // instead of inferring execution from a 200.
+    api.use(myceliumWorkUnitHandoffRoutes({
+      bindings: createMyceliumCompanyBindingLookup(db),
+      commands: new HttpGovernedWorkUnitClient(opts.myceliumApi),
+      receipts: createWorkUnitHandoffReceiptStore(db),
+    }));
+    // The observation surface GENIE's B6 gate calls, and the capture surface
+    // every GAOT bot uses. The caller hands over a URL; GAOT fetches once and
+    // stores only what came back. `observationCapture` is `null` when no
+    // outbound fetch is configured (`OBSERVATION_CAPTURE=off`), which the route
+    // answers with `observation_capture_unconfigured` and no row — an honest
+    // refusal instead of an echo of the request body.
+    api.use(myceliumObservationRoutes({
+      bindings: createMyceliumCompanyBindingLookup(db),
+      receipts: createWorkUnitHandoffReceiptStore(db),
+      observations: createObservationStore(db),
+      registry: createCapabilityRegistry(db),
+      capture: observationCaptureFromEnv(),
+      allowedHosts: observationAllowedHostsFromEnv(),
+    }));
+  }
   api.use(llmRoutes(db));
   api.use(folderRoutes(db));
   api.use(companySkillRoutes(db));
@@ -745,9 +828,15 @@ export async function createApp(
   api.use(executionWorkspaceRoutes(db, { pluginWorkerManager: workerManager }));
   api.use(emailRoutes(db, emailChannels));
   api.use(goalRoutes(db));
-  api.use(onboardingSeedRoutes(db));
+  // W5 console demotion (PRD §7.1): donor onboarding seed and the donor
+  // approvals flow are NOT mounted.
+  //   - onboarding-seed mints goal + agent + issue from a signup payload
+  //     (invariants 1 and 9: the console may not mint work).
+  //   - approvals let a donor record stand in for Guardian acceptance
+  //     (invariant 6). No route in this file may accept work.
+  // Both handler files stay in the tree until the reviewed deletion (W5
+  // inventory §3); their paths are also refused by the floor mounted above.
   api.use(boardChatRoutes(db, { deploymentMode: opts.deploymentMode }));
-  api.use(approvalRoutes(db, { pluginWorkerManager: workerManager }));
   api.use(secretRoutes(db));
   api.use(managedAgentProfileRoutes(db));
   api.use(remoteAgentProfileRoutes(db));
@@ -1324,4 +1413,27 @@ export async function createApp(
   });
 
   return app;
+}
+
+/**
+ * The observation capture capability, from the environment only.
+ *
+ * `OBSERVATION_CAPTURE=off` (or `disabled`) means GAOT has no way to look at a
+ * URL, so the observation route refuses with `observation_capture_unconfigured`
+ * and writes no row. The default is on for loopback plus any explicitly
+ * allowlisted host: a bot observing its own run server needs no extra config,
+ * and nothing else is reachable unless an operator names it.
+ */
+function observationCaptureFromEnv(): ReturnType<typeof createHttpObservationCapture> | null {
+  const mode = (process.env.OBSERVATION_CAPTURE ?? "").trim().toLowerCase();
+  if (mode === "off" || mode === "disabled" || mode === "none") return null;
+  return createHttpObservationCapture({ policy: { allowedHosts: observationAllowedHostsFromEnv() } });
+}
+
+/** Extra hosts GAOT may observe, comma-separated. Loopback is always allowed. */
+function observationAllowedHostsFromEnv(): string[] {
+  return (process.env.OBSERVATION_ALLOWED_HOSTS ?? "")
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
 }

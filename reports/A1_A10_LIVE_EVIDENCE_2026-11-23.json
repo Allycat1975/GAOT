@@ -1,0 +1,204 @@
+{
+  "generated_at": "2026-11-23T14:47:34.351428+00:00",
+  "A1": {
+    "health_live": {
+      "status": 200,
+      "body": {
+        "status": "live",
+        "observedAt": "2026-11-23T14:47:34.375Z",
+        "version": "1.0.0"
+      }
+    },
+    "company_live": {
+      "status": 200,
+      "body": {
+        "canonicalId": "11111111-1111-4111-8111-111111111111",
+        "canonicalVersion": 1795442670,
+        "sourceHash": "02b6a1189e0c62d960e2806ed6fb291d65a94fc16ab12f9a3c846567d1ef87f0",
+        "observedAt": "2026-11-23T14:04:30.789Z",
+        "name": "E2E Test Company",
+        "status": "ACTIVE"
+      }
+    },
+    "unbound": {
+      "status": 404,
+      "body": {
+        "error": "mycelium_projection_not_bound"
+      }
+    },
+    "commands_route_absent": {
+      "status": 404,
+      "body": {
+        "error": "API route not found"
+      }
+    },
+    "port_closed_on_stop": true,
+    "health_offline": {
+      "status": 200,
+      "body": {
+        "status": "offline",
+        "observedAt": "2026-11-23T14:47:34.436Z"
+      }
+    },
+    "company_lastknown": {
+      "status": 200,
+      "body": {
+        "canonicalId": "11111111-1111-4111-8111-111111111111",
+        "canonicalVersion": 1,
+        "sourceHash": "seed",
+        "observedAt": "2026-11-23T14:44:49.231Z",
+        "name": "E2E Test Company",
+        "status": "ACTIVE"
+      }
+    },
+    "workunits_lastknown": {
+      "status": 200,
+      "body": [
+        {
+          "canonicalId": "wu_e2e_test_0001",
+          "canonicalVersion": 2,
+          "sourceHash": "hB",
+          "observedAt": "2026-11-23T14:31:00.000Z",
+          "companyId": "11111111-1111-4111-8111-111111111111",
+          "title": "T1",
+          "description": null,
+          "status": "in_progress"
+        }
+      ]
+    },
+    "workers_lastknown": {
+      "status": 200,
+      "body": []
+    },
+    "health_restored": {
+      "status": 200,
+      "body": {
+        "status": "live",
+        "observedAt": "2026-11-23T14:47:34.967Z",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "A2": {
+    "company_direct": {
+      "status": 200,
+      "body": {
+        "canonicalId": "11111111-1111-4111-8111-111111111111",
+        "canonicalVersion": 1795442670,
+        "sourceHash": "02b6a1189e0c62d960e2806ed6fb291d65a94fc16ab12f9a3c846567d1ef87f0",
+        "observedAt": "2026-11-23T14:04:30.789Z",
+        "name": "E2E Test Company",
+        "status": "ACTIVE"
+      }
+    },
+    "workunits_direct": {
+      "status": 404,
+      "body": {
+        "error": "canonical_command_route_missing"
+      }
+    },
+    "company_noauth": {
+      "status": 401,
+      "body": {
+        "error": "service_token_required"
+      }
+    },
+    "public_table_count": "210",
+    "canonical_schemas": "",
+    "projection_table": "2"
+  },
+  "A3": {
+    "patch_bound_issue": {
+      "status": 409,
+      "body": {
+        "error": "mycelium_projection_target_locked",
+        "reason": "Mycelium is the sole writer for this bound projection target",
+        "target": {
+          "localTargetKind": "issue",
+          "localTargetId": "22222222-2222-4222-8222-222222222222"
+        }
+      }
+    }
+  },
+  "A4": {
+    "agents": "0",
+    "agent_bindings": "0"
+  },
+  "A6": {
+    "correlationId": "corr-a6-20261123144735",
+    "idempotencyKey": "idem-a6-20261123144735",
+    "handoff": {
+      "status": 201,
+      "body": {
+        "handoff": "gaot.mycelium.work-unit.create.v1",
+        "receipt": {
+          "commandId": "dfa21c56-ff85-422a-9faf-2fe1edb2a30f",
+          "canonicalVersion": 1,
+          "acceptedAt": "2026-11-23T14:47:35.206Z",
+          "route": "gaot-work-unit-dispatch",
+          "correlationId": "corr-a6-20261123144735",
+          "result": "succeeded",
+          "recordedAt": "2026-11-23T14:47:35.207Z",
+          "evidence": [
+            "gaot:command:dfa21c56-ff85-422a-9faf-2fe1edb2a30f",
+            "gaot:correlation:corr-a6-20261123144735"
+          ],
+          "criterionKeys": [
+            "accepted"
+          ]
+        }
+      }
+    }
+  },
+  "A7": {
+    "apply_v3": {
+      "status": 409,
+      "body": {
+        "error": "projection_write_rejected",
+        "reason": "Projection record requires status"
+      }
+    },
+    "apply_v4": {
+      "status": 409,
+      "body": {
+        "error": "projection_write_rejected",
+        "reason": "Projection record requires status"
+      }
+    },
+    "replay_v4": {
+      "status": 409,
+      "body": {
+        "error": "projection_write_rejected",
+        "reason": "Projection record requires status"
+      }
+    },
+    "stale_v3": {
+      "status": 409,
+      "body": {
+        "error": "projection_write_rejected",
+        "reason": "Projection record requires status"
+      }
+    },
+    "divergent_v4": {
+      "status": 409,
+      "body": {
+        "error": "projection_write_rejected",
+        "reason": "Projection record requires status"
+      }
+    },
+    "repoint_v4": {
+      "status": 409,
+      "body": {
+        "error": "projection_write_rejected",
+        "reason": "A canonical projection binding may not be re-pointed to a different GAOT target"
+      }
+    },
+    "no_bearer": {
+      "status": 401,
+      "body": {
+        "error": "unauthorized"
+      }
+    },
+    "db_after": "2|hB|e2"
+  }
+}

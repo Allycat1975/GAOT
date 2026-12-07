@@ -1,0 +1,5657 @@
+{
+  "stamp": "repair-u1",
+  "commit": "1795a2d0b",
+  "branch": "genesis/mycelium-surface",
+  "prefix": "/E2E",
+  "baseUrl": "http://127.0.0.1:3197",
+  "totals": {
+    "routes": 86,
+    "rendered": 86,
+    "stuckLoading": 0,
+    "blank": 0,
+    "errorPages": 0,
+    "failed": 0,
+    "consoleErrorRoutes": 4,
+    "pageErrorRoutes": 0,
+    "apiErrorRoutes": 4,
+    "buttonsFound": 547,
+    "buttonsClicked": 524,
+    "buttonsErrored": 56,
+    "buttonsOsDialog": 1,
+    "buttonsNoEffect": 2,
+    "buttonsNotPresent": 23
+  },
+  "routes": [
+    {
+      "path": "/",
+      "slug": "root",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 1065,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/root.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/dashboard",
+      "slug": "dashboard",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Dashboard • Paperclip",
+      "heading": "DASHBOARD",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 971,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/dashboard.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/dashboard/live",
+      "slug": "dashboard-live",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard/live",
+      "title": "Live runs • Dashboard • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 513,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 19,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/dashboard-live.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/mycelium",
+      "slug": "mycelium",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/mycelium",
+      "title": "Mycelium • Paperclip",
+      "heading": "MYCELIUM",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 702,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/mycelium.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "404 GET http://127.0.0.1:3197/api/mycelium/companies/11111111-1111-4111-8111-111111111111/runs"
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/timeline",
+      "slug": "timeline",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/timeline",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 422,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/timeline.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/companies",
+      "slug": "companies",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/companies",
+      "title": "Organizations • Paperclip",
+      "heading": "ORGANIZATIONS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 510,
+      "counts": {
+        "buttons": 8,
+        "roleButtons": 1,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/companies.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Organization",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "E2E Test Company active 0 agents 1 task $0.00Unlimited budget Created 13d ago",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/org",
+      "slug": "org",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/all",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 443,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/org.png",
+      "buttons": [
+        {
+          "name": "Select organization",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/agents/all",
+      "slug": "agents-all",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/all",
+      "title": "Agents • E2E Test Company • Paperclip",
+      "heading": "AGENTS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 1055,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/agents-all.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/agents/new",
+      "slug": "agents-new",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/new",
+      "title": "New agent • Agents • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 648,
+      "counts": {
+        "buttons": 8,
+        "roleButtons": 0,
+        "links": 18,
+        "inputs": 1,
+        "dialogs": 1
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/agents-new.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Cancel",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Close",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/projects",
+      "slug": "projects",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/projects",
+      "title": "Projects • Paperclip",
+      "heading": "PROJECTS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 760,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/projects.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sort: Name",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Add Project",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Add Project",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/workspaces",
+      "slug": "workspaces",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/workspaces",
+      "title": "Workspaces • Paperclip",
+      "heading": "WORKSPACES",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 1717,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/workspaces.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/issues",
+      "slug": "issues",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Tasks • Paperclip",
+      "heading": "TASKS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 449,
+      "counts": {
+        "buttons": 13,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/issues.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "List view",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Board view",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Disable parent-child nesting",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Columns",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Filter",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sort",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Group",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/search",
+      "slug": "search",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/search",
+      "title": "Search • Paperclip",
+      "heading": "SEARCH",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 508,
+      "counts": {
+        "buttons": 16,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/search.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "status:todo Filter by task status",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "status:blocked Find blocked work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "assignee:me Use your current board user",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "project:\"Paperclip App\" Quote multi-word project names",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Tasks",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Comments",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Documents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Artifacts",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Projects",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/routines",
+      "slug": "routines",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/routines",
+      "title": "Routines • Paperclip",
+      "heading": "ROUTINES",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 321,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/routines.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/cases",
+      "slug": "cases",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/cases",
+      "title": "Cases • Paperclip",
+      "heading": "CASES",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 366,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/cases.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/status",
+      "slug": "status",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 333,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/status.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/review-queue",
+      "slug": "review-queue",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 341,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/review-queue.png",
+      "buttons": [
+        {
+          "name": "Select organization",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/learnings",
+      "slug": "learnings",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 399,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/learnings.png",
+      "buttons": [
+        {
+          "name": "Select organization",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/pipelines",
+      "slug": "pipelines",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 406,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/pipelines.png",
+      "buttons": [
+        {
+          "name": "Select organization",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/goals",
+      "slug": "goals",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/goals",
+      "title": "Goals • Paperclip",
+      "heading": "GOALS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 339,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/goals.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/artifacts",
+      "slug": "artifacts",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/artifacts",
+      "title": "Artifacts • Paperclip",
+      "heading": "ARTIFACTS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 333,
+      "counts": {
+        "buttons": 12,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/artifacts.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Group artifacts (currently Task)",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Images",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Videos",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Documents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Text",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Files",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/approvals/pending",
+      "slug": "approvals-pending",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/approvals/pending",
+      "title": "Approvals • E2E Test Company • Paperclip",
+      "heading": "APPROVALS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 504,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/approvals-pending.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/approvals/all",
+      "slug": "approvals-all",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/approvals/all",
+      "title": "Approvals • E2E Test Company • Paperclip",
+      "heading": "APPROVALS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 397,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/approvals-all.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/activity",
+      "slug": "activity",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity",
+      "title": "Audit • Paperclip",
+      "heading": "AUDIT",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 351,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/activity.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Runs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Costs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Budgets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Timeline",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Agent Actions",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All actions",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All entities",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/activity/runs",
+      "slug": "activity-runs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/runs",
+      "title": "Runs • Audit • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 347,
+      "counts": {
+        "buttons": 12,
+        "roleButtons": 0,
+        "links": 18,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/activity-runs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Runs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Costs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Budgets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Timeline",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All statuses",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/activity/costs",
+      "slug": "activity-costs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/costs",
+      "title": "Costs • Audit • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 393,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 18,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/activity-costs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Runs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Costs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Budgets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Timeline",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Month to Date",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Last 7 Days",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Last 30 Days",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Year to Date",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "All Time",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Custom",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Overview",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Providers",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Billers",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Finance",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/activity/budgets",
+      "slug": "activity-budgets",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/budgets",
+      "title": "Budgets • Audit • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 378,
+      "counts": {
+        "buttons": 10,
+        "roleButtons": 0,
+        "links": 18,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/activity-budgets.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Runs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Costs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Budgets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Timeline",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/activity/timeline",
+      "slug": "activity-timeline",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/timeline",
+      "title": "Timeline • Audit • E2E Test Company • Paperclip",
+      "heading": "Audit",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 575,
+      "counts": {
+        "buttons": 13,
+        "roleButtons": 0,
+        "links": 18,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/activity-timeline.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Activity",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Runs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Costs",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Budgets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Timeline",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Zoom out",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Zoom in",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Reset zoom",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/decisions",
+      "slug": "decisions",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/decisions",
+      "title": "Decisions • E2E Test Company • Paperclip",
+      "heading": "DECISIONS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 345,
+      "counts": {
+        "buttons": 16,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/decisions.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps",
+      "slug": "apps",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "Connectors • Paperclip",
+      "heading": "CONNECTORS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 433,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/byo",
+      "slug": "apps-byo",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/byo",
+      "title": "Connect your own tool • Connectors • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 415,
+      "counts": {
+        "buttons": 6,
+        "roleButtons": 0,
+        "links": 21,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/tool-connections/byo",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-byo.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Continue",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/connect",
+      "slug": "apps-connect",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 407,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-connect.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/review",
+      "slug": "apps-review",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/review",
+      "title": "Review • Connectors • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 404,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 21,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-review.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/gateways",
+      "slug": "apps-gateways",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/gateways",
+      "title": "Gateways • Connectors • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 365,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 21,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-gateways.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/advanced",
+      "slug": "apps-advanced",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/advanced",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 345,
+      "counts": {
+        "buttons": 7,
+        "roleButtons": 0,
+        "links": 26,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-advanced.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Get help creating an MCP config",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/skills/studio",
+      "slug": "skills-studio",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/skills/studio",
+      "title": "Studio • Skills • E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 532,
+      "counts": {
+        "buttons": 7,
+        "roleButtons": 0,
+        "links": 21,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/skills-studio.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Org",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Select skill",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Create a new skill",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings",
+      "slug": "company-settings",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings",
+      "title": "Settings • E2E Test Company • E2E Test Company • Paperclip",
+      "heading": "General",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 498,
+      "counts": {
+        "buttons": 33,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 3,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings.png",
+      "buttons": [
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "button",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "button",
+          "occurrence": 1,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "button",
+          "occurrence": 2,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "button",
+          "occurrence": 3,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "button",
+          "occurrence": 4,
+          "result": "error",
+          "detail": "409 PATCH http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "name": "Anyone (default)",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "No cap",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Anyone (default)",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "No cap",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Anyone (default)",
+          "occurrence": 2,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "No cap",
+          "occurrence": 2,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Anyone (default)",
+          "occurrence": 3,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "No cap",
+          "occurrence": 3,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Anyone (default)",
+          "occurrence": 4,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "No cap",
+          "occurrence": 4,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Anyone (default)",
+          "occurrence": 5,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "No cap",
+          "occurrence": 5,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle username log censoring",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle keyboard shortcuts",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "3 days",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "7 days",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "14 days",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "1 week",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "2 weeks",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "4 weeks",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "1 month",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "3 months",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "6 months",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Always allow Share voted AI outputs automatically.",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Don't allow Keep voted AI outputs local only.",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Sign out",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "404 POST http://127.0.0.1:3197/api/auth/sign-out"
+        },
+        {
+          "name": "Archive organization",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "409 POST http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/archive"
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/members",
+      "slug": "company-settings-members",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/members",
+      "title": "Members • Settings • E2E Test Company • E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 502,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-members.png",
+      "buttons": [
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/profile",
+      "slug": "company-settings-instance-profile",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/profile",
+      "title": "Profile • Settings • Paperclip",
+      "heading": "Profile",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 338,
+      "counts": {
+        "buttons": 3,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 3,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-profile.png",
+      "buttons": [
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Upload photo",
+          "occurrence": 0,
+          "result": "os-dialog",
+          "detail": "native file picker"
+        },
+        {
+          "name": "Save profile",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/environments",
+      "slug": "company-settings-instance-environments",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/environments",
+      "title": "Environments • Settings • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 370,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-environments.png",
+      "buttons": [
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/experimental",
+      "slug": "company-settings-instance-experimental",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/experimental",
+      "title": "Experimental • Settings • Paperclip",
+      "heading": "Experimental",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 394,
+      "counts": {
+        "buttons": 24,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-experimental.png",
+      "buttons": [
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle beta skills experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle built-in agents experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle cases experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle chat connectors experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle decisions experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle environments experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle external objects experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle isolated workspaces experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle experimental file viewer setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle Paperclip Runner experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle simplified english interactions experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle first task plan proposal experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle status cards experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle Streamlined UI experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle summaries experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle Paperclip developer mode experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle managed environment only experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle guarded dev-server auto-restart",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle server info debug view experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle smoke lab experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle task plan decomposition panel experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle classic task interface experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Toggle goals sidebar link experimental setting",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/plugins",
+      "slug": "company-settings-instance-plugins",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/plugins",
+      "title": "Plugins • Settings • Organization • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 358,
+      "counts": {
+        "buttons": 17,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-plugins.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/adapters",
+      "slug": "company-settings-instance-adapters",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/adapters",
+      "title": "Adapters • Settings • Organization • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 321,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-adapters.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "no-effect",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Install Adapter",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 2,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 3,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 4,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 5,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 6,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 7,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 8,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 9,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 10,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 11,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 12,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 13,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 14,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Hide from agent menus",
+          "occurrence": 15,
+          "result": "not-present",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/secrets",
+      "slug": "company-settings-secrets",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/secrets",
+      "title": "Secrets • E2E Test Company • Paperclip",
+      "heading": "SECRETS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 396,
+      "counts": {
+        "buttons": 9,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-secrets.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Secrets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "My secrets",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Provider vaults",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Proposals",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Filter",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Folders",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Flat",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New secret",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New secret",
+          "occurrence": 1,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/export",
+      "slug": "company-export",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/export",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 333,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-export.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/board-chat",
+      "slug": "board-chat",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 354,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/board-chat.png",
+      "buttons": [
+        {
+          "name": "Select company",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/access",
+      "slug": "company-settings-instance-access",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/access",
+      "title": "Access • Instance settings • Settings • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 360,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-access.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/onboarding",
+      "slug": "onboarding",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/onboarding",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 408,
+      "counts": {
+        "buttons": 10,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/onboarding.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/status-cards",
+      "slug": "status-cards",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/status",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 410,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/status-cards.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/tasks",
+      "slug": "tasks",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 338,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/tasks.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/audit",
+      "slug": "audit",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity?mode=agents",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 540,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/audit.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/runs",
+      "slug": "runs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/runs",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 432,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/runs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/costs",
+      "slug": "costs",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/costs",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 356,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/costs.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/budgets",
+      "slug": "budgets",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/activity/budgets",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 640,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/budgets.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/browse",
+      "slug": "apps-browse",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 437,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-browse.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/connections",
+      "slug": "apps-connections",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 618,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-connections.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/vercel-connect",
+      "slug": "apps-vercel-connect",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 575,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-vercel-connect.png",
+      "buttons": [
+        {
+          "name": "Select company",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "404 GET http://127.0.0.1:3197/api/tool-connections/vercel-connect"
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/attention",
+      "slug": "apps-attention",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 450,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-attention.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/chat/connect",
+      "slug": "apps-chat-connect",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/chat/connect",
+      "title": "Connect chat • Connectors • E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 667,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 21,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-chat-connect.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/advanced/gateways",
+      "slug": "apps-advanced-gateways",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/advanced/gateways",
+      "title": "Gateways • Connectors • E2E Test Company • Paperclip",
+      "heading": "Apps",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 625,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 21,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-advanced-gateways.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/advanced/profiles/new",
+      "slug": "apps-advanced-profiles-new",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/advanced/profiles/new",
+      "title": "New profile • Access profiles • Apps • Organization • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 398,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 23,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-advanced-profiles-new.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "error",
+          "detail": "locator.click: Timeout 3000ms exceeded."
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/advanced/audit",
+      "slug": "apps-advanced-audit",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 453,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-advanced-audit.png",
+      "buttons": [
+        {
+          "name": "Select company",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/apps/advanced/run-your-own",
+      "slug": "apps-advanced-run-your-own",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 417,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/apps-advanced-run-your-own.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/environments",
+      "slug": "company-settings-environments",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/instance/environments",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 357,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-environments.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/cloud-upstream",
+      "slug": "company-settings-cloud-upstream",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/export",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 316,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-cloud-upstream.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/access",
+      "slug": "company-settings-access",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/access",
+      "title": "Access • Settings • E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 358,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 15,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-access.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/invites",
+      "slug": "company-settings-invites",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings/members?tab=invites",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 361,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-invites.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/import",
+      "slug": "company-import",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/import",
+      "title": "Import • Settings • E2E Test Company • E2E Test Company • Paperclip",
+      "heading": "Import source",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 488,
+      "counts": {
+        "buttons": 8,
+        "roleButtons": 0,
+        "links": 16,
+        "inputs": 4,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-import.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/tools",
+      "slug": "company-settings-tools",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/advanced/profiles",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 289,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-tools.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/tools",
+      "slug": "tools",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/apps/advanced/profiles",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 401,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/tools.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/settings",
+      "slug": "settings",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/settings",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 512,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/settings.png",
+      "buttons": [
+        {
+          "name": "E E2E Test Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Work",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Agents",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "AGENTS",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "Collapse Company",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        },
+        {
+          "name": "BO Board",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance",
+      "slug": "company-settings-instance",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 550,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": true
+    },
+    {
+      "path": "/company/settings/instance/general",
+      "slug": "company-settings-instance-general",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 479,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-general.png",
+      "buttons": [
+        {
+          "name": "Select company",
+          "occurrence": 0,
+          "result": "not-present",
+          "detail": ""
+        },
+        {
+          "name": "New Task",
+          "occurrence": 0,
+          "result": "ok",
+          "detail": ""
+        }
+      ],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/company/settings/instance/heartbeats",
+      "slug": "company-settings-instance-heartbeats",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/company/settings",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 419,
+      "counts": {
+        "buttons": 1,
+        "roleButtons": 0,
+        "links": 14,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/company-settings-instance-heartbeats.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/skills/studio/new",
+      "slug": "skills-studio-new",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/skills/studio/new",
+      "title": "New skill • Studio • Skills • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 366,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 22,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/skills-studio-new.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/skills",
+      "slug": "skills",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/skills",
+      "title": "Skills • E2E Test Company • Paperclip",
+      "heading": "SKILLS",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 453,
+      "counts": {
+        "buttons": 9,
+        "roleButtons": 0,
+        "links": 20,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/skills.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/issues/all",
+      "slug": "issues-all",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 425,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/issues-all.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/issues/active",
+      "slug": "issues-active",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 501,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/issues-active.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/issues/backlog",
+      "slug": "issues-backlog",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 416,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/issues-backlog.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/issues/done",
+      "slug": "issues-done",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 469,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/issues-done.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/issues/recent",
+      "slug": "issues-recent",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/issues",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 404,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/issues-recent.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/agents",
+      "slug": "agents",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/agents/all",
+      "title": "Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 415,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/agents.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/inbox/mine",
+      "slug": "inbox-mine",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/inbox/mine",
+      "title": "Inbox • Paperclip",
+      "heading": "INBOX",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 435,
+      "counts": {
+        "buttons": 14,
+        "roleButtons": 0,
+        "links": 17,
+        "inputs": 1,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/inbox-mine.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/inbox/requests",
+      "slug": "inbox-requests",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/inbox/requests",
+      "title": "Join Requests • Inbox • Organization • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 468,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 19,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/inbox-requests.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/design-guide",
+      "slug": "design-guide",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/design-guide",
+      "title": "Paperclip",
+      "heading": "Design Guide",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 888,
+      "counts": {
+        "buttons": 129,
+        "roleButtons": 0,
+        "links": 50,
+        "inputs": 13,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/attachments/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/content",
+          "status": 404
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/connection-intents/interaction-connection-intent-default/setup-options",
+          "status": 500
+        },
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/connection-intents/interaction-connection-intent-retry/setup-options",
+          "status": 500
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/design-guide.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    },
+    {
+      "path": "/instance/settings/adapters",
+      "slug": "instance-settings-adapters",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/instance/settings/adapters",
+      "title": "Adapters • Settings • Organization • E2E Test Company • Paperclip",
+      "heading": "Adapters",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 651,
+      "counts": {
+        "buttons": 22,
+        "roleButtons": 0,
+        "links": 19,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/repair-u1/shots/instance-settings-adapters.png",
+      "buttons": [],
+      "renderDone": true,
+      "buttonsDone": false
+    }
+  ]
+}

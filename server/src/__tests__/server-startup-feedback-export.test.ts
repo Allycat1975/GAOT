@@ -518,25 +518,37 @@ describe("startServer feedback export wiring", () => {
     });
   });
 
-  it("never invokes the retired review detector at startup or on periodic recovery", async () => {
+  it("never runs periodic heartbeat recovery when the scheduler is enabled (invariant 5)", async () => {
     loadConfigMock.mockReturnValue(buildTestConfig({
       heartbeatSchedulerEnabled: true,
       heartbeatSchedulerIntervalMs: 30000,
     }));
     const retiredDetector = vi.fn(async () => ({ created: 1, updated: 1, failed: 0 }));
     const runtime = Object.assign(heartbeatServiceMock, { reconcileProductivityReviews: retiredDetector });
-    let intervalCallback: (() => void) | null = null;
+    // Collect *every* registered interval, not just the last one: with the
+    // run-minting tick refused, the remaining timers are housekeeping only.
+    const intervalCallbacks: Array<() => void> = [];
     const setIntervalSpy = vi.spyOn(globalThis, "setInterval").mockImplementation(((callback: () => void) => {
-      intervalCallback = callback;
+      intervalCallbacks.push(callback);
       return 1 as unknown as ReturnType<typeof setInterval>;
     }) as typeof setInterval);
     try {
       await startServer();
+      // Startup recovery runs once…
       expect(heartbeatServiceMock.sweepStaleIssueLocks).toHaveBeenCalledTimes(1);
-      expect(intervalCallback).not.toBeNull();
-      intervalCallback?.();
+      expect(intervalCallbacks.length).toBeGreaterThan(0);
+      for (const callback of intervalCallbacks) {
+        try {
+          callback();
+        } catch {
+          // A housekeeping sweep may reject against the stubbed db; that is
+          // unrelated to the assertion below.
+        }
+      }
       await new Promise<void>((resolve) => setImmediate(resolve));
-      expect(heartbeatServiceMock.sweepStaleIssueLocks).toHaveBeenCalledTimes(2);
+      // …and never again: the periodic callback that used to repeat it was the
+      // heartbeat scheduler tick, which is no longer registered.
+      expect(heartbeatServiceMock.sweepStaleIssueLocks).toHaveBeenCalledTimes(1);
       expect(retiredDetector).not.toHaveBeenCalled();
     } finally {
       delete (runtime as Partial<typeof runtime>).reconcileProductivityReviews;
@@ -544,7 +556,7 @@ describe("startServer feedback export wiring", () => {
     }
   });
 
-  it("keeps routine ticks and setup cleanup active when heartbeat scheduling is suppressed", async () => {
+  it("refuses the run-minting tick when heartbeat scheduling is suppressed, but still runs startup cleanup", async () => {
     loadConfigMock.mockReturnValue(buildTestConfig({
       heartbeatSchedulerEnabled: true,
       heartbeatSchedulerIntervalMs: 30000,
@@ -553,11 +565,11 @@ describe("startServer feedback export wiring", () => {
       suppressed: true,
       reason: "worktree_instance",
     });
-    let intervalCallback: (() => void) | null = null;
+    const intervalCallbacks: Array<() => void> = [];
     const setIntervalSpy = vi
       .spyOn(globalThis, "setInterval")
       .mockImplementation(((callback: () => void) => {
-        intervalCallback = callback;
+        intervalCallbacks.push(callback);
         return 1 as unknown as ReturnType<typeof setInterval>;
       }) as typeof setInterval);
 
@@ -568,17 +580,23 @@ describe("startServer feedback export wiring", () => {
       expect(heartbeatServiceMock.tickTimers).not.toHaveBeenCalled();
       expect(environmentCustomImagesServiceMock.cleanupExpiredSetupSessions).toHaveBeenCalledTimes(1);
 
-      expect(intervalCallback).not.toBeNull();
-      intervalCallback?.();
+      // Fire every registered timer. The heartbeat tick — which carried the
+      // suppressed-scheduling check, the external-object refresh and the
+      // routine trigger tick — was never registered (PRD §3.1 invariant 5), so
+      // none of that work happens on a timer any more.
+      for (const callback of intervalCallbacks) {
+        try {
+          callback();
+        } catch {
+          // Housekeeping sweeps may reject against the stubbed db.
+        }
+      }
       await Promise.resolve();
       await Promise.resolve();
 
       expect(heartbeatServiceMock.tickTimers).not.toHaveBeenCalled();
-      expect(externalObjectsServiceMock.refreshDueObjectsForActiveCompanies).toHaveBeenCalledTimes(1);
-      expect(issueThreadInteractionServiceMock.sweepMergedPullRequestConfirmations).toHaveBeenCalledTimes(1);
-      expect(executionWorkspaceServiceMock.sweepTerminalWorkspaces).toHaveBeenCalledTimes(1);
-      expect(routineServiceMock.tickScheduledTriggers).toHaveBeenCalledTimes(1);
-      expect(environmentCustomImagesServiceMock.cleanupExpiredSetupSessions).toHaveBeenCalledTimes(2);
+      expect(routineServiceMock.tickScheduledTriggers).not.toHaveBeenCalled();
+      expect(environmentCustomImagesServiceMock.cleanupExpiredSetupSessions).toHaveBeenCalledTimes(1);
     } finally {
       setIntervalSpy.mockRestore();
     }

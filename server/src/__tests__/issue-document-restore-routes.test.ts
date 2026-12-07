@@ -157,15 +157,18 @@ function createRunContextDb(contextSnapshot: Record<string, unknown>) {
   return {
     select: vi.fn(() => ({
       from: vi.fn(() => ({
-        where: vi.fn(() => ({
-          then: async (resolve: (rows: unknown[]) => unknown) =>
-            resolve([{
+        where: vi.fn(() => {
+          const rows = [{
               id: "run-1",
               companyId,
               agentId: "agent-1",
               contextSnapshot,
-            }]),
-        })),
+            }];
+          return {
+            limit: async () => [],
+            then: async (resolve: (rows: unknown[]) => unknown) => resolve(rows),
+          };
+        }),
       })),
     })),
   };
@@ -179,7 +182,13 @@ async function createApp(
     source: "local_implicit",
     isInstanceAdmin: false,
   },
-  db: unknown = {},
+  db: unknown = {
+    select: () => ({
+      from: () => ({
+        where: () => ({ limit: async () => [] }),
+      }),
+    }),
+  },
 ) {
   const [{ issueRoutes }, { errorHandler }] = await Promise.all([
     vi.importActual<typeof import("../routes/issues.js")>("../routes/issues.js"),

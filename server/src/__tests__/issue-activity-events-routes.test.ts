@@ -51,6 +51,15 @@ const mockRunnerGoalService = vi.hoisted(() => ({
   act: vi.fn(),
 }));
 
+function routeQueryResult<T>(rows: T[]) {
+  return {
+    limit: async () => rows,
+    orderBy: async () => rows,
+    then: (resolve: (value: T[]) => unknown, reject?: (reason: unknown) => unknown) =>
+      Promise.resolve(rows).then(resolve, reject),
+  };
+}
+
 function registerModuleMocks() {
   vi.doMock("../services/access.js", () => ({
     accessService: () => mockAccessService,
@@ -136,7 +145,13 @@ function registerModuleMocks() {
   }));
 }
 
-async function createApp(db: unknown = {}) {
+async function createApp(db: unknown = {
+  select: () => ({
+    from: () => ({
+      where: () => routeQueryResult([]),
+    }),
+  }),
+}) {
   const [{ issueRoutes }, { errorHandler }] = await Promise.all([
     vi.importActual<typeof import("../routes/issues.js")>("../routes/issues.js"),
     vi.importActual<typeof import("../middleware/index.js")>("../middleware/index.js"),
@@ -497,15 +512,15 @@ describe("issue activity event routes", () => {
     const dbMock = {
       select: vi.fn(() => ({
         from: (table: unknown) => ({
-          where: async () => {
+        where: () => {
             const tableName = getTableName(table as Parameters<typeof getTableName>[0]);
             if (tableName === "project_workspaces") {
-              return [{ id: previousProjectWorkspaceId, name: "Main workspace" }];
+              return routeQueryResult([{ id: previousProjectWorkspaceId, name: "Main workspace" }]);
             }
             if (tableName === "execution_workspaces") {
-              return [{ id: nextExecutionWorkspaceId, name: "Feature workspace" }];
+              return routeQueryResult([{ id: nextExecutionWorkspaceId, name: "Feature workspace" }]);
             }
-            return [];
+            return routeQueryResult([]);
           },
         }),
       })),
@@ -569,10 +584,12 @@ describe("issue activity event routes", () => {
     const dbMock = {
       transaction: async (callback: (tx: unknown) => Promise<unknown>) => callback({}),
       select: () => ({
-        from: () => ({
-          where: () => ({
-            orderBy: async () => [handoffActivityRow],
-          }),
+        from: (table: unknown) => ({
+          where: () => routeQueryResult(
+            getTableName(table as Parameters<typeof getTableName>[0]) === "genesis_projection_bindings"
+              ? []
+              : [handoffActivityRow],
+          ),
         }),
       }),
     };
@@ -611,9 +628,7 @@ describe("issue activity event routes", () => {
     const dbMock = {
       select: () => ({
         from: () => ({
-          where: () => ({
-            orderBy: async () => [],
-          }),
+          where: () => routeQueryResult([]),
         }),
       }),
     };

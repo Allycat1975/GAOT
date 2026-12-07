@@ -95,6 +95,7 @@ import {
   normalizeIssueIdentifier as normalizeIssueReferenceIdentifier,
 } from "@paperclipai/shared";
 import { conflict, HttpError, notFound, unprocessable } from "../errors.js";
+import { assertIssueMutationIsNotCanonicalProjection } from "../mycelium/issue-projection-guard.js";
 import { isForeignKeyViolation } from "../db-errors.js";
 import { logger } from "../middleware/logger.js";
 import { parseObject } from "../adapters/utils.js";
@@ -10737,6 +10738,9 @@ export function issueService(db: Db) {
           .for("update")
           .then((rows: Array<typeof issues.$inferSelect>) => rows[0] ?? null);
         if (!receiptExisting) return null;
+        // Do this after locking the target issue. Every ordinary mutation path
+        // (including direct service consumers) goes through this point.
+        await assertIssueMutationIsNotCanonicalProjection(tx, receiptExisting);
         if (actorAgentId && patch.status === "done") {
           const [review] = await tx.select({ id: toolActionRequests.id }).from(toolActionRequests).where(and(eq(toolActionRequests.companyId, existing.companyId), eq(toolActionRequests.issueId, id), inArray(toolActionRequests.status, ["pending", "approved", "executing"]))).limit(1);
           if (review) throw conflict("This task is waiting for a connection review. Finish unrelated work, then yield in_review without retrying the governed call.", { code: "tool_review_pending", actionRequestId: review.id });
@@ -11171,6 +11175,10 @@ export function issueService(db: Db) {
         .where(eq(issues.id, id))
         .then((rows) => rows[0] ?? null);
       if (!issueCompany) throw notFound("Issue not found");
+      await assertIssueMutationIsNotCanonicalProjection(db, {
+        id,
+        companyId: issueCompany.companyId,
+      });
       await assertAssignableAgent(db, issueCompany.companyId, agentId, {
         kind: "work",
       });
@@ -11584,6 +11592,7 @@ export function issueService(db: Db) {
           .then((rows) => rows[0] ?? null);
 
         if (!existing) return null;
+        await assertIssueMutationIsNotCanonicalProjection(tx, existing);
         if (
           actorAgentId &&
           existing.assigneeAgentId &&
@@ -11645,6 +11654,7 @@ export function issueService(db: Db) {
         const existing = await tx
           .select({
             id: issues.id,
+            companyId: issues.companyId,
             checkoutRunId: issues.checkoutRunId,
             executionRunId: issues.executionRunId,
           })
@@ -11652,6 +11662,7 @@ export function issueService(db: Db) {
           .where(eq(issues.id, id))
           .then((rows) => rows[0] ?? null);
         if (!existing) return null;
+        await assertIssueMutationIsNotCanonicalProjection(tx, existing);
 
         const patch: Partial<typeof issues.$inferInsert> = {
           checkoutRunId: null,
@@ -11848,6 +11859,17 @@ export function issueService(db: Db) {
       };
 
       return db.transaction(async (tx) => {
+        const existing = await tx
+          .select({ id: issueComments.id, issueId: issueComments.issueId, companyId: issueComments.companyId })
+          .from(issueComments)
+          .where(eq(issueComments.id, commentId))
+          .for("update")
+          .then((rows) => rows[0] ?? null);
+        if (!existing) return null;
+        await assertIssueMutationIsNotCanonicalProjection(tx, {
+          id: existing.issueId,
+          companyId: existing.companyId,
+        });
         const [comment] = await tx
           .delete(issueComments)
           .where(eq(issueComments.id, commentId))
@@ -11881,6 +11903,17 @@ export function issueService(db: Db) {
       };
 
       return db.transaction(async (tx) => {
+        const existing = await tx
+          .select({ id: issueComments.id, issueId: issueComments.issueId, companyId: issueComments.companyId })
+          .from(issueComments)
+          .where(and(eq(issueComments.id, commentId), isNull(issueComments.deletedAt)))
+          .for("update")
+          .then((rows) => rows[0] ?? null);
+        if (!existing) return null;
+        await assertIssueMutationIsNotCanonicalProjection(tx, {
+          id: existing.issueId,
+          companyId: existing.companyId,
+        });
         const now = new Date();
         const [comment] = await tx
           .update(issueComments)
@@ -11968,6 +12001,10 @@ export function issueService(db: Db) {
         .then((rows: Array<{ companyId: string }>) => rows[0] ?? null);
 
       if (!issue) throw notFound("Issue not found");
+      await assertIssueMutationIsNotCanonicalProjection(dbOrTx, {
+        id: issueId,
+        companyId: issue.companyId,
+      });
 
       const currentUserRedactionOptions = {
         // Keep every read on the caller's transaction connection. Re-entering
@@ -12541,6 +12578,7 @@ export function issueService(db: Db) {
       if (!issue) throw notFound("Issue not found");
 
       return db.transaction(async (tx) => {
+        await assertIssueMutationIsNotCanonicalProjection(tx, issue);
         if (input.createdByAgentId && input.issueCommentId) {
           const [lockedIssue] = await tx
             .select({ id: issues.id })
@@ -12839,6 +12877,10 @@ export function issueService(db: Db) {
           .where(eq(issueAttachments.id, id))
           .then((rows) => rows[0] ?? null);
         if (!existing) return null;
+        await assertIssueMutationIsNotCanonicalProjection(tx, {
+          id: existing.issueId,
+          companyId: existing.companyId,
+        });
 
         await tx.delete(issueAttachments).where(eq(issueAttachments.id, id));
         await tx.delete(assets).where(eq(assets.id, existing.assetId));

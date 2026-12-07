@@ -231,6 +231,17 @@ export function actorMiddleware(db: Db, opts: ActorMiddlewareOptions): RequestHa
 
     const runIdHeader = req.header("x-paperclip-run-id");
 
+    // The Mycelium projection-ingest endpoint authenticates its own one-way
+    // service bearer. Do not parse that bearer as a GAOT board key or agent JWT
+    // first; the route's timing-safe service-token check is the authority for
+    // this exact path. Keep this exemption narrow and method-specific so no
+    // other API route bypasses actor authentication.
+    if (req.method === "POST" && req.originalUrl.split("?", 1)[0] === "/api/mycelium/projections/reconcile") {
+      if (runIdHeader) req.actor.runId = runIdHeader;
+      next();
+      return;
+    }
+
     const authHeader = req.header("authorization");
     const hasBearerCredentials = /^bearer(?:\s|$)/i.test(authHeader ?? "");
 

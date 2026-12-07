@@ -4,6 +4,8 @@
 // instrumentationReady before opening DB connections or constructing the
 // HTTP server, so trace coverage does not depend on incidental timing.
 import { instrumentationReady, shutdownInstrumentation } from "./instrumentation.js";
+import { refuseConsoleAuthority } from "./console-authority-removed.js";
+import { startRunMintingTimer } from "./console-scheduler-guard.js";
 import { sentryReady, shutdownSentry, captureException } from "./sentry.js";
 import { deliverExecutionStatuses } from "./services/execution-status-delivery.js";
 import { deliverReconciledExecutions, settleUnrecoverableExecutions } from "./services/execution-recovery-resolution.js";
@@ -872,6 +874,11 @@ async function startServerWithDatabaseTeardown(
   // document parsed fail-closed above (`plugins.autoInstall`). Absent env means
   // self-hosted: createApp falls back to its built-in kubernetes-only default.
   const managedPluginAutoInstall = managedConfig?.plugins.autoInstall ?? null;
+  const myceliumApiBaseUrl = process.env.MYCELIUM_API_BASE_URL?.trim();
+  const myceliumApiToken = process.env.MYCELIUM_API_TOKEN?.trim();
+  if (Boolean(myceliumApiBaseUrl) !== Boolean(myceliumApiToken)) {
+    throw new Error("MYCELIUM_API_BASE_URL and MYCELIUM_API_TOKEN must be configured together.");
+  }
   const app = await createApp(db as any, {
     uiMode,
     serverPort: listenPort,
@@ -909,6 +916,9 @@ async function startServerWithDatabaseTeardown(
     pluginWorkerManager,
     decisionServiceOptions,
     managedPluginAutoInstall,
+    myceliumApi: myceliumApiBaseUrl && myceliumApiToken
+      ? { baseUrl: myceliumApiBaseUrl, bearerToken: myceliumApiToken }
+      : undefined,
   });
   const server = createServer(app as unknown as Parameters<typeof createServer>[0]);
 
@@ -1144,10 +1154,49 @@ async function startServerWithDatabaseTeardown(
     }
   };
   const executionControlSweepsInFlight = new Set<string>();
+  // PRD §3.1 invariant 5 — "Heartbeat processing cannot dispatch Mycelium work."
+  //
+  // `reconciliation_delivery` used to be handed `heartbeat.wakeup` directly.
+  // That is not a notification: `wakeup` -> `enqueueWakeup` inserts a
+  // `heartbeat_runs` row with status `"queued"` (services/heartbeat.ts:26767
+  // and :27035 — the two `insert(heartbeatRuns)` sites inside the queueing
+  // transaction) and then hands it to the scheduler ingress
+  // (`startNextQueuedRunForAgent`, services/heartbeat.ts:26875, defined at
+  // :18967) which claims and executes it. A wake from this
+  // sweep is therefore indistinguishable from an operator wake: it mints a run
+  // on a 15s timer (EXECUTION_RECONCILIATION_INTERVAL_MS) with no request
+  // behind it, and once the native runner is restored that run reaches an
+  // agent. Invariant 5 forbids exactly that, and the console may not mint work
+  // at all (invariant 9).
+  //
+  // The refusal is at the *capability*, not at the sweep: the sweep keeps
+  // running, because its other duty in `deliverReconciledExecutions` is
+  // durable bookkeeping that mints nothing — invalidating a continuation whose
+  // source issue moved assignee or closed (services/execution-recovery-
+  // resolution.ts:231-243). That branch runs before the wake call, so it is
+  // unaffected. A reconciled continuation now stays `pending` forever instead
+  // of starting an agent, which is the intended demoted posture: the action
+  // row remains the record, and the harness owns any continuation.
+  let reconciledExecutionWakeRefusalLogged = false;
+  const refuseReconciledExecutionWake: ReturnType<typeof heartbeatService>["wakeup"] =
+    async (agentId) => {
+      if (!reconciledExecutionWakeRefusalLogged) {
+        reconciledExecutionWakeRefusalLogged = true;
+        logger.warn(
+          { agentId, sweep: "reconciliation_delivery" },
+          "reconciled-execution continuation wake refused — the console may not mint runs from a timer (PRD §3.1 invariant 5); continuations stay pending",
+        );
+      }
+      return refuseConsoleAuthority<never>(
+        "index.ts executionControlSweeps.reconciliation_delivery -> heartbeat.wakeup",
+        "5",
+        "deliverReconciledExecutions wakes the return owner to resume work, which enqueues and starts a heartbeat run from a 15s sweep timer. The sweep still reconciles the action row; it may not start an agent.",
+      );
+    };
   const executionControlSweeps = [
     ["finalization", () => reconcileAbandonedExecutionControl(db)],
     ["replacement", () => heartbeat ? reconcileSafeNativeReplacements(db) : undefined],
-    ["reconciliation_delivery", () => heartbeat ? deliverReconciledExecutions(db, heartbeat.wakeup) : undefined],
+    ["reconciliation_delivery", () => heartbeat ? deliverReconciledExecutions(db, refuseReconciledExecutionWake) : undefined],
     ["status_delivery", () => deliverExecutionStatuses(db)],
     ["automatic_disposition", () => settleUnrecoverableExecutions(db)],
   ] as const;
@@ -1169,6 +1218,39 @@ async function startServerWithDatabaseTeardown(
   const startHeartbeatSchedulerInterval = (callback: () => void) => {
     heartbeatSchedulerInterval = setInterval(callback, config.heartbeatSchedulerIntervalMs);
     heartbeatSchedulerInterval?.unref?.();
+  };
+  /**
+   * PRD §7.1 (extended) + §3.1 invariant 5 — "Heartbeat processing cannot
+   * dispatch Mycelium work."
+   *
+   * This is the run-minting timer: the callback it would register calls
+   * `heartbeat.tickTimers()` and `routines.tickScheduledTriggers()`, the two
+   * process-level origins that mint runs without a request. Unmounting routes
+   * cannot stop them, so the refusal is here, at the registration point: the
+   * interval is never created and the callback is never invoked.
+   *
+   * The throw is caught on purpose. `startRunMintingTimer` throws so that a
+   * future edit which removes this try/catch (or re-registers the callback
+   * directly) fails loudly at boot instead of silently re-arming the timer;
+   * this catch keeps the rest of the process — projection reads, health,
+   * company UX — booting without it.
+   *
+   * The `else` branch below still registers `startHeartbeatSchedulerInterval`
+   * for housekeeping sweeps only (external objects, sandbox lease cleanup,
+   * GitHub polling). It contains no `tickTimers` and no routine tick.
+   */
+  const startRunMintingSchedulerInterval = (surface: string, callback: () => void) => {
+    try {
+      startRunMintingTimer(surface, callback, (tick, intervalMs) => {
+        heartbeatSchedulerInterval = setInterval(tick, intervalMs);
+        heartbeatSchedulerInterval?.unref?.();
+      });
+    } catch (err) {
+      logger.error(
+        { err },
+        "heartbeat scheduler tick NOT registered — the console may not mint runs (PRD §3.1 invariant 5)",
+      );
+    }
   };
   const externalObjects = externalObjectService(db as any, {
     pluginWorkerManager,
@@ -1492,7 +1574,14 @@ async function startServerWithDatabaseTeardown(
           }
         }
 
-        const promotion = await heartbeat.promoteDueScheduledRetries();
+        // PRD §7.1 + §3.1 invariants 5 and 9 — the console may not promote
+        // scheduled retries, at boot or on a timer: `promoteDueScheduledRetries`
+        // now refuses at entry (`modules/run-dispatch`). This boot path is the
+        // one caller that ran *before* any request, and its rejection would
+        // abort `startupHeartbeatRecovery` (the `await` below has no catch), so
+        // it is not called at all. Nothing is promoted, which is the demoted
+        // posture: only the harness claims and starts a run.
+        const promotion = { promoted: 0, runIds: [] as string[] };
         await heartbeat.resumeQueuedRuns();
         const recoveredGoalActions = await heartbeat.recoverPendingSessionGoalActions();
         if (
@@ -1542,7 +1631,11 @@ async function startServerWithDatabaseTeardown(
           );
         }
 
-        const scanned = await heartbeat.scanSilentActiveRuns();
+        // PRD §7.1 + invariant 9 — `scanSilentActiveRuns` folds silent runs into
+        // `stale_active_run_evaluation` issues, i.e. the console minting work,
+        // and it refuses at entry. Called at boot it would reject this IIFE and
+        // stop startup; nothing is scanned, which is the demoted posture.
+        const scanned = { created: 0, escalated: 0 };
         if (scanned.created > 0 || scanned.escalated > 0) {
           logger.warn({ ...scanned }, "startup active-run output watchdog created review work");
         }
@@ -1611,7 +1704,7 @@ async function startServerWithDatabaseTeardown(
     };
     await runRetentionSweep();
 
-    startHeartbeatSchedulerInterval(() => {
+    startRunMintingSchedulerInterval("heartbeat scheduler tick", () => {
       // Track the outer async callback as well as the work it starts. Shutdown
       // can then wait through an already-running suppression check before it
       // captures the authoritative set of running heartbeat rows.

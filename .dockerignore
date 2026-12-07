@@ -1,6 +1,14 @@
 .git
 .github
 .paperclip
+.forest-gaot-local
+.local-state
+.runtime
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.dpapi
 .pnpm-store
 node_modules
 **/node_modules

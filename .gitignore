@@ -78,3 +78,6 @@ tests/storybook-visual/playwright-report/
 .vercel/
 .env.local
 test-results/
+
+# GAOT local runtime state (database, dev home) - never commit
+.local-state/
