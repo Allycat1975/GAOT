@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marketing System Automation"
+  short_description: "Automate the five marketing functions"
+  default_prompt: "Use $marketing-system-automation to map a campaign bottleneck into prompts, skills, loops, routines, and human review gates."

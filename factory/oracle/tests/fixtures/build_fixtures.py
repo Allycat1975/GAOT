@@ -633,10 +633,30 @@ def build_index() -> None:
     })
 
 
+def bundle_workspace(name: str) -> None:
+    """Freeze a workspace's git history into a deterministic bundle and drop its .git.
+
+    The bundle keeps the commit (and therefore the manifest's git_anchor) reproducible while
+    the release tree tracks only plain files: a nested .git directory cannot itself be
+    committed into an outer git repository.
+    """
+    workspace = HERE / name
+    bundle = HERE / f"{name}.bundle"
+    if bundle.exists():
+        bundle.unlink()
+    subprocess.run(
+        ["git", *GIT_CONFIG, "-C", str(workspace), "bundle", "create", str(bundle), "--all"],
+        check=True, capture_output=True, text=True,
+    )
+    force_rmtree(workspace / ".git")
+
+
 def main() -> None:
     build_fabricated()
     build_genuine()
     build_forged()
+    bundle_workspace("genuine_run_workspace")
+    bundle_workspace("forged_run_workspace")
     build_index()
     for name in ("fabricated_run", "genuine_run", "forged_run"):
         print(f"built {HERE / name}")

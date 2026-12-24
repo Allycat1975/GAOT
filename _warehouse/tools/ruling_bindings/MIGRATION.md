@@ -14,7 +14,7 @@ Line numbers are current as of this writing but the files are being edited concu
 
 Before this work the repo had no markers at all. The check now finds 6 markers, 1 error and
 14 undeclared strength-9/10 nodes. Two of the 6 markers are already live at the hand-off
-nodes' own call sites in the runner — `runner.py:1841` (root-of-trust) and `runner.py:2100`
+nodes' own call sites in the runner — `runner.py:2013` (root-of-trust) and `runner.py:2272`
 (rollback) — so those halves are done; what remains is the `binds:` frontmatter and the two
 durability-layer sites below. The two entries below clear two of those fourteen and are
 the two that hold doctrine, not paperwork.
@@ -92,7 +92,7 @@ line 47, `class LocalAnchor` line 166). Insert immediately **above** line 253:
 ```
 
 **Second site — the place the decision is actually made.** `factory/oracle/authenticity.py`,
-`def _seal(verdict: dict, context: dict) -> dict:` at **line 1159**. It sets
+`def _seal(verdict: dict, context: dict) -> dict:` at **line 1210**. It sets
 `identity.anchored` and refuses to claim attribution without a chain key. Put the marker at
 the top of its body:
 

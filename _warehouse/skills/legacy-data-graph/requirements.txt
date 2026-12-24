@@ -1,0 +1,20 @@
+# Core — Excel extraction (required)
+openpyxl>=3.1.0
+
+# Word documents
+python-docx>=1.1.0
+
+# PDF extraction
+pdfplumber>=0.11.0
+
+# VBA macro extraction from Excel (optional but recommended)
+# Extracts VBA modules, Sub/Function declarations from .xlsm/.xlsb files
+oletools>=0.60
+
+# ── PRODUCTISATION NOTES (not needed for v1) ──────────────────────────────
+# For vector + semantic search (Phase 2):
+#   pip install sentence-transformers chromadb
+# For Neo4j graph database (Phase 3):
+#   pip install neo4j
+# For a REST API wrapper (Phase 4):
+#   pip install fastapi uvicorn

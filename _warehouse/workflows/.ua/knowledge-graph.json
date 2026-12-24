@@ -1,0 +1,203 @@
+{
+  "version": "1.0.0",
+  "kind": "knowledge",
+  "project": {
+    "name": "WORKFLOWS INDEX",
+    "languages": [
+      "markdown"
+    ],
+    "frameworks": [
+      "karpathy-wiki"
+    ],
+    "description": "Knowledge graph for WORKFLOWS INDEX",
+    "analyzedAt": "2026-11-24T04:47:14.073540+00:00",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "article:CONTEXT",
+      "type": "article",
+      "name": "WORKFLOWS \u2014 CONTEXT",
+      "filePath": "CONTEXT.md",
+      "summary": "This folder holds multi-stage workflow templates: repeatable, staged operating sequences that are more specific than a standing `processes/` rule and broader than a single `skills/` invocation.",
+      "tags": [
+        "context"
+      ],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "category": "Context",
+        "content": "# WORKFLOWS \u2014 CONTEXT\n## Genesis Holdings | Warehouse \u2014 Multi-Stage Workflow Templates\n### Layer 3: Subfolder Context | JvC Compliant\n\n---\n\n## PURPOSE\n\nThis folder holds multi-stage workflow templates: repeatable, staged operating sequences that are\nmore specific than a standing `processes/` rule and broader than a single `skills/` invocation.\n\nThe folder was an empty placeholder until 2026-07-31. It now contains the first real Warehouse\nworkflow set: the role-harness certification workflows that turn role prose into an auditable,\ndeployable operating package, plus the Project CRO commercial activation workflow.\n\n---\n\n## WHAT'S HERE (verified 2026-07-31)\n\n| File | Purpose |\n|---|---|\n| `role-harness-build-and-certify.md` | Build path from role concept to certifiable harness |\n| `role-harness-audit-and-upgrade.md` | Upgrade loop for existing roles and avatars |\n| `project-cro-opportunity-to-rollout.md` | Project activation from complete knowledge recovery through opportunity closure and executable rollout |\n\n---\n\n## ROUTING\n\n| Task | File | Notes |\n|---|---|---|\n| Build a new role into a deployable harness | `role-harness-build-and-certify.md` | Use with `role-harness-certification-standard.md` |\n| Audit existing roles and close certifiability gaps | `role-harness-audit-and-upgrade.md` | Paired with `_warehouse/tools/role_harness_audit.py` |\n| Produce a complete Project commercial snapshot and optimal rollout | `project-cro-opportunity-to-rollout.md` | Uses the dedicated Project CRO process and skill |\n\nFor standing cross-session rules, still route to `processes/PROCESS_INDEX.md` first.\n\n---\n*CONTEXT.md | `_warehouse/workflows/` | Written 2026-07-29, updated 2026-07-31 | First real workflow templates now live here.*\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:project-cro-opportunity-to-rollout",
+      "type": "article",
+      "name": "WORKFLOW: PROJECT CRO OPPORTUNITY TO ROLLOUT",
+      "filePath": "project-cro-opportunity-to-rollout.md",
+      "summary": "Inputs:",
+      "tags": [
+        "project activation"
+      ],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "category": "Project Activation",
+        "content": "# WORKFLOW: PROJECT CRO OPPORTUNITY TO ROLLOUT\n## Runnable sequence for a complete commercial snapshot and optimal rollout\n### Created 2026-07-31\n\n## Invocation\n\nInputs:\n\n- `PROJECT_NAME`\n- known aliases and repositories, if any;\n- current objective or execution boundary; and\n- Guardian decisions or constraints.\n\nUse `_warehouse/skills/project-cro-opportunity-rollout/SKILL.md` and\n`_warehouse/processes/project-cro-opportunity-to-rollout.md`.\n\n## Workflow\n\n| Step | Action | Required checkpoint |\n|---|---|---|\n| 0 | Load Process Index, CRO avatar/KB, authority and active Group controls | Harness and authority confirmed |\n| 1 | Classify Project versus asset and define P&L/product boundary | Project CRO charter |\n| 2 | Search graph, filesystem, aliases, KBs, prior rollouts, repos and commercial records | Evidence manifest with gaps |\n| 3 | Verify code, tests, deployment, claims, target facts, demand and revenue | Current-state and contradiction register |\n| 4 | Map customers, assets, capacities, relationships, constraints and delivery economics | Complete Project understanding snapshot |\n| 5 | Run whole-market and target expansion search | Market/target universe |\n| 6 | Generate all revenue mechanisms from first principles | Opportunity universe |\n| 7 | Run Cooperative Leverage across all Group Projects and serious opportunities | CLX/internal-transfer register |\n| 8 | Score, concentration-veto and red-team inherited plus new strategies | Strategy comparison and red-team record |\n| 9 | Select immediate-cash, validation, scale and gated portfolio | Revenue architecture decision |\n| 10 | Design offers, prices, GENIE, content, outreach, sales, delivery, finance and controls | Complete rollout plan |\n| 11 | Convert rollout into atomic owned tasks and implement approved reversible work | Execution backlog plus test evidence |\n| 12 | Run closure gate, reconcile and harvest | `COMPLETE` or explicit `PROVISIONAL` status |\n\n## Stop Conditions\n\nPause only for a decision that is both material and non-reversible. Continue\nall unblocked research, design, verification and reversible implementation.\n\nDo not stop at:\n\n- a document inventory;\n- a summary of the inherited strategy;\n- a score without a new revenue architecture;\n- a few famous targets;\n- a market map without payers and paid next steps;\n- a leverage suggestion without rights/value/returns; or\n- a rollout without atomic execution tasks.\n\n## Completion Response\n\nReport concisely:\n\n1. whether the opportunity snapshot is `COMPLETE` or `PROVISIONAL`;\n2. the new strategy and why it wins;\n3. immediate cash, scale and gated lanes;\n4. highest-value Cooperative Leverage structures;\n5. artifacts created and verification performed; and\n6. the exact next execution entry point.\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:role-harness-audit-and-upgrade",
+      "type": "article",
+      "name": "ROLE HARNESS AUDIT AND UPGRADE",
+      "filePath": "role-harness-audit-and-upgrade.md",
+      "summary": "Use this workflow when a role already exists but may be incomplete, drifted, or not yet ready for automation.",
+      "tags": [
+        "role harness"
+      ],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "category": "Role Harness",
+        "content": "# ROLE HARNESS AUDIT AND UPGRADE\n## Multi-stage workflow for scoring current role packages and closing certifiability gaps\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nUse this workflow when a role already exists but may be incomplete, drifted, or not yet ready for\nautomation.\n\n---\n\n## INPUTS\n\n- target role(s) or the whole Warehouse\n- current audit output\n- desired target state (`FULL`, `CONDITIONAL`, or `DRAFT`)\n\n---\n\n## STAGES\n\n### Stage 1 \u2014 Scan the current surface\n\nRun:\n\n```powershell\npython _warehouse/tools/role_harness_audit.py\n```\n\nCollect:\n\n- readiness score\n- licence state\n- missing controls\n- counterpart presence (role/avatar pairing)\n\n### Stage 2 \u2014 Classify the gaps\n\nClassify missing items into four buckets:\n\n- foundation gaps\n  - no canonical source, weak scope, missing version\n- control gaps\n  - no authority envelope, no escalation model, no renewal triggers\n- operating-stack gaps\n  - missing KB, skills, processes, workflows, or tools\n- evidence gaps\n  - no audit artifact, no verification rule, no provenance contract\n\n### Stage 3 \u2014 Close the highest-leverage gaps first\n\nRecommended order:\n\n1. authority envelope\n2. KB contract\n3. workflow contract\n4. tool/runtime contract\n5. evidence contract\n6. counterpart promotion (`roles/` \u2192 `avatars/`) where needed\n\n### Stage 4 \u2014 Re-run the audit\n\nAfter edits, run the scanner again and confirm:\n\n- score moved upward\n- missing controls reduced\n- licence state improved only when justified\n\n### Stage 5 \u2014 Decide deployability\n\nInterpret the result conservatively:\n\n- `FULL` = deployable inside the stated envelope\n- `CONDITIONAL` = deployable only with named restrictions\n- `DRAFT` = useful reference, not automatable\n- `BLOCKED` = repair routing/authority before use\n\n### Stage 6 \u2014 Record the decision\n\nRecord:\n\n- what changed\n- why the new state is justified\n- what still blocks `FULL`\n\nIf the role will be automated, route follow-on work to the runtime layer next rather than leaving the\ndecision implicit.\n\n---\n\n## DONE WHEN\n\n- the current state is measured\n- the gaps are grouped, not guessed\n- the high-leverage fixes are applied\n- the audit is re-run\n- the role's deployability is explicit\n\n---\n*role-harness-audit-and-upgrade.md | `_warehouse/workflows/` | Created 2026-07-31 | Upgrade loop for existing roles and avatars.*\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:role-harness-build-and-certify",
+      "type": "article",
+      "name": "ROLE HARNESS BUILD AND CERTIFY",
+      "filePath": "role-harness-build-and-certify.md",
+      "summary": "Use this workflow when a role must move from idea or loose prompt into a certifiable operating harness that can later support automation.",
+      "tags": [
+        "role harness"
+      ],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "category": "Role Harness",
+        "content": "# ROLE HARNESS BUILD AND CERTIFY\n## Multi-stage workflow for turning a role concept into a deployable Genesis harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nUse this workflow when a role must move from idea or loose prompt into a certifiable operating\nharness that can later support automation.\n\nThis workflow implements the standard in:\n\n- `_warehouse/processes/role-harness-certification-standard.md`\n\n---\n\n## INPUTS\n\n- target role or avatar name\n- intended deployment scope\n- owner / reporting line\n- relevant KB sources\n- required skills\n- required processes\n- runtime tools or integrations\n\n---\n\n## STAGES\n\n### Stage 1 \u2014 Establish the canonical source\n\nCreate or confirm the primary file in `roles/` or `avatars/`.\n\nMust define:\n\n- stable name\n- role\n- scope\n- version\n- warehouse path\n\nOutput:\n\n- canonical role source confirmed\n\n### Stage 2 \u2014 Define the authority envelope\n\nWrite the minimum action model:\n\n- can act autonomously\n- must escalate\n- cannot decide\n- reports to\n\nOutput:\n\n- explicit authority envelope\n\n### Stage 3 \u2014 Attach the knowledge contract\n\nLink the role to:\n\n- a dedicated KB index, or\n- the named shared knowledge surfaces it depends on\n\nOutput:\n\n- KB contract attached\n\n### Stage 4 \u2014 Attach the operating stack\n\nName the:\n\n- required skills\n- required processes\n- required workflows\n- required tools/runtime surfaces\n\nOutput:\n\n- explicit operating stack\n\n### Stage 5 \u2014 Define the evidence contract\n\nSpecify how correct operation will be evidenced. Prefer concrete artifacts:\n\n- forced output formats\n- logs\n- audit trails\n- captured files read\n- review rubric\n- pass/fail checks\n\nOutput:\n\n- evidence contract\n\n### Stage 6 \u2014 Define renewal triggers\n\nList what forces re-audit:\n\n- authority shift\n- KB change\n- workflow change\n- tool/runtime change\n- model path change\n- scope expansion\n\nOutput:\n\n- renewal trigger set\n\n### Stage 7 \u2014 Audit the harness\n\nRun:\n\n```powershell\npython _warehouse/tools/role_harness_audit.py\n```\n\nReview the target role's:\n\n- readiness score\n- licence state\n- missing controls\n\nOutput:\n\n- baseline audit result\n\n### Stage 8 \u2014 Assign licence state and deployability\n\nUse the audit result to assign:\n\n- `FULL`\n- `CONDITIONAL`\n- `DRAFT`\n- `BLOCKED`\n\nOnly `FULL` or consciously-restricted `CONDITIONAL` roles should be promoted into automated or\nscheduled operation.\n\nOutput:\n\n- deployability decision\n\n---\n\n## DONE WHEN\n\n- the role has a canonical source\n- the authority envelope is explicit\n- KB, skills, processes, workflows, and tools are linked\n- evidence and renewal rules are written\n- the audit has been run\n- readiness score and licence state are recorded separately\n\n---\n*role-harness-build-and-certify.md | `_warehouse/workflows/` | Created 2026-07-31 | Build path from role concept to certifiable harness.*\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "topic:role-harness",
+      "type": "topic",
+      "name": "Role Harness",
+      "summary": "Category from index: Role Harness (2 articles)",
+      "tags": [
+        "category"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "topic:project-activation",
+      "type": "topic",
+      "name": "Project Activation",
+      "summary": "Category from index: Project Activation (1 articles)",
+      "tags": [
+        "category"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "topic:context",
+      "type": "topic",
+      "name": "Context",
+      "summary": "Category from index: Context (1 articles)",
+      "tags": [
+        "category"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "article:role-harness-build-and-certify",
+      "target": "topic:role-harness",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:role-harness-audit-and-upgrade",
+      "target": "topic:role-harness",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:project-cro-opportunity-to-rollout",
+      "target": "topic:project-activation",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:CONTEXT",
+      "target": "topic:context",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:role-harness",
+      "name": "Role Harness",
+      "description": "Role Harness (3 nodes)",
+      "nodeIds": [
+        "article:role-harness-build-and-certify",
+        "article:role-harness-audit-and-upgrade",
+        "topic:role-harness"
+      ]
+    },
+    {
+      "id": "layer:project-activation",
+      "name": "Project Activation",
+      "description": "Project Activation (2 nodes)",
+      "nodeIds": [
+        "article:project-cro-opportunity-to-rollout",
+        "topic:project-activation"
+      ]
+    },
+    {
+      "id": "layer:context",
+      "name": "Context",
+      "description": "Context (2 nodes)",
+      "nodeIds": [
+        "article:CONTEXT",
+        "topic:context"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Role Harness",
+      "description": "Explore the Role Harness section (2 articles)",
+      "nodeIds": [
+        "article:role-harness-build-and-certify",
+        "article:role-harness-audit-and-upgrade"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Project Activation",
+      "description": "Explore the Project Activation section (1 articles)",
+      "nodeIds": [
+        "article:project-cro-opportunity-to-rollout"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Context",
+      "description": "Explore the Context section (1 articles)",
+      "nodeIds": [
+        "article:CONTEXT"
+      ]
+    }
+  ]
+}

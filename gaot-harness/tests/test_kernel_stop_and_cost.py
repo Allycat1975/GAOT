@@ -318,10 +318,16 @@ class ManifestUnitShape(unittest.TestCase):
     """The manifest the run used must still parse and still name its output files."""
 
     def test_scale_manifest_units(self):
-        path = pathlib.Path("C:/Users/Laurien/AppData/Local/hermes/cache/scratch/scale-run-setup/"
-                            "scale_manifest.json")
-        if not path.is_file():
-            self.skipTest("scale manifest not present")
+        # The release tree carries the scale manifest that the run actually used; the
+        # original checkout path is kept as a fallback for the author's machine.
+        candidates = (
+            REPO / "_warehouse" / "tools" / "gaot1" / "manifests" / "scale12_manifest.json",
+            pathlib.Path("C:/Users/Laurien/AppData/Local/hermes/cache/scratch/"
+                         "scale-run-setup/scale_manifest.json"),
+        )
+        path = next((p for p in candidates if p.is_file()), None)
+        if path is None:
+            self.skipTest("scale manifest not present in the release tree or fallback path")
         manifest = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(len(manifest["units"]), 12)
         for unit in manifest["units"]:

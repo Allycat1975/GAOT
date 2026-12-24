@@ -2549,6 +2549,81 @@ def _write_attestation(directory: Path, run: Run, report: dict) -> Path:
     return target
 
 
+def _trust_tier(run_dir: Path, run: Run) -> dict:
+    """Report the anchor trust tier honestly: Profile L (local-only) vs Profile T (external).
+
+    A local anchor record is not an external witness. Profile L is represented as
+    ``local-only`` and this function never promotes it to an on-chain/ICP claim.
+    """
+    run_id = str((run.manifest or {}).get("run_id") or Path(run_dir).name)
+    anchor_path = None
+    seen = []
+    for parent in [Path(run_dir), *Path(run_dir).resolve().parents]:
+        seen.append(parent)
+        candidate = parent / "_anchors" / "ledger_anchors.jsonl"
+        if candidate.is_file():
+            anchor_path = candidate
+            break
+    record = None
+    if anchor_path is not None:
+        try:
+            for line in anchor_path.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                item = json.loads(line)
+                if isinstance(item, dict) and str(item.get("run_id")) == run_id:
+                    record = item
+        except (OSError, ValueError):
+            record = None
+    if record is None:
+        return {
+            "tier": "none",
+            "label": "unanchored",
+            "description": "no anchor record found for this run; the ledger is not anchored",
+            "anchor_file": str(anchor_path) if anchor_path else None,
+            "anchor": None,
+        }
+    ledger_path = Path(run_dir) / "ledger.jsonl"
+    head_hash = None
+    seq = None
+    try:
+        lines = [line for line in ledger_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if lines:
+            last = json.loads(lines[-1])
+            head_hash = last.get("entry_hash")
+            seq = last.get("seq", len(lines))
+    except (OSError, ValueError):
+        pass
+    kind = str(record.get("kind") or "")
+    external = bool(record.get("on_chain")) or record.get("certified") is True or "canister" in kind.lower() or "icp" in kind.lower()
+    matches = (record.get("head_hash") == head_hash and (record.get("seq") in (None, seq)))
+    tier = "T" if external else "L"
+    label = "external-anchored" if external else "local-only"
+    description = (
+        "Profile T external anchor (certified/on-chain witness)"
+        if external else
+        "Profile L local-only anchor: the witness is a local file on the same host; this is NOT "
+        "an external ICP/on-chain anchor and must not be represented as one"
+    )
+    return {
+        "tier": tier,
+        "label": label,
+        "description": description,
+        "anchor_file": str(anchor_path),
+        "anchor": {
+            "kind": record.get("kind"),
+            "witness": record.get("witness"),
+            "on_chain": bool(record.get("on_chain")),
+            "certified": bool(record.get("certified")),
+            "phase": record.get("phase"),
+            "seq": record.get("seq"),
+            "head_hash": record.get("head_hash"),
+            "published_at": record.get("published_at"),
+            "matches_ledger_head": bool(matches),
+        },
+    }
+
+
 def verify(run_dir: Path, contract_path: Path = DEFAULT_CONTRACT,
            input_manifest: Path | None = None, inbox: Path | None = None,
            workspace: Path | None = None, attestation: Path | None = None,
@@ -2620,6 +2695,7 @@ def verify(run_dir: Path, contract_path: Path = DEFAULT_CONTRACT,
 
     report = {
         "run_dir": str(run_dir),
+        "trust_tier": _trust_tier(run_dir, run),
         "contract": contract.get("contract"),
         "contract_version": contract.get("version"),
         "contract_integrity": integrity,
@@ -2699,6 +2775,12 @@ def render_table(report: dict) -> str:
         ignored = ", ".join(f"{item['id']}={item['declared']}->{item['enforced']}"
                             for item in integrity.get("severity_overrides_ignored") or [])
         lines.append(f"contract: severity overrides IGNORED (severity is fixed in code): {ignored}")
+    trust = report.get("trust_tier") or {}
+    if trust:
+        anchor_info = trust.get("anchor") or {}
+        lines.append(f"trust tier: {trust.get('tier')} ({trust.get('label')}) — {trust.get('description')}"
+                     + (f"; anchor matches ledger head: {anchor_info.get('matches_ledger_head')}"
+                        if anchor_info else ""))
     lines.append("")
     if report["complete"]:
         lines.append("COMPLETENESS: PASS — every blocking artefact is present and valid.")

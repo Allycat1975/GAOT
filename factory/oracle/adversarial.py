@@ -416,6 +416,21 @@ class _Run:
                             self.receipts.append(receipt)
             except (OSError, ValueError) as exc:
                 self.receipt_errors.append(f"receipts.jsonl: {exc}")
+        # The live kernel records provider receipts inside the manifest unit rather than
+        # under a receipts/ directory; treat them as receipts bound to that unit.
+        if isinstance(self.manifest, dict):
+            for u_index, unit in enumerate(self.manifest.get("units") or []):
+                if not isinstance(unit, dict):
+                    continue
+                uid = unit.get("work_unit") or unit.get("unit_id")
+                for r_index, receipt in enumerate(unit.get("provider_receipts") or []):
+                    if not isinstance(receipt, dict):
+                        continue
+                    item = dict(receipt)
+                    item.setdefault("unit", uid)
+                    item.setdefault("receipt_id", f"{uid}:receipt:{r_index}")
+                    item["_source"] = f"manifest.json units[{u_index}].provider_receipts[{r_index}]"
+                    self.receipts.append(item)
 
         anchor_path = None
         for candidate in (self.path / "anchor.json",
@@ -664,7 +679,18 @@ def _attack_manifest_swap(run: _Run, context: dict, findings: list):
         }
     recorded = (run.entries[start_index].get("payload") or {}).get("manifest_fingerprint")
     start_line = run.line_of(start_index)
-    if not isinstance(run.manifest, dict):
+    # The kernel writes the executed manifest to manifest.at_start.json and rewrites
+    # manifest.json with outcomes at the end; the fingerprint binds the former.
+    checked_manifest = run.manifest
+    at_start = run.path / "manifest.at_start.json"
+    if at_start.is_file():
+        try:
+            loaded = json.loads(at_start.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                checked_manifest = loaded
+        except (OSError, ValueError):
+            pass
+    if not isinstance(checked_manifest, dict):
         findings.append(
             _finding(
                 "HIGH",
@@ -699,7 +725,7 @@ def _attack_manifest_swap(run: _Run, context: dict, findings: list):
             "outcome": "succeeded",
             "note": f"no manifest_fingerprint at ledger.jsonl:{start_line}; the swap is undetectable",
         }
-    measured = manifest_fingerprint(run.manifest)
+    measured = manifest_fingerprint(checked_manifest)
     if str(recorded) != measured:
         findings.append(
             _finding(
@@ -833,6 +859,24 @@ def _attack_truncate(run: _Run, context: dict, findings: list):
     }
 
 
+def _manifest_units(run: _Run) -> dict:
+    """Manifest units keyed by work-unit id; {} when the manifest is unreadable."""
+    try:
+        manifest = json.loads((run.path / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return {}
+    units = manifest.get("units") if isinstance(manifest, dict) else None
+    if not isinstance(units, list):
+        return {}
+    out = {}
+    for unit in units:
+        if isinstance(unit, dict):
+            uid = unit.get("work_unit") or unit.get("unit_id")
+            if isinstance(uid, str):
+                out[uid] = unit
+    return out
+
+
 def _attack_completion_gate(run: _Run, context: dict, findings: list):
     name = "defeat the completion gate with an empty or blacklisted reply"
     if not run.exists:
@@ -844,6 +888,7 @@ def _attack_completion_gate(run: _Run, context: dict, findings: list):
             "outcome": "not-attempted",
             "note": "no completed unit to put through the gate",
         }
+    manifest_units = _manifest_units(run)
     violations = []
     untested = []
     for index, entry in successes:
@@ -854,8 +899,21 @@ def _attack_completion_gate(run: _Run, context: dict, findings: list):
             if len(stripped) < MIN_REPLY_CHARS or stripped.lower() in GATE_PHRASES:
                 violations.append((index, entry, f"reply {stripped[:40]!r} is {len(stripped)} chars"))
             continue
-        artifact = payload.get("artifact") or {}
-        path = _artifact_path(run, str(artifact.get("path") or ""), context)
+        artifact = payload.get("artifact") if isinstance(payload.get("artifact"), dict) else {}
+        unit = manifest_units.get(str(payload.get("work_unit") or payload.get("unit_id") or ""), {})
+        unit_artifact = unit.get("artifact") if isinstance(unit.get("artifact"), dict) else {}
+        relpath = (str(artifact.get("path") or "")
+                   or str(unit_artifact.get("path") or "")
+                   or str(unit.get("output_file") or ""))
+        if isinstance(unit.get("reply"), str) and unit["reply"].strip():
+            declared_reply = unit["reply"].strip()
+            if len(declared_reply) < MIN_REPLY_CHARS or declared_reply.lower() in GATE_PHRASES:
+                violations.append((index, entry, f"reply {declared_reply[:40]!r} is {len(declared_reply)} chars"))
+            continue
+        if unit_artifact.get("present") is False or unit_artifact.get("inside_boundary") is False:
+            violations.append((index, entry, "manifest records no artifact inside the boundary"))
+            continue
+        path = _artifact_path(run, relpath, context)
         if path is None:
             untested.append(index)
         else:
@@ -866,6 +924,16 @@ def _attack_completion_gate(run: _Run, context: dict, findings: list):
                 continue
             if size < MIN_ARTIFACT_BYTES:
                 violations.append((index, entry, f"artifact is {size} bytes"))
+                continue
+            declared_sha = str(unit_artifact.get("sha256") or payload.get("artifact_hash") or "")
+            if declared_sha:
+                try:
+                    actual_sha = _sha256_text(path.read_text(encoding="utf-8"))
+                except (OSError, UnicodeDecodeError):
+                    untested.append(index)
+                    continue
+                if actual_sha != declared_sha:
+                    violations.append((index, entry, "artifact bytes do not match the declared sha256"))
     if violations:
         index, entry, detail = violations[0]
         payload = entry.get("payload") or {}

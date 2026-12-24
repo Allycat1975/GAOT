@@ -42,6 +42,21 @@ def _canonical(obj: Any) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
+def canonical_digest(obj: Any) -> str:
+    """Hex sha256 of a signed document's canonical body.
+
+    A signed document cannot contain its own digest: ``identity`` (the signature block) and
+    ``bundle_digest`` (this value) are excluded before hashing, so the digest is the same
+    whether computed before or after those fields are attached.
+    """
+    if isinstance(obj, dict):
+        body = {key: value for key, value in obj.items()
+                if key not in ("identity", "bundle_digest")}
+    else:
+        body = obj
+    return hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest()
+
+
 class Authority:
     """Key material plus the identity it signs as."""
 

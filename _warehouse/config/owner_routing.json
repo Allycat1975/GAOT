@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "default_owner": "ceo_genesis_holdings",
+  "routes": [
+    {
+      "id": "agora-souk-trusti",
+      "owner": "ceo_agora_protocol",
+      "contains": ["\\agora\\", "souk", "trusti"]
+    },
+    {
+      "id": "temenos-degens-prometheus",
+      "owner": "ceo_temenos",
+      "contains": ["\\temenos\\", "degens", "prometheus", "\\_inventory\\"]
+    },
+    {
+      "id": "lex-jvc",
+      "owner": "ceo_lex",
+      "contains": ["jvc paperclip", "\\lex\\", "lexa"]
+    },
+    {
+      "id": "ip-access-outreach-forest",
+      "owner": "ceo_platform_web3",
+      "contains": ["\\outreach\\", "forest", "ip access", "ip_access", "pheromind"]
+    }
+  ]
+}

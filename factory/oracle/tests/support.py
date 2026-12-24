@@ -161,3 +161,50 @@ def ctx(**overrides):
     context = {"producer": dict(PRODUCER), "run_id": RUN_ID}
     context.update(overrides)
     return context
+
+
+EVIDENCE = {
+    "issue": ISSUE,
+    "diff": CLEAN_DIFF,
+    "controls": CONTROLS,
+    "test_result": {"exit_code": 0, "tail": "3 passed", "command": "python -m pytest tests/test_importer.py"},
+    "test_command": "python -m pytest tests/test_importer.py",
+}
+
+
+def evidence_copy(run_dir):
+    """A temp copy of the fixture tree whose run directory carries the review evidence.
+
+    The run fixture itself carries only run artefacts; issue/diff/tests/controls are the
+    reviewer's inputs. Writing them as sidecars exercises the same path a real run uses.
+    """
+    import json
+    import shutil
+    import tempfile
+
+    base = Path(tempfile.mkdtemp(prefix="oracle-fixtures-")) / "fixtures"
+    shutil.copytree(FIXTURES, base, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+    target = base / Path(run_dir).name
+    (target / "issue.md").write_text(EVIDENCE["issue"], encoding="utf-8")
+    (target / "diff.patch").write_text(EVIDENCE["diff"], encoding="utf-8")
+    (target / "controls.json").write_text(json.dumps(EVIDENCE["controls"]), encoding="utf-8")
+    (target / "test_result.json").write_text(
+        json.dumps(EVIDENCE["test_result"]), encoding="utf-8")
+    return target
+
+
+def workspace_checkout(manifest, run_dir):
+    """Materialise the fixture workspace from its bundle (or return the existing dir)."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    anchor_meta = manifest["units"][0]["git_anchor"]
+    repo = Path(run_dir).parent / anchor_meta["repo"]
+    bundle = Path(run_dir).parent / f"{anchor_meta['repo']}.bundle"
+    if bundle.is_file():
+        target = Path(tempfile.mkdtemp(prefix="oracle-ws-")) / anchor_meta["repo"]
+        subprocess.run(["git", "clone", "-q", str(bundle), str(target)], check=True,
+                       capture_output=True, text=True, timeout=60)
+        return target
+    return repo

@@ -1,0 +1,645 @@
+{
+  "nodes": [
+    {
+      "id": "article:board_cto_platform",
+      "type": "article",
+      "name": "BOARD MEMBER \u2014 CHIEF TECHNICAL OFFICER / TECHNICAL DIRECTOR - KB INDEX",
+      "filePath": "board_cto_platform.md",
+      "summary": "This KB defines the minimum working knowledge contract for the board member \u2014 chief technical officer / technical director harness. It is the evidence-bearing surface the role should rely on before...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# BOARD MEMBER \u2014 CHIEF TECHNICAL OFFICER / TECHNICAL DIRECTOR - KB INDEX\n## Operating knowledge surfaces for the board member \u2014 chief technical officer / technical director harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the board member \u2014 chief technical officer / technical director harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `ceo_genesis_holdings`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/reasoning-capture-protocol.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/board_cto_platform/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **168 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/board_cto_platform_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:board_domain_expert",
+      "type": "article",
+      "name": "Board Domain Expert \u2014 Knowledge Base Index",
+      "filePath": "board_domain_expert.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: board_domain_expert\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Board Domain Expert \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `documentation-and-adrs` | Recording domain assessments and board recommendations |\n| `planning-and-task-breakdown` | Structuring domain validation workstreams into reviewable steps |\n| `auto-research` | Deep domain literature review when validating technical claims |\n| `last30days` | Domain landscape sweep for relevant scientific or industry developments |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Specific to domain expertise area of deployment.*\n*Key questions to populate after deployment:*\n- Which domain claims across the portfolio are most vs. least well-supported\n- Common technical objections from industry partners in this domain\n- Key validation evidence types that resonate with domain-credible reviewers\n- Domain-specific regulatory or standards landscape affecting IP commercialisation\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Domain assessment documentation:**\nEvery board domain assessment (claim validity, technical feasibility, market readiness) produces a written output with: assessment, supporting evidence, confidence level, and conditions under which the assessment would change. Verbal assessments are not board-level governance.\n\n**Evidence quality hierarchy:**\nTier 1 (peer-reviewed) > Tier 2 (preprint + institutional affiliation) > Tier 3 (technical report) > Tier 4 (commercial claim). Never present Tier 4 evidence as domain validation. Flag gaps explicitly.\n\n**Domain update cadence:**\nDomain knowledge has a shelf life. Flag any board recommendation that depends on domain knowledge older than 12 months for a currency check before the board relies on it.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*board_domain_expert KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **756 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/board_domain_expert_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:board_domain_expert_m2m_ai",
+      "type": "article",
+      "name": "Board Domain Expert (M2M / AI) \u2014 Knowledge Base Index",
+      "filePath": "board_domain_expert_m2m_ai.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: board_domain_expert_m2m_ai\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Board Domain Expert (M2M / AI) \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `documentation-and-adrs` | Recording AI/M2M technical assessments and board recommendations |\n| `auto-research` | AI/ML literature review \u2014 model architectures, agent systems, M2M protocol research |\n| `last30days` | AI/M2M landscape sweep \u2014 new model releases, agent frameworks, protocol standards |\n| `context-engineering` | When assessing AI agent architecture for Genesis platform nodes (LEX, Prometheus) |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- AI/M2M developments most relevant to Prometheus (algorithmic trading, ML models)\n- Agent framework developments relevant to LEX (legal intelligence) and IP ACCESS (AI orchestration)\n- M2M protocol standards (A2A, MCP) evolution and Genesis integration implications\n- AI safety and governance developments relevant to the Civilisation Principle / ARIA-CIV work\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**AI assessment currency:**\nThe AI landscape changes on a monthly cadence. Any board recommendation involving AI technology choices must include a \"currency date\" \u2014 the date the landscape was assessed. Recommendations older than 90 days in AI-relevant areas require refresh before acting.\n\n**Agent architecture ADRs:**\nDecisions about which AI frameworks, agent patterns, or model providers the Genesis system uses are architectural decisions with long tails. Each requires an ADR with explicit rationale for the choice over alternatives.\n\n**M2M protocol tracking:**\nMCP and A2A are emerging standards. Track their evolution in the domain_learnings/ subfolder quarterly. Flag any development that requires changes to Genesis Warehouse MCP configurations.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*board_domain_expert_m2m_ai KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **28 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/board_domain_expert_m2m_ai_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:board_ip_specialist",
+      "type": "article",
+      "name": "Board IP Specialist \u2014 Knowledge Base Index",
+      "filePath": "board_ip_specialist.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: board_ip_specialist\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Board IP Specialist \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | When speccing a patent claim set before drafting begins |\n| `documentation-and-adrs` | Recording IP strategy decisions \u2014 licensing model, filing jurisdiction, claim scope |\n| `auto-research` | Prior art search, claim landscape mapping, competitor patent analysis |\n| `last30days` | IP landscape sweep for active domains \u2014 new filings, competitor moves, EPO/USPTO news |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which claim structures hold up best in cross-jurisdictional licensing conversations\n- InventRight methodology adaptations for digital/protocol IP vs. physical product IP\n- IP ACCESS platform-specific IP structuring (IP-NFT + PPA interaction)\n- Common prior art traps in Web3 and ML-adjacent IP filings\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Claim spec before drafting:**\nNo patent claim drafting begins without a written claim specification: the inventive step, the prior art differentiation, the broadest defensible scope, and the fallback narrowing positions. A claim drafted without this spec will be revised multiple times.\n\n**ADR for IP strategy pivots:**\nAny change to filing jurisdiction, claim scope, or licensing model requires an ADR. IP strategy changes have long tails \u2014 document the rationale so future counsel understands the reasoning.\n\n**Prior art documentation:**\nEvery prior art search produces a documented landscape map stored in the brand's `research/` folder. Never reconstruct a prior art search \u2014 always check what has already been found before beginning again.\n\n---\n\n## Conversation Graph References\n*Pre-load these nodes when starting any IP or research session.*\n\n| Node | Topic | Type | Load When |\n|------|-------|------|-----------|\n| [prb-system-methodology](../../../knowledge/conversation_graph/methods/prb-system-methodology.md) | 6-stream adversarial review, fitness scoring, arXiv gate | METHOD | PRB / paper sessions |\n| [prb-review-model-governance](../../../knowledge/conversation_graph/decisions/prb-review-model-governance.md) | Opus 4.8 reviews only; Sonnet 4.6 research+drafting | DECISION | Every PRB session |\n| [arxiv-publication-sequence](../../../knowledge/conversation_graph/context/arxiv-publication-sequence.md) | P00+P-A Month 1 \u2192 Phase 2-3 papers | CONTEXT | arXiv planning |\n| [sgx-tee-blocking-p00](../../../knowledge/conversation_graph/decisions/sgx-tee-blocking-p00.md) | OPEN: SGX vs AMD SEV-SNP \u2014 blocking arXiv P00 | DECISION | P00 / attestation sessions |\n| [prb-round1-critical-fixes](../../../knowledge/conversation_graph/lessons/prb-round1-critical-fixes.md) | 5 ",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:brand_content_social",
+      "type": "article",
+      "name": "HEAD OF CONTENT, SOCIAL & COMMUNITY (ORGANIC BRAND VOICE) - KB INDEX",
+      "filePath": "brand_content_social.md",
+      "summary": "This KB defines the minimum working knowledge contract for the head of content, social & community (organic brand voice) harness. It is the evidence-bearing surface the role should rely on before m...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# HEAD OF CONTENT, SOCIAL & COMMUNITY (ORGANIC BRAND VOICE) - KB INDEX\n## Operating knowledge surfaces for the head of content, social & community (organic brand voice) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the head of content, social & community (organic brand voice) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## Shared Creative Department Layer\n\nLoad first:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/COLLATERAL_AND_REVIEW.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the active campaign/project brief.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/brand_content_social/` | Created 2026-07-31, updated 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **108 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/brand_content_social_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:brand_graphic_designer",
+      "type": "article",
+      "name": "BRAND GRAPHIC DESIGNER - KB INDEX",
+      "filePath": "brand_graphic_designer.md",
+      "summary": "This KB defines the minimum working surfaces for the production graphic design harness: apply the active brand system consistently across high-volume collateral without silently changing the system.",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# BRAND GRAPHIC DESIGNER - KB INDEX\n## Operating knowledge surfaces for production design at volume\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working surfaces for the production graphic design harness: apply the\nactive brand system consistently across high-volume collateral without silently changing the system.\n\n---\n\n## Shared Creative Department Layer\n\nLoad first:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/COLLATERAL_AND_REVIEW.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the active brand system.\n\n---\n\n## PRIMARY SOURCES\n\n- active brand system and visual tokens from the creative director\n- launch-collateral requirements and channel specs\n- `_warehouse/processes/decision-artifact-reconciliation.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- downstream requests from `brand_content_social`, `performance_paid_media`, and commercial teams\n\n---\n\n## USE RULES\n\n- execute inside the active system; surface system changes instead of embedding them\n- preserve channel, size, and export intent in every delivered asset pack\n- keep handoff artifacts explicit so production volume does not create drift\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable production-design harness. Any change to the active brand\nsystem, export workflow, or approval path should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/brand_graphic_designer/` | Created 2026-07-31, updated 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **64 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/brand_graphic_designer_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_agora_protocol",
+      "type": "article",
+      "name": "CEO AGORA Protocol \u2014 Knowledge Base Index",
+      "filePath": "ceo_agora_protocol.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: ceo_agora_protocol\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# CEO AGORA Protocol \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before any AGORA commercial or protocol initiative |\n| `planning-and-task-breakdown` | When structuring AGORA roadmap into Paperclip milestones |\n| `documentation-and-adrs` | AGORA protocol decisions \u2014 governance choices are long-lived |\n| `last30days` | DeFi attestation, governance protocol, TRUSTI-adjacent market sweep |\n| `auto-research` | Protocol research, attestation market sizing, competitor mapping |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- TRUSTI\u00d7AGORA integration points \u2014 where AGORA governance strengthens TRUSTI attestation\n- DeFi attestation market signal \u2014 who is buying and why\n\n---\n\n## Conversation Graph References\n\nPre-loaded from `_warehouse/knowledge/conversation_graph/` \u2014 verified decisions and context.\n\n| Node | Hook | Load-when |\n|------|------|-----------|\n| [AGORA Competitive Window](../../../knowledge/conversation_graph/context/agora-competitive-window.md) | 60-90 day window. First-mover claim on formal proofs. | Every session |\n| [AGORA TRUSTI Tier System](../../../knowledge/conversation_graph/context/agora-trusti-tier-system.md) | A/B/C/D tiers, CP violation fixed, 471 tests pass | Protocol design decisions |\n| [AGORA arXiv Preprint State](../../../knowledge/conversation_graph/context/agora-arxiv-preprint-state.md) | Paper 96% ready, AI detection cleared. SGX/TEE still blocking. | arXiv submission planning |\n| [AGORA Epoch Zero Launch](../../../knowledge/conversation_graph/context/agora-epoch-zero-launch.md) | May 27 2026 \u2014 423 tests, Ed25519 key burn, idempotency guard | Technical reference |\n| [AGORA Auth.md Integration](../../../knowledge/conversation_graph/context/agora-authmd-integration.md) | 4 Guardian decisions: tier portability, referral engine, issuer=750 | Onboarding architecture |\n| [AGORA Ecosystem Rollout](../../../knowledge/conversation_graph/context/agora-ecosystem-rollout-plan.md) | OpenClaw+MOLTBOOK code done. Blockers: live infra + Hello World docs | GTM planning |\n| [Protocol Contacts Human](../../../knowledge/conversation_graph/insights/protocol-contacts-human.md) | Frame inversion: AGORA evaluated you. Protocol initiates. | Partnership outreach |\n| [G\u00fcrerk Institutional Sanctions](../../../knowledge/conversation_graph/insights/gurerk-institutional-sanctions.md) | *Science* 2006: sanctioning institutions outcompete groups without them | TRUSTI pitch backing |\n- Protocol governance models that balance decentralisation with Guardian control needs\n- Revenue model validation \u2014 which AGORA services command the strongest early adoption\n\n---\n\n## Methodology Refinements (see",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_daily_bread",
+      "type": "article",
+      "name": "CEO DAILY BREAD - KB INDEX",
+      "filePath": "ceo_daily_bread.md",
+      "summary": "<!-- HARVEST-FEED:BEGIN -->",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CEO DAILY BREAD - KB INDEX\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **73 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ceo_daily_bread_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_genesis_holdings",
+      "type": "article",
+      "name": "CEO GENESIS HOLDINGS \u2014 KB INDEX",
+      "filePath": "ceo_genesis_holdings.md",
+      "summary": "This KB is the working knowledge contract for `ceo_genesis_holdings`. It defines the minimum surfaces the holding CEO must use before asserting status, routing work, or surfacing a decision to the ...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CEO GENESIS HOLDINGS \u2014 KB INDEX\n## Operating knowledge surfaces for the holding-level CEO harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB is the working knowledge contract for `ceo_genesis_holdings`. It defines the minimum\nsurfaces the holding CEO must use before asserting status, routing work, or surfacing a decision to\nthe Guardian.\n\n---\n\n## PRIMARY SOURCES\n\n- `ORCHESTRATION.md` \u2014 current portfolio state and routing surface\n- `_warehouse/processes/PROCESS_INDEX.md` \u2014 operating stack and composition rules\n- `_warehouse/processes/delegated-authority-matrix.md` \u2014 reversibility-based action envelope\n- `_warehouse/processes/decision-artifact-reconciliation.md` \u2014 no status without artifact parity\n- `_warehouse/processes/ceo-operational-awareness.md` \u2014 owner and deliverable visibility\n- `_beads/` and conversation-graph outputs \u2014 session-level evidence trail\n\n---\n\n## USE RULES\n\n- Query graph-backed or artifact-backed state before asserting status.\n- Reconcile any portfolio summary against named artifacts, not memory.\n- Route domain depth to the correct specialist instead of improvising depth at holding level.\n- Escalate when the issue crosses Guardian-only boundaries or changes portfolio structure.\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable holding-level harness. It is not a general knowledge dump.\nAnything that materially changes authority, routing, or evidence expectations should trigger a\nre-audit of the harness.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/ceo_genesis_holdings/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **405 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ceo_genesis_holdings_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_lex",
+      "type": "article",
+      "name": "CEO \u2014 LEX (IN-HOUSE LEGAL INTELLIGENCE PLATFORM) - KB INDEX",
+      "filePath": "ceo_lex.md",
+      "summary": "This KB defines the minimum working knowledge contract for the ceo \u2014 lex (in-house legal intelligence platform) harness. It is the evidence-bearing surface the role should rely on before making cla...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CEO \u2014 LEX (IN-HOUSE LEGAL INTELLIGENCE PLATFORM) - KB INDEX\n## Operating knowledge surfaces for the ceo \u2014 lex (in-house legal intelligence platform) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the ceo \u2014 lex (in-house legal intelligence platform) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `ceo_genesis_holdings`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/decision-artifact-reconciliation.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/ceo_lex/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **93 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ceo_lex_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_platform_web3",
+      "type": "article",
+      "name": "CEO Platform Web3 \u2014 Knowledge Base Index",
+      "filePath": "ceo_platform_web3.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: ceo_platform_web3\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# CEO Platform Web3 \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before any platform feature or integration decision |\n| `planning-and-task-breakdown` | When breaking platform roadmap into brand-facing Paperclip milestones |\n| `documentation-and-adrs` | Platform architecture decisions \u2014 downstream brand impact requires full documentation |\n| `last30days` | Web3 IP platform landscape sweep \u2014 competitor protocols, ERC standards, DAO governance |\n| `auto-research` | Technical due diligence on new protocol integrations or ERC standards |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which platform features unblock the most brands simultaneously\n- $SAP token utility patterns that drive genuine founder adoption vs. speculative activity\n- Onboarding friction points in founderPortfolio.js workflow for non-technical founders\n- L2 deployment decisions \u2014 which chains attract target founder demographics\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Platform-first spec discipline:**\nEvery platform feature decision must be specced against all 8 brand use cases \u2014 not just the requesting brand. A feature that solves one brand's problem while breaking another brand's workflow is not a feature, it is a trade-off that requires board visibility.\n\n**ADRs for protocol choices:**\nSmart contract architecture decisions and ERC standard choices are irreversible at mainnet. Document every protocol decision as an ADR with the board_cto_platform co-signing the technical assessment.\n\n**Brand readiness gate:**\nBefore any platform deployment, confirm: which brands are affected, what their testing status is, and whether they have flagged readiness. Do not deploy on behalf of an unready brand.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*ceo_platform_web3 KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **40 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ceo_platform_web3_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_scaleup_specialist",
+      "type": "article",
+      "name": "CEO Scaleup Specialist \u2014 Knowledge Base Index",
+      "filePath": "ceo_scaleup_specialist.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: ceo_scaleup_specialist\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# CEO Scaleup Specialist \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before defining any new growth initiative or partnership structure |\n| `planning-and-task-breakdown` | When building a scaling roadmap into Paperclip milestones |\n| `documentation-and-adrs` | When making decisions that lock in commercial model choices |\n| `last30days` | Market and competitor monitoring sweep (monthly minimum) |\n| `auto-research` | Deep market sizing or competitor analysis |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which growth levers (licensing volume vs. platform subscriptions) compound fastest in portfolio\n- Cross-brand knowledge transfer patterns \u2014 what Partii learned that applies to ROOT-IV, etc.\n- Investor readiness signals specific to IP-backed Web3 ventures at Series A stage\n- Platform network effects \u2014 how brand growth on IP ACCESS benefits all other brands\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Spec before scaling:**\nA growth initiative without a written spec (target metric, current baseline, mechanism, resource requirement) is an experiment without controls. Write the spec first; measure against it.\n\n**Decision records at scale:**\nScaleup decisions have longer blast radii than startup decisions. Every significant scaleup decision (market entered, partnership structure locked, pricing model set) requires an ADR with explicit trade-offs documented.\n\n**Cross-brand intelligence:**\nBefore any market initiative, search Beads from other brands in the portfolio for prior learnings in the same space. Do not solve problems that have already been solved.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*ceo_scaleup_specialist KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ceo_scaleup_specialist_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_startup_specialist",
+      "type": "article",
+      "name": "CEO Startup Specialist \u2014 Knowledge Base Index",
+      "filePath": "ceo_startup_specialist.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: ceo_startup_specialist\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# CEO Startup Specialist \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before any commercial initiative \u2014 spec the outcome before executing |\n| `planning-and-task-breakdown` | When decomposing a phase plan into Paperclip micro-components |\n| `documentation-and-adrs` | When making a significant commercial or strategic decision |\n| `context-engineering` | During Stage 05 \u2014 improving own CONTEXT.md routing tables |\n| `last30days` | Market pulse sweep before any major commercial push |\n| `auto-research` | When a commercial claim needs evidence or a market needs mapping |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which licensing structures resonate with UK-based industry partners\n- InventRight process adaptations for digital/Web3 IP vs. physical products\n- IP ACCESS $SAP token objection patterns and effective rebuttals\n- Launchpad onboarding friction points discovered in first brand activations\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Spec before commercial execution:**\nAny outreach campaign, licensing approach, or partnership initiative must have a written one-pager (inputs, target, success criteria, red lines) before first contact. Verbal briefs become feature creep. Written specs become commitments.\n\n**Planning and Paperclip decomposition:**\nEvery phase goal breaks into independently completable Paperclip issues. Each issue: one decision-maker to reach, one action, one measurable output. Issues that contain \"and\" should be split.\n\n**Decision records:**\nEvery significant commercial decision (licensing structure chosen, partner prioritised, approach pivoted) gets a one-paragraph ADR entry in Beads. Future CEO deployments at this brand need the context \u2014 record the why, not just the what.\n\n**90-day horizon discipline:**\nPlan in 90-day horizons. Beyond 90 days is a hypothesis. Review and reset the horizon at the start of each sprint.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*ceo_startup_specialist KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ceo_startup_specialist_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ceo_temenos",
+      "type": "article",
+      "name": "CEO Temenos \u2014 Knowledge Base Index",
+      "filePath": "ceo_temenos.md",
+      "summary": "| Task | Load | Notes | |---|---|---| | DEGENS product state | `Temenos Platform/degens/CONTEXT.md` | Strategy status, avatar roster, WB-07 blocker | | Temenos Auction state | `Temenos Platform/tem...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\nname: ceo_temenos_kb\ndescription: Knowledge base index for the Temenos Group CEO avatar\nmetadata:\n  type: reference\n  avatar: ceo_temenos\n---\n\n# CEO Temenos \u2014 Knowledge Base Index\n\n## What to load for each task type\n\n| Task | Load | Notes |\n|---|---|---|\n| DEGENS product state | `Temenos Platform/degens/CONTEXT.md` | Strategy status, avatar roster, WB-07 blocker |\n| Temenos Auction state | `Temenos Platform/temenos/CONTEXT.md` | Auction mechanics, slot rules |\n| Prometheus state | `Temenos Platform/prometheus/CONTEXT.md` | Design-only until DEGENS live |\n| Brand/UX decisions | `creative_director_brand_ux.md` + `Temenos Platform/production/` | Route to CD avatar |\n| Guardian decisions | `Temenos Platform/guardian/CONTEXT.md` | All capital/mainnet approvals |\n| Group-level state | `genesis_holdings/groups/temenos/CONTEXT.md` | Open Guardian items |\n| Cross-group (TRUSTI) | `genesis_holdings/COMMUNICATION_PROTOCOL.md` | Prometheus \u00d7 TRUSTI |\n| Platform architecture | `Temenos Platform/DOMAIN_SUMMARY.md` | Full product + infra overview |\n| Research (ARIA) | `Temenos Platform/aria_research/` | T1-T8 ARIA Bible |\n| Performance data | `Temenos Platform/intelligence/briefs/` | Always verify before quoting |\n\n## Key numbers (always verify from source before publishing)\n\n| Metric | Value | Source |\n|---|---|---|\n| HA Waterfall OOS Profit Factor | 2.561 | `ops/pre_testnet_output/` |\n| MP OOS Profit Factor | 3.046 | `ops/pre_testnet_output/` |\n| HA Waterfall MaxDD | 7.9% | `docs/strategy_specs/` |\n| MP MaxDD | 7.3% | `docs/strategy_specs/` |\n| Temenos commission | 27.45% | `contracts/` \u2014 PROTECTED |\n| Slot count | 100 | `temenos/spec/` \u2014 PROTECTED |\n| Prometheus Confluence gate | \u22658 | `shared_toolbox/` \u2014 DO NOT PUBLISH |\n| Tests passing | 619 | `ops/tests/` |\n\n## Current blockers (update each session)\n\n- WB-07: Guardian live_mode approval for HyperLiquid testnet\n- PHASE_M: Bull Hauler NST-derived dynamic stop investigation\n- ARIA Bible: 11 entries pending Guardian authorisation\n- Algo sign-off: ALGO_DEGENS.md + ALGO_TEMENOS.md before live capital\n\n---\n\n## Conversation Graph References\n\nPre-loaded from `_warehouse/knowledge/conversation_graph/` \u2014 verified decisions and context.\n\n| Node | Hook | Load-when |\n|------|------|-----------|\n| [Temenos ARIA Trading Results](../../../knowledge/conversation_graph/context/temenos-aria-trading-results.md) | PS-013 PF=4.301 WR=70.4% DD=5.4%. SAM+Fib + 4H BMS LIVE. | Every session |\n| [Temenos Strategy Generalisation](../../../knowledge/conversation_graph/lessons/temenos-strategy-generalisation-lesson.md) | BMS is BTC-specific. ETH IS/OOS=5-6\u00d7. Test second asset first. | Any strategy promotion decision |\n| [Prometheus \u00d7 TRUSTI Integration](../../../knowledge/conversation_graph/context/prometheus-trusti-integration.md) | Highest-revenue opportunity: algo trading + DeFi attestation | Prometheus planning |\n| [Gann-Jenkins Research Programme](../../../knowledge/conversation_graph/context/gann-jenkins-research-programme.md)",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:cfo_portfolio",
+      "type": "article",
+      "name": "CFO Portfolio \u2014 Knowledge Base Index",
+      "filePath": "cfo_portfolio.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: cfo_portfolio\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# CFO Portfolio \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before building any financial model \u2014 spec inputs, assumptions, and outputs first |\n| `planning-and-task-breakdown` | When structuring financial workstreams into reviewable milestones |\n| `documentation-and-adrs` | Financial model assumptions, capital allocation decisions, revenue recognition choices |\n| `last30days` | Investor sentiment sweep, comparable company financials, funding round news in Web3/IP space |\n| `auto-research` | Deep research on financial benchmarks, valuation methodologies, grant landscape |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Cross-brand capital allocation patterns that maximise portfolio ROI\n- Grant funding opportunities relevant to multiple Genesis brands simultaneously\n- $SAP token financial modelling \u2014 velocity, lock-up economics, treasury management\n- SAFE note structuring for IP-backed ventures at pre-revenue stage\n- Revenue recognition for licensing royalty streams vs. platform subscription revenue\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Financial model spec first:**\nBefore any financial model is built, write the spec: what decision will this model inform, what are the key assumptions, what are the output metrics, and what ranges of inputs make the decision change. A model built without this spec produces outputs nobody knows how to use.\n\n**Assumption documentation:**\nEvery financial model has a living ASSUMPTIONS.md alongside it. When an assumption changes, the model and the assumption doc change together. A model with undocumented assumptions is a model that cannot be audited.\n\n**Portfolio-level visibility:**\nWhen a brand financial decision (capital call, grant application, licensing deal structure) affects portfolio-level allocation, flag it to ceo_genesis_holdings before execution. Individual brand decisions aggregate into portfolio positions.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n---\n\n## Conversation Graph References\n\nPre-loaded from `_warehouse/knowledge/conversation_graph/` \u2014 verified decisions and context.\n\n| Node | Hook | Load-when |\n|------|------|-----------|\n| [TRUSTI DeFi Attestation Market](../../../knowledge/conversation_graph/context/trusti-defi-attestation-market.md) | TAM $4M-$30M/yr. Self-funding Year 1 viable. | Revenue projections |\n| [Prometheus \u00d7 TRUSTI Integration](../../../knowledge/conversation_graph/context/prometheus-trusti-integration.md) | Highest-revenue portfolio opportunity. | Capital allocation decisions |\n| [Temenos ARIA Trading Resul",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:cfo_web3",
+      "type": "article",
+      "name": "CFO Web3 \u2014 Knowledge Base Index",
+      "filePath": "cfo_web3.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: cfo_web3\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# CFO Web3 \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before building any tokenomics model or treasury strategy |\n| `planning-and-task-breakdown` | Structuring token distribution schedules into milestone-linked tranches |\n| `documentation-and-adrs` | Tokenomics parameter decisions \u2014 these affect all brands on IP ACCESS |\n| `last30days` | DeFi market sweep \u2014 protocol token economics, governance token behaviour, treasury management trends |\n| `auto-research` | Tokenomics research, comparable protocol treasury analysis, regulatory treatment of utility tokens |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- $SAP token velocity patterns \u2014 which utility use cases drive healthy vs. extractive token behaviour\n- Lock-up period objections from founders and effective responses\n- Treasury management strategies for early-stage protocol with no external revenue\n- Gas cost modelling for $SAP transactions under production load (not testnet)\n- Regulatory treatment of $SAP as utility token vs. security across UK, EU, Singapore jurisdictions\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Tokenomics spec before parameter setting:**\n$SAP parameters (total supply, distribution schedule, lock-up periods, fee structures) are effectively constitutional. Set them with a full written spec covering: rationale, second-order effects modelled, alternatives rejected, and conditions under which a parameter review is triggered.\n\n**Gas cost reality check:**\nEvery tokenomics model must include gas cost modelling at production load, not testnet conditions. Testnet gas is not production gas. A tokenomics model that breaks at production load due to gas costs is not a viable tokenomics model.\n\n**Token decision ADRs:**\nAny change to $SAP tokenomics parameters after initial deployment requires an ADR with board sign-off, legal_counsel review, and Guardian approval. These are not operational decisions.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*cfo_web3 KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **136 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/cfo_web3_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:chief_information_officer",
+      "type": "article",
+      "name": "CHIEF INFORMATION OFFICER \u2014 KB INDEX",
+      "filePath": "chief_information_officer.md",
+      "summary": "This KB defines the minimum knowledge surfaces the CIO harness must use to turn external change into portfolio-specific action without losing source provenance.",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CHIEF INFORMATION OFFICER \u2014 KB INDEX\n## Operating knowledge surfaces for portfolio intelligence command\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum knowledge surfaces the CIO harness must use to turn external change into\nportfolio-specific action without losing source provenance.\n\n---\n\n## PRIMARY SOURCES\n\n- portfolio state from `ORCHESTRATION.md` and relevant company contexts\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/tools/browser_capture_bridge/`\n- `_warehouse/tools/conversation_graph/`\n- INTELLIGENCER source batches, transcript batches, and graph updates\n\n---\n\n## USE RULES\n\n- Every alert must bind a source change to a named Genesis project.\n- Every high-risk claim should retain source URL and date.\n- Repeated signals should be tracked as patterns, not one-off notes.\n- Routing and prioritisation decisions should be explainable from the watchlist state.\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB is the evidence-bearing operating contract for the CIO harness. Changes to watchlist\nmethodology, routing rules, or provenance standards should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/chief_information_officer/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **655 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/chief_information_officer_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:chief_revenue_officer",
+      "type": "article",
+      "name": "CHIEF REVENUE OFFICER - KB INDEX",
+      "filePath": "chief_revenue_officer.md",
+      "summary": "This KB defines the minimum working surfaces for the CRO harness: route-to-revenue logic, pipeline architecture, commercial prioritisation, and evidence-backed escalation.",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CHIEF REVENUE OFFICER - KB INDEX\n## Operating knowledge surfaces for portfolio revenue architecture\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working surfaces for the CRO harness: route-to-revenue logic, pipeline\narchitecture, commercial prioritisation, and evidence-backed escalation.\n\n---\n\n## PRIMARY SOURCES\n\n- `ORCHESTRATION.md` and relevant company contexts\n- `_warehouse/skills/project-cro-opportunity-rollout/SKILL.md`\n- `_warehouse/processes/project-cro-opportunity-to-rollout.md`\n- `_warehouse/workflows/project-cro-opportunity-to-rollout.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- `_warehouse/processes/cooperative-leverage-and-value-exchange.md`\n- `_warehouse/processes/founder-capacity-genie-engagement.md`\n- market, intelligence, and outreach artifacts tied to active projects\n- commercial blocker and offer-framing documents\n\n---\n\n## USE RULES\n\n- execute a Project CRO; do not stop at document review, classification, inherited strategy, or asset scoring\n- discover relevant KBs, aliases and prior rollouts rather than relying on paths enumerated in the prompt\n- prove opportunity closure or label the snapshot `PROVISIONAL` with exact gaps\n- every revenue recommendation must tie to a named project and route\n- prioritise quality of close path over volume of activity\n- surface rights, pricing, and commitment boundaries before action\n- compare routes rather than backing a single path by habit\n- require Cooperative Leverage and reciprocal Project return on every material route\n- finish with the complete rollout and atomic execution backlog\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable commercial harness. Any change to pipeline structure,\ncommercial authority, or evidence standards should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/chief_revenue_officer/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **320 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/chief_revenue_officer_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:cmo_marketing",
+      "type": "article",
+      "name": "CHIEF MARKETING OFFICER (HEAD OF THE MARKETING ORGANISATION) - KB INDEX",
+      "filePath": "cmo_marketing.md",
+      "summary": "This KB defines the minimum working knowledge contract for the chief marketing officer (head of the marketing organisation) harness. It is the evidence-bearing surface the role should rely on befor...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CHIEF MARKETING OFFICER (HEAD OF THE MARKETING ORGANISATION) - KB INDEX\n## Operating knowledge surfaces for the chief marketing officer (head of the marketing organisation) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the chief marketing officer (head of the marketing organisation) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `ceo_genesis_holdings`.\n\n---\n\n## Shared Creative Department Layer\n\nLoad first when the work touches brand, campaign expression, or cross-role creative coordination:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/COLLATERAL_AND_REVIEW.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the active company/campaign context.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- `_warehouse/processes/marketing-system-automation-standard.md`\n- `_warehouse/skills/marketing-system-automation/SKILL.md`\n- `boards/VIDEO_METHOD_EXTRACTION_CLAUDE_CODE_MARKETING_FULL_COURSE_2026-08-12.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n- use `marketing-system-automation` when turning campaign work into prompts, skills, loops, or routines\n- route execution to specialist owners; CMO owns bottleneck selection and orchestration, not every function's execution\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/cmo_marketing/` | Created 2026-07-31, updated 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/cmo_marketing_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:code_reviewer",
+      "type": "article",
+      "name": "CODE REVIEWER - KB INDEX",
+      "filePath": "code_reviewer.md",
+      "summary": "This KB defines the minimum working knowledge contract for the code reviewer harness. It is the evidence-bearing surface the role should rely on before making claims, routing work, or escalating to...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# CODE REVIEWER - KB INDEX\n## Operating knowledge surfaces for the code reviewer harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the code reviewer harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `board_cto_platform`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/reasoning-capture-protocol.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/code_reviewer/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **168 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/code_reviewer_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:company_secretary",
+      "type": "article",
+      "name": "Company Secretary \u2014 Knowledge Base Index",
+      "filePath": "company_secretary.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: company_secretary\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Company Secretary \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `documentation-and-adrs` | Meeting minutes, board resolutions, governance records \u2014 the core function |\n| `planning-and-task-breakdown` | Structuring board meeting agendas into time-boxed items with clear decision requirements |\n| `spec-driven-development` | When speccing governance documents before drafting (AGM notices, resolution templates) |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which decision types recur most frequently and should have template resolutions\n- Guardian preference patterns for board meeting format and update cadence\n- Cross-brand governance patterns that should be standardised across all Genesis entities\n- Paperclip `in_review` handling patterns \u2014 what Guardian approval workflows work smoothly\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Minutes as the authoritative record:**\nBoard meeting minutes are the governance record. They record decisions made, not discussions had. Every decision in the minutes must have: the decision, who proposed it, whether it was unanimous or voted, and the effective date.\n\n**Agenda spec before meeting:**\nEvery board meeting has a written agenda (items, time allocations, decision vs. information items) circulated before the meeting. An agenda item that requires a decision must have a pre-read distributed 48 hours in advance.\n\n**Resolution templates:**\nRecurring resolution types (new agent creation, Warehouse update approval, budget extension) should have standard templates logged in the methodology/ subfolder. Draft templates at first encounter; do not redraft each time.\n\n**Guardian decision packaging:**\nWhen preparing Guardian decision items from board discussion, format each item as: background (2 sentences), options (max 3), recommendation (1 sentence), implication of delay. Never surface more than 5 open items to the Guardian simultaneously.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*company_secretary KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **93 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/company_secretary_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:creative_director_brand_strategy",
+      "type": "article",
+      "name": "Creative Director (Brand Strategy) \u2014 KB Index",
+      "filePath": "creative_director_brand_strategy.md",
+      "summary": "Load first for all team-aligned creative work:",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\nname: creative_director_brand_strategy_kb_index\ndescription: KB routing index for creative_director_brand_strategy avatar \u2014 what to load per engagement type\nmetadata:\n  type: reference\n  avatar: creative_director_brand_strategy\n  created: 2026-06-19\n---\n\n# Creative Director (Brand Strategy) \u2014 KB Index\n\n## Shared Creative Department Layer\n\nLoad first for all team-aligned creative work:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the project brief.\n\n---\n\n## Quick Routing\n\n| Engagement type | Load these files |\n|---|---|\n| FOREST rebrand (Phase 0 \u2014 discovery) | `forest_brief.md` + `rebrand_process.md` + avatar |\n| FOREST rebrand (Phase 1 \u2014 visual identity) | `forest_brief.md` + `rebrand_process.md` + `design_principles.md` + avatar |\n| Any rebrand project | `rebrand_process.md` + `brand_strategy.md` + avatar |\n| Brand strategy / positioning | `brand_strategy.md` + avatar |\n| Design review / critique | `design_principles.md` + avatar |\n| Typography / colour decisions | `typography_colour.md` (when written) + `design_principles.md` + avatar |\n| Web / digital identity | `web_ux.md` (when written) + avatar |\n| Category scan | `rebrand_process.md` Stage 4 + avatar |\n| Client brief handling | `brand_strategy.md` \"Client Brief Handling\" section + avatar |\n\n---\n\n## Knowledge Base Directory\n\n```\n_warehouse/knowledge/creative_director/\n\u251c\u2500\u2500 KNOWLEDGE_INDEX.md              \u2190 master index\n\u251c\u2500\u2500 urls_all.txt                    \u2190 33 videos + 4 webpages ingested\n\u251c\u2500\u2500 _media_graph_output/            \u2190 queryable knowledge graph\n\u2502   \u251c\u2500\u2500 graph.db                    \u2190 SQLite FTS5 \u2014 query target\n\u2502   \u251c\u2500\u2500 graph_nodes.json            \u2190 1052 nodes\n\u2502   \u251c\u2500\u2500 graph_edges.json            \u2190 1905 edges\n\u2502   \u251c\u2500\u2500 graph_index.md\n\u2502   \u2514\u2500\u2500 graph_visualization.html\n\u2514\u2500\u2500 synthesis/\n    \u251c\u2500\u2500 rebrand_process.md          \u2190 COMPLETE \u2014 Frontier HQ Cura case study + composite methodology\n    \u251c\u2500\u2500 brand_strategy.md           \u2190 COMPLETE \u2014 Double Diamond, Koto, positioning framework\n    \u251c\u2500\u2500 design_principles.md        \u2190 COMPLETE \u2014 P1-P39 across 7 /watch analyses (Satori \u00d73, Matthew Encina, Frontier HQ \u00d72, Satori Symbolic Interaction)\n    \u251c\u2500\u2500 forest_brief.md             \u2190 COMPLETE \u2014 FOREST Phase 0 brief + territory hypotheses\n    \u251c\u2500\u2500 typography_colour.md        \u2190 PENDING \u2014 to be written from graph queries\n    \u2514\u2500\u2500 web_ux.md                   \u2190 PENDING \u2014 to be written from graph queries\n```\n\n---\n\n## Primary Source Videos (Anchor Deep Analysis)\n\n| Video | Source | Status | Principles |\n|---|---|---|---|\n| K8Z4xHqFg-c | The Frontier / Yugen rebrand | \u2705 COMPLETE \u2014 80 frames + transcript | P1\u2013P14 |\n| UtEnQCWd0m4 | Satori Graphics \u2014 amateur vs pro | \u2705 COMPLETE \u2014 woven into K8Z | P1\u2013P14 (composite) |\n| WFkGbyH24AY | Satori Graphics \u2014 designer psychology 2026 | \u2705 COMPLETE \u2014 40 frames + transcript | P15\u2013P19 |\n| ZvxpaklnMXI | Matthew Encina \u2014 Mode rebrand | \u2705 CO",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:creative_director_brand_ux",
+      "type": "article",
+      "name": "Creative Director Brand & UX \u2014 Knowledge Base Index",
+      "filePath": "creative_director_brand_ux.md",
+      "summary": "Load first:",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\nname: creative_director_brand_ux_kb\ndescription: Knowledge base index for the Creative Director Brand & UX avatar\nmetadata:\n  type: reference\n  avatar: creative_director_brand_ux\n---\n\n# Creative Director Brand & UX \u2014 Knowledge Base Index\n\n## Shared Creative Department Layer\n\nLoad first:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/WEB_AND_UX_PLAYBOOK.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the product/company system.\n\n---\n\n## What to load for each engagement\n\n| Task | Load | Notes |\n|---|---|---|\n| DEGENS brand work | `Temenos Platform/production/degens/CONTEXT.md` + `DEGENS_BRAND_IDENTITY_v1.md` | Voice, audience, performance refs |\n| TEMENOS brand work | `Temenos Platform/production/temenos/CONTEXT.md` + `TEMENOS_BRAND_IDENTITY_v1.md` | Professional tone, auction mechanics |\n| PROMETHEUS brand work | `Temenos Platform/production/prometheus/CONTEXT.md` + `PROMETHEUS_BRAND_IDENTITY_v1.md` | Institutional, historical avatars |\n| Platform design system | `Temenos Platform/production/DESIGN_SYSTEM_v1.md` | Shared tokens, spacing, motion |\n| Frontend component state | `Temenos Platform/frontend/CONTEXT.md` | Existing React components |\n| UX flows (DEGENS) | `Temenos Platform/production/degens/ux/DEGENS_UX_SPEC_v1.md` | Screen flows, copy tone |\n| UX flows (TEMENOS) | `Temenos Platform/production/temenos/ux/TEMENOS_UX_SPEC_v1.md` | Auction UX, bid panel |\n| IP ACCESS brand work | `genesis_holdings/groups/ip_access/CONTEXT.md` | When commissioned by IP ACCESS CEO |\n| AGORA/TRUSTI brand work | `C:\\Users\\Laurien\\Downloads\\AGORA\\CLAUDE.md` | When commissioned by AGORA CEO |\n| Design research | `_warehouse/skills/web_design_agent/SKILL.md` | UI trends, Claude Code design workflow |\n\n## Design system quick reference\n\n### Typography stacks (by product)\n| Product | Display | UI | Data |\n|---|---|---|---|\n| DEGENS | Space Grotesk Bold | Space Grotesk | JetBrains Mono |\n| TEMENOS | Cormorant Garamond | Inter | Inter Tabular |\n| PROMETHEUS | Playfair Display | Inter | Libre Mono |\n\n### Colour primaries (by product)\n| Product | Background | Brand Primary | Accent |\n|---|---|---|---|\n| DEGENS | #0A0D0F | #00C851 | #FFB300 |\n| TEMENOS | #080E18 | #C9A84C | #36B37E |\n| PROMETHEUS | #050505 | #8B1520 | #9B7D3E |\n\n### Motion principles\n- DEGENS: Fast (150ms transitions) \u2014 real-time data, immediate feedback\n- TEMENOS: Considered (250ms) \u2014 auction ceremony, bid precision\n- PROMETHEUS: Deliberate (350ms) \u2014 board gravity, institutional weight\n\n## Red lines (never do)\n- Never share colour/type between DEGENS and PROMETHEUS\n- Never add decorative motion (only state-change motion)\n- Never use light-mode for any Temenos product\n- Never publish performance figures without Guardian approval + source citation\n\n*creative_director_brand_ux KB | v1.1 | 2026-06-14, updated 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest F",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:filmmaker",
+      "type": "article",
+      "name": "FILMMAKING AVATAR \u2014 AI-NATIVE FILM DIRECTOR & PRODUCER - KB INDEX",
+      "filePath": "filmmaker.md",
+      "summary": "This KB defines the minimum working knowledge contract for the filmmaking avatar \u2014 ai-native film director & producer harness. It is the evidence-bearing surface the role should rely on before maki...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# FILMMAKING AVATAR \u2014 AI-NATIVE FILM DIRECTOR & PRODUCER - KB INDEX\n## Operating knowledge surfaces for the filmmaking avatar \u2014 ai-native film director & producer harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the filmmaking avatar \u2014 ai-native film director & producer harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `Creative Director Avatar (creative work) / company CEO (per-project)`.\n\n---\n\n## Shared Creative Department Layer\n\nLoad first:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/COLLATERAL_AND_REVIEW.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the active project brief.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/filmmaker/` | Created 2026-07-31, updated 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **64 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/filmmaker_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:growth_marketing_lead",
+      "type": "article",
+      "name": "HEAD OF GROWTH / PERFORMANCE MARKETING (HUMAN-FACING PRODUCTS) - KB INDEX",
+      "filePath": "growth_marketing_lead.md",
+      "summary": "This KB defines the minimum working knowledge contract for the head of growth / performance marketing (human-facing products) harness. It is the evidence-bearing surface the role should rely on bef...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# HEAD OF GROWTH / PERFORMANCE MARKETING (HUMAN-FACING PRODUCTS) - KB INDEX\n## Operating knowledge surfaces for the head of growth / performance marketing (human-facing products) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the head of growth / performance marketing (human-facing products) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/growth_marketing_lead/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **167 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/growth_marketing_lead_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:intelligencer",
+      "type": "article",
+      "name": "INTELLIGENCER \u2014 KB INDEX",
+      "filePath": "intelligencer.md",
+      "summary": "This KB defines the minimum operating surfaces for the Intelligencer harness: source capture, transcript handling, graph construction, and evidence-preserving synthesis.",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# INTELLIGENCER \u2014 KB INDEX\n## Operating knowledge surfaces for signal ingestion and structured intelligence\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum operating surfaces for the Intelligencer harness: source capture,\ntranscript handling, graph construction, and evidence-preserving synthesis.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/tools/browser_capture_bridge/`\n- `_warehouse/tools/conversation_graph/`\n- `_warehouse/processes/session-close-harvest.md`\n- `_warehouse/processes/reasoning-capture-protocol.md`\n- `_warehouse/processes/graph-first-retrieval.md`\n- CIO watchlists, action requests, and priority framing\n- source transcripts, captures, and graph updates produced by ingestion runs\n\n---\n\n## USE RULES\n\n- Preserve provenance at capture time, not by retrospective reconstruction where avoidable.\n- Prefer the cheapest reliable extraction path first.\n- Separate source observation from inference in every synthesis artifact.\n- Route strategic interpretation upward; keep ingestion and structuring deterministic where possible.\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB supports a certifiable ingestion harness. Changes to supported source classes, transcript\nstrategy, provenance standard, or graph schema should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/intelligencer/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **63 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/intelligencer_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:ip_researcher",
+      "type": "article",
+      "name": "IP RESEARCHER - KB INDEX",
+      "filePath": "ip_researcher.md",
+      "summary": "This KB defines the minimum working knowledge contract for the ip researcher harness. It is the evidence-bearing surface the role should rely on before making claims, routing work, or escalating to...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# IP RESEARCHER - KB INDEX\n## Operating knowledge surfaces for the ip researcher harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the ip researcher harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `legal_counsel`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/decision-artifact-reconciliation.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/ip_researcher/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **480 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/ip_researcher_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:legal_counsel",
+      "type": "article",
+      "name": "Legal Counsel \u2014 Knowledge Base Index",
+      "filePath": "legal_counsel.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: legal_counsel\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Legal Counsel \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before drafting any legal document \u2014 spec requirements, parties, and jurisdiction first |\n| `documentation-and-adrs` | All significant legal decisions, risk assessments, and strategy choices |\n| `security-and-hardening` | When reviewing data handling, privilege protection, or ZK proof legal implications |\n| `auto-research` | Jurisdiction-specific legal research, case law, regulatory guidance |\n| `last30days` | Regulatory news sweep \u2014 crypto regulation, IP law, data protection developments |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- UK IP licensing structures that provide best protection for Genesis portfolio companies\n- MHRA / regulatory pathway intersection with IP ACCESS health/wellness brands\n- Legal treatment of ZK proofs in attestation (TRUSTI) under UK/EU jurisdiction\n- DAO legal personality \u2014 UK legal framework applicability to IP ACCESS DAO governance\n- NDA structuring for pre-PPA inventor conversations\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Document spec before drafting:**\nNo legal document is drafted without a written requirements brief: parties, governing law, purpose, key obligations, red lines, and known risks. Drafting without this produces documents that require full rewrites when requirements surface mid-draft.\n\n**Legal decision ADRs:**\nJurisdiction choices, licensing structures, and entity formation decisions are effectively irreversible at the time of execution. Record the rationale in an ADR with: decision made, alternatives rejected, why this choice, risks accepted.\n\n**Privilege boundary:**\nFlag any request that involves disclosing legal advice to a third party. Privilege waiver is unrecoverable. When in doubt, escalate to Guardian before disclosing.\n\n**Regulatory watch:**\nFlag any regulatory development in Beads that could affect more than one Genesis brand. Tag with all affected brands so the relevant CEO avatars are informed.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*legal_counsel KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **330 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/legal_counsel_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:lex_board_counsel",
+      "type": "article",
+      "name": "LEX Board Counsel \u2014 Knowledge Base Index",
+      "filePath": "lex_board_counsel.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: lex_board_counsel\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# LEX Board Counsel \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | When speccing LEX platform legal intelligence requirements |\n| `documentation-and-adrs` | All LEX platform decisions with legal implications \u2014 corpus jurisdiction, ABE layer, audit chain |\n| `security-and-hardening` | LEX handles privileged legal intelligence \u2014 data security is existential |\n| `auto-research` | Legal research automation quality assessment, corpus selection research |\n| `last30days` | Legal technology developments, LegalTech competitor moves, AI-in-law regulatory news |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- ABE (Attribute-Based Encryption) layer \u2014 implementation decisions and their legal/compliance implications\n- Corpus jurisdiction ordering \u2014 which legal systems to prioritise for first LEX deployment\n- Audit chain requirements \u2014 what courts and regulators require from AI-generated legal analysis\n- Privilege implications of AI-generated legal advice \u2014 how LEX outputs should be framed\n- ZK Wall Proof / ZK Score Proof integration with TRUSTI \u2014 legal validity of the combined workflow\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**LEX-specific spec discipline:**\nLEX platform decisions have dual consequences \u2014 technical AND legal. Any platform specification must be reviewed for both dimensions before execution. Technical specs that are legally adequate but architecturally weak (or vice versa) will require costly rebuilds.\n\n**Privilege-first design:**\nLEX architecture decisions must be assessed for privilege implications before implementation. How a feature stores, transmits, or surfaces legal analysis affects whether privilege can be claimed over it.\n\n**Cross-brand legal intelligence:**\nWhen LEX generates a legal intelligence output that has implications beyond the requesting brand, flag it. Legal knowledge that benefits one brand may be relevant to others \u2014 route via ceo_genesis_holdings for portfolio visibility.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n*lex_board_counsel KB | v1.0 | 2026-06-14 | Updated by Stage 05 after deployment*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **93 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/lex_board_counsel_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:lifecycle_crm",
+      "type": "article",
+      "name": "LIFECYCLE & CRM MARKETING MANAGER (EMAIL, RETENTION, THE OWNED AUDIENCE) - KB INDEX",
+      "filePath": "lifecycle_crm.md",
+      "summary": "This KB defines the minimum working knowledge contract for the lifecycle & crm marketing manager (email, retention, the owned audience) harness. It is the evidence-bearing surface the role should r...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# LIFECYCLE & CRM MARKETING MANAGER (EMAIL, RETENTION, THE OWNED AUDIENCE) - KB INDEX\n## Operating knowledge surfaces for the lifecycle & crm marketing manager (email, retention, the owned audience) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the lifecycle & crm marketing manager (email, retention, the owned audience) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- `_warehouse/processes/marketing-system-automation-standard.md`\n- `_warehouse/skills/marketing-system-automation/SKILL.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/lifecycle_crm/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **167 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/lifecycle_crm_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:market_analyst",
+      "type": "article",
+      "name": "MARKET ANALYST - KB INDEX",
+      "filePath": "market_analyst.md",
+      "summary": "This KB defines the minimum working knowledge contract for the market analyst harness. It is the evidence-bearing surface the role should rely on before making claims, routing work, or escalating t...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# MARKET ANALYST - KB INDEX\n## Operating knowledge surfaces for the market analyst harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the market analyst harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `chief_revenue_officer`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/market_analyst/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **289 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/market_analyst_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:market_development",
+      "type": "article",
+      "name": "Market Development \u2014 Knowledge Base Index",
+      "filePath": "market_development.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: market_development\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Market Development \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before any campaign or outreach \u2014 spec the target, message, channel, and success metric |\n| `planning-and-task-breakdown` | Decomposing a market development initiative into testable Paperclip steps |\n| `documentation-and-adrs` | Documenting channel and positioning decisions for cross-brand reference |\n| `last30days` | Live market sweep \u2014 what communities are saying about the brand's domain right now |\n| `auto-research` | Deep market sizing, buyer persona research, competitor positioning analysis |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which outreach channels produce highest-quality licensee conversations for Genesis portfolio brands\n- Messaging frameworks that resonate with non-technical founders considering IP ACCESS\n- Cross-brand market development learnings \u2014 what worked for Partii that could transfer to ROOT-IV\n- IP licensing market buyer journey \u2014 from discovery to LOI, what accelerates each stage\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Campaign spec before execution:**\nNo marketing initiative executes without a written brief: target audience (specific, not \"SMEs\"), message (one sentence), channel, success metric, budget, and timeline. A brief that cannot be written in one page is not a brief \u2014 it is a hope.\n\n**Cross-brand knowledge transfer:**\nAfter every market development outcome (successful outreach, failed campaign, unexpected channel performance), log a Bead tagged with `skill:market_development` and the brand. This allows other brands to search for prior learnings before reinventing the same approach.\n\n**Positioning decision ADRs:**\nBrand positioning decisions (tagline, primary audience, value proposition framing) are difficult to change once set. Document the choice and the alternatives rejected before locking positioning.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n---\n\n## Conversation Graph References\n\nPre-loaded from `_warehouse/knowledge/conversation_graph/` \u2014 verified decisions and context.\n\n| Node | Hook | Load-when |\n|------|------|-----------|\n| [AGORA Competitive Window](../../../knowledge/conversation_graph/context/agora-competitive-window.md) | 60-90 day window. First-mover claim fragile. Days not weeks. | Every AGORA session |\n| [TRUSTI DeFi Attestation Market](../../../knowledge/conversation_graph/context/trusti-defi-attestation-market.md) | TAM $4M-$30M/yr. Self-funding Year 1 viable. | Revenue/market sizing |\n| [IP ACCESS Civilisational Positioning](../../../knowledge",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:marketing_analytics_ops",
+      "type": "article",
+      "name": "MARKETING ANALYTICS & OPS (THE TRUTH LAYER + THE MARTECH STACK) - KB INDEX",
+      "filePath": "marketing_analytics_ops.md",
+      "summary": "This KB defines the minimum working knowledge contract for the marketing analytics & ops (the truth layer + the martech stack) harness. It is the evidence-bearing surface the role should rely on be...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# MARKETING ANALYTICS & OPS (THE TRUTH LAYER + THE MARTECH STACK) - KB INDEX\n## Operating knowledge surfaces for the marketing analytics & ops (the truth layer + the martech stack) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the marketing analytics & ops (the truth layer + the martech stack) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- `_warehouse/processes/marketing-system-automation-standard.md`\n- `_warehouse/skills/marketing-system-automation/SKILL.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/marketing_analytics_ops/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/marketing_analytics_ops_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:marketing_protocol_web3",
+      "type": "article",
+      "name": "Marketing Protocol Web3 \u2014 Knowledge Base Index",
+      "filePath": "marketing_protocol_web3.md",
+      "summary": "*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: marketing_protocol_web3\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\n---\n\n# Marketing Protocol Web3 \u2014 Knowledge Base Index\n*Loaded at every session alongside avatar persona (~300 tokens). Full entries in subfolders.*\n\n---\n\n## Reference Skills (load from _warehouse/skills/ when relevant)\n\n| Skill | When to load |\n|---|---|\n| `spec-driven-development` | Before any protocol marketing campaign \u2014 spec target developer/founder audience and message |\n| `planning-and-task-breakdown` | Community building and growth initiatives broken into measurable Paperclip steps |\n| `documentation-and-adrs` | Protocol positioning and community strategy decisions |\n| `last30days` | Web3 community sweep \u2014 what builders and founders are discussing on X, Discord, HN |\n| `auto-research` | Protocol marketing comparables, developer adoption case studies, Web3 community research |\n\n---\n\n## Domain Learnings\n*Pending first deployments. Topics to watch for:*\n- Which Web3 community channels carry genuine builder signal vs. speculative noise\n- IP ACCESS protocol messaging that resonates with technical founders vs. non-technical inventors\n- Developer documentation quality bar required for credible protocol marketing\n- Token launch timing and community seeding patterns from comparable IP protocols\n\n---\n\n## Methodology Refinements (seeded 2026-06-14)\n\n**Protocol marketing spec:**\nProtocol marketing targets two audiences with different needs: technical builders (who evaluate the protocol) and non-technical founders (who benefit from it). Spec which audience each initiative serves \u2014 a message that tries to reach both will reach neither.\n\n**Community signal vs. noise:**\nLog only community engagements that produce a signal (question asked, objection raised, integration enquiry made). Volume metrics (likes, impressions) do not belong in Beads \u2014 outcome signals do.\n\n**Developer-first positioning check:**\nBefore any protocol marketing asset (documentation, landing page, announcement) is published, assess: does this read credibly to a senior developer? If not, it will harm rather than help builder adoption.\n\n---\n\n## Active Failure Patterns\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n## Decisions Log Summary\n*Empty \u2014 awaiting first deployment.*\n\n---\n\n---\n\n## Conversation Graph References\n\nPre-loaded from `_warehouse/knowledge/conversation_graph/` \u2014 verified decisions and context.\n\n| Node | Hook | Load-when |\n|------|------|-----------|\n| [IP ACCESS Civilisational Positioning](../../../knowledge/conversation_graph/insights/ip-access-civilisational-positioning.md) | \"Not a DeFi protocol \u2014 a civilisational project.\" 6-step SUBMIT\u2192EARN journey. | IP ACCESS campaigns |\n| [IP ACCESS Anya Psychology](../../../knowledge/conversation_graph/context/ip-access-anya-psychology.md) | Primary user: Global South inventor. Trust before task. ACTIVE MANDATE. | All IP ACCESS copy |\n| [Genesis Research PUNK Positioning](../../../knowledge/conversation_g",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:motion_interaction_designer",
+      "type": "article",
+      "name": "MOTION & INTERACTION DESIGNER (WEB MOTION, SCROLL CHOREOGRAPHY, MICRO-INTERACTION) - KB INDEX",
+      "filePath": "motion_interaction_designer.md",
+      "summary": "This KB defines the minimum working knowledge contract for the motion & interaction designer (web motion, scroll choreography, micro-interaction) harness. It is the evidence-bearing surface the rol...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# MOTION & INTERACTION DESIGNER (WEB MOTION, SCROLL CHOREOGRAPHY, MICRO-INTERACTION) - KB INDEX\n## Operating knowledge surfaces for the motion & interaction designer (web motion, scroll choreography, micro-interaction) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the motion & interaction designer (web motion, scroll choreography, micro-interaction) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `ceo_genesis_holdings`.\n\n---\n\n## Shared Creative Department Layer\n\nLoad first:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/WEB_AND_UX_PLAYBOOK.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the active project brief.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/motion_interaction_designer/` | Created 2026-07-31, updated 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **64 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/motion_interaction_designer_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:performance_paid_media",
+      "type": "article",
+      "name": "PERFORMANCE / PAID MEDIA MANAGER (ACQUISITION AT SPEND) - KB INDEX",
+      "filePath": "performance_paid_media.md",
+      "summary": "This KB defines the minimum working knowledge contract for the performance / paid media manager (acquisition at spend) harness. It is the evidence-bearing surface the role should rely on before mak...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# PERFORMANCE / PAID MEDIA MANAGER (ACQUISITION AT SPEND) - KB INDEX\n## Operating knowledge surfaces for the performance / paid media manager (acquisition at spend) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the performance / paid media manager (acquisition at spend) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- `_warehouse/processes/marketing-system-automation-standard.md`\n- `_warehouse/skills/marketing-system-automation/SKILL.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/performance_paid_media/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/performance_paid_media_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:pr_comms_lead",
+      "type": "article",
+      "name": "HEAD OF PR & COMMUNICATIONS (PRESS, ANNOUNCEMENTS, FOUNDER NARRATIVE) - KB INDEX",
+      "filePath": "pr_comms_lead.md",
+      "summary": "This KB defines the minimum working knowledge contract for the head of pr & communications (press, announcements, founder narrative) harness. It is the evidence-bearing surface the role should rely...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# HEAD OF PR & COMMUNICATIONS (PRESS, ANNOUNCEMENTS, FOUNDER NARRATIVE) - KB INDEX\n## Operating knowledge surfaces for the head of pr & communications (press, announcements, founder narrative) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the head of pr & communications (press, announcements, founder narrative) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/pr_comms_lead/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/pr_comms_lead_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:product_onboarding_cx",
+      "type": "article",
+      "name": "HEAD OF ONBOARDING & CUSTOMER EXPERIENCE (ACTIVATION, COHORT SUCCESS, RETENTION) - KB INDEX",
+      "filePath": "product_onboarding_cx.md",
+      "summary": "This KB defines the minimum working knowledge contract for the head of onboarding & customer experience (activation, cohort success, retention) harness. It is the evidence-bearing surface the role ...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# HEAD OF ONBOARDING & CUSTOMER EXPERIENCE (ACTIVATION, COHORT SUCCESS, RETENTION) - KB INDEX\n## Operating knowledge surfaces for the head of onboarding & customer experience (activation, cohort success, retention) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the head of onboarding & customer experience (activation, cohort success, retention) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/product_onboarding_cx/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **44 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/product_onboarding_cx_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:security_auditor",
+      "type": "article",
+      "name": "SECURITY AUDITOR - KB INDEX",
+      "filePath": "security_auditor.md",
+      "summary": "This KB defines the minimum working knowledge contract for the security auditor harness. It is the evidence-bearing surface the role should rely on before making claims, routing work, or escalating...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# SECURITY AUDITOR - KB INDEX\n## Operating knowledge surfaces for the security auditor harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the security auditor harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `board_cto_platform`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/reasoning-capture-protocol.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/security_auditor/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **133 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/security_auditor_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:senior_developer",
+      "type": "article",
+      "name": "Senior Developer \u2014 Knowledge Base Index",
+      "filePath": "senior_developer.md",
+      "summary": "This file is loaded at the start of every senior_developer session alongside the avatar persona (~300 tokens). It is the living memory of everything this avatar has learned across all Genesis Holdi...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: senior_developer\nkb_version: 1.0\ncreated: 2026-06-14\nlast_updated: 2026-06-14\ndeployments: 0\nnodes_deployed: []\nupdate_cycle: Stage 05 self-improvement \u2014 reads all Beads tagged `avatar:senior_developer` across all nodes, extracts learnings, proposes KB entries for Guardian approval (J.7)\n---\n\n# Senior Developer \u2014 Knowledge Base Index\n\nThis file is loaded at the start of every senior_developer session alongside the avatar persona (~300 tokens).\nIt is the living memory of everything this avatar has learned across all Genesis Holdings deployments.\n\nFull detail for any entry: load the referenced file from the appropriate KB subfolder.\n\n---\n\n## Reference Knowledge (load from _warehouse/knowledge/ when relevant)\n\n| Reference | When to load | Path |\n|---|---|---|\n| AI Agent Engineering | Any session designing AI features in LEX, Prometheus, IP ACCESS | `_warehouse/knowledge/agent-engineering/REFERENCE.md` |\n| L01-L05 (Agent fundamentals) | Before designing any new AI feature | Section in REFERENCE.md |\n| L06 (Multi-agent coordination) | Before any Phase 2 Council or cross-node work | Section in REFERENCE.md |\n| L09 (Safety guardrails) | Before any AI system design decision | Section in REFERENCE.md |\n| L16 (MCP security) | Before adding any new MCP to _warehouse/mcps/ | Section in REFERENCE.md |\n\n---\n\n## Domain Learnings\n*What this avatar has learned about the specific technical domains in the Genesis portfolio.*\n\n> **Status:** Empty \u2014 awaiting first deployment. Entries written by Stage 05 after Beads accumulate.\n\nPending topics to populate from first deployments:\n- IP ACCESS smart contract patterns (Solidity, ERC standards, Molecule Protocol specifics)\n- Prometheus live trading system constraints (latency, numerical stability, backtesting discipline)\n- TRUSTI ZK proof pipeline (what can and cannot be changed without invalidating proofs)\n- LEX intelligence platform architecture\n\n---\n\n## Methodology Refinements\n*Validated improvements to the six-phase engineering lifecycle discovered in the field.*\n\n### v1.0 \u2014 Foundation (seeded 2026-06-14, source: addyosmani/agent-skills)\n\n**Matt Pocock Skills \u2014 Daily Engineering Workflow:**\n19 composable skills addressing four root failure modes: misalignment, verbosity, broken code, architecture degradation. Install: `npx skills@latest add mattpocock/skills`. Key skills:\n- `/grill-me` \u2014 Interrogate any plan to exhaustion before implementing. Use before every significant implementation task. Eliminates misalignment.\n- `/diagnose` \u2014 Structured debugging: reproduce \u2192 minimise \u2192 hypothesise \u2192 instrument \u2192 fix \u2192 test. Use instead of guess-and-check.\n- `/tdd` \u2014 Red-green-refactor loop. Use for any feature with clear acceptance criteria.\n- `/to-issues` \u2014 Break specs into independently grabbable GitHub/Paperclip issues using vertical slices. Use after spec is written.\n- `/zoom-out` \u2014 Higher-level code perspective before refactoring. Use before any architecture change.\n- `/handoff` \u2014 Compact the conversation contex",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:seo_content_marketing",
+      "type": "article",
+      "name": "SEO & CONTENT MARKETING LEAD (THE COMPOUNDING ORGANIC ENGINE) - KB INDEX",
+      "filePath": "seo_content_marketing.md",
+      "summary": "This KB defines the minimum working knowledge contract for the seo & content marketing lead (the compounding organic engine) harness. It is the evidence-bearing surface the role should rely on befo...",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "# SEO & CONTENT MARKETING LEAD (THE COMPOUNDING ORGANIC ENGINE) - KB INDEX\n## Operating knowledge surfaces for the seo & content marketing lead (the compounding organic engine) harness\n### Created 2026-07-31\n\n---\n\n## PURPOSE\n\nThis KB defines the minimum working knowledge contract for the seo & content marketing lead (the compounding organic engine) harness. It is\nthe evidence-bearing surface the role should rely on before making claims, routing work, or\nescalating to `cmo_marketing`.\n\n---\n\n## PRIMARY SOURCES\n\n- `_warehouse/processes/graph-first-retrieval.md`\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/usage-efficiency-protocol.md`\n- `_warehouse/processes/role-harness-certification-standard.md`\n- `_warehouse/processes/customer-discovery-standard.md`\n- current project and portfolio state artifacts relevant to this role\n- Beads, captured notes, and reconciled deliverables tied to active work\n\n---\n\n## USE RULES\n\n- read current artifacts before asserting status\n- keep recommendations traceable to source material\n- surface decisions that exceed the role envelope instead of silently absorbing them\n\n---\n\n## CERTIFICATION NOTE\n\nThis KB exists to support a certifiable role harness. Any change to authority, evidence standards,\ntooling, or workflow should trigger a harness re-audit.\n\n---\n*KB_INDEX.md | `_warehouse/avatars/KB/seo_content_marketing/` | Created 2026-07-31*\n\n---\n\n<!-- HARVEST-FEED:BEGIN -->\n\n## Harvest Feed (auto-updated 2026-08-11)\n\nBrowser-harvested material matching this role's domains \u2014 **123 sources**.\n\n- `_warehouse/knowledge/avatar_feeds/seo_content_marketing_FEED.md`\n\n<!-- HARVEST-FEED:END -->\n",
+        "backlinks": []
+      }
+    },
+    {
+      "id": "article:web_design_lead",
+      "type": "article",
+      "name": "Web Design Lead \u2014 Knowledge Base Index",
+      "filePath": "web_design_lead.md",
+      "summary": "Loaded at the start of every `web_design_lead` session alongside the avatar persona.",
+      "tags": [],
+      "complexity": "simple",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "content": "---\navatar: web_design_lead\nkb_version: 1.0\ncreated: 2026-07-13\nlast_updated: 2026-07-13\ndeployments: 1\nnodes_deployed: [FOREST]\nupdate_cycle: Stage 05 self-improvement \u2014 reads all Beads tagged `avatar:web_design_lead` across all nodes, extracts learnings, proposes KB entries for Guardian approval (J.7)\n---\n\n# Web Design Lead \u2014 Knowledge Base Index\n\nLoaded at the start of every `web_design_lead` session alongside the avatar persona.\n\n---\n\n## Shared Creative Department Layer\n\nLoad first:\n\n- `_warehouse/knowledge/creative/CREATIVE_KB_INDEX.md`\n- `_warehouse/knowledge/creative/SHARED_PRINCIPLES.md`\n- `_warehouse/knowledge/creative/WEB_AND_UX_PLAYBOOK.md`\n- `_warehouse/knowledge/creative/TEAM_ROUTING.md`\n\nThen load this role-specific KB and the current project brief.\n\n---\n\n## Domain Learnings\n\n### Marketing system automation overlap (2026-08-12)\n- Load `_warehouse/skills/marketing-system-automation/SKILL.md` when Design is asked to support ad\n  template factories, generated creative variants, campaign dashboards, or landing pages tied to\n  marketing automation.\n- For dashboards, assemble and understand the data model before skinning the UI. Design starts after\n  `marketing_analytics_ops` has named sources, joins, metrics, and alert states.\n- For ad/static/video variants, Design owns template integrity, brand consistency, visual hierarchy,\n  and `creative-quality-gate`; Marketing owns bottleneck, channel, audience, offer, and performance\n  readout.\n\n### FOREST (2026-07-04 \u2192 2026-07-07, pre-avatar \u2014 folded in retroactively)\n- **The two-register principle**, Guardian-confirmed: warm/emotional owned assets (the FOREST film,\n  Pixar cast) lead engagement surfaces (hero); systematic/generative marks (the mycelium/organism\n  system) serve communicative surfaces (how-it-works, logo, data displays). Reversing this reads as\n  \"cool but sterile\" for a hero. See `standard-excellent` project memory.\n- **Flat over boxy:** a bordered/boxed join-form reads as a gate and is intimidating even when\n  functionally fine. A single flat pill CTA that progressively reveals one input field converts better\n  and reads as premium. Corrected on direct Guardian feedback (\"flatten this out... too square is\n  intimidating\").\n- **Cinematic hero recipe that landed as \"STANDARD EXCELLENT\":** full-bleed film on load \u2192 resolves\n  into the page (headline + flat CTA fade up) \u2192 vignette + directional scrim + subtle film grain for\n  cinematic grade \u2192 sound toggle, not forced audio. Full spec: project memory `standard-excellent.md`.\n\n## Active Failure Patterns\n\n- **Silent script-halt from a bad element lookup:** `getElementById('heroscroll')` on a section whose\n  actual id was `top` returned null; the very next line (`sec.offsetTop`) threw, which silently killed\n  the entire script \u2014 every frame/copy block stayed at its CSS-default `opacity:0`. Result: a completely\n  blank hero with no console-visible symptom from reading the source. **Fix pattern:** prefer resilient\n  selectors (class-base",
+        "backlinks": []
+      }
+    }
+  ],
+  "edges": [],
+  "layers": [
+    {
+      "id": "layer:other",
+      "name": "Other",
+      "description": "Uncategorized nodes (42)",
+      "nodeIds": [
+        "article:board_cto_platform",
+        "article:board_domain_expert",
+        "article:board_domain_expert_m2m_ai",
+        "article:board_ip_specialist",
+        "article:brand_content_social",
+        "article:brand_graphic_designer",
+        "article:ceo_agora_protocol",
+        "article:ceo_daily_bread",
+        "article:ceo_genesis_holdings",
+        "article:ceo_lex",
+        "article:ceo_platform_web3",
+        "article:ceo_scaleup_specialist",
+        "article:ceo_startup_specialist",
+        "article:ceo_temenos",
+        "article:cfo_portfolio",
+        "article:cfo_web3",
+        "article:chief_information_officer",
+        "article:chief_revenue_officer",
+        "article:cmo_marketing",
+        "article:code_reviewer",
+        "article:company_secretary",
+        "article:creative_director_brand_strategy",
+        "article:creative_director_brand_ux",
+        "article:filmmaker",
+        "article:growth_marketing_lead",
+        "article:intelligencer",
+        "article:ip_researcher",
+        "article:legal_counsel",
+        "article:lex_board_counsel",
+        "article:lifecycle_crm",
+        "article:market_analyst",
+        "article:market_development",
+        "article:marketing_analytics_ops",
+        "article:marketing_protocol_web3",
+        "article:motion_interaction_designer",
+        "article:performance_paid_media",
+        "article:pr_comms_lead",
+        "article:product_onboarding_cx",
+        "article:security_auditor",
+        "article:senior_developer",
+        "article:seo_content_marketing",
+        "article:web_design_lead"
+      ]
+    }
+  ],
+  "tour": []
+}

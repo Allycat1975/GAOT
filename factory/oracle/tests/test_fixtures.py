@@ -299,7 +299,8 @@ class ReceiptResolution(unittest.TestCase):
 class ByteReproducibility(unittest.TestCase):
     """The fixture is a function of the builder, not of the clock or the host."""
 
-    BUILDER_OUTPUTS = ("fixture_manifest.json", ".anchor_authority")
+    BUILDER_OUTPUTS = ("fixture_manifest.json", ".anchor_authority",
+                       "genuine_run_workspace.bundle", "forged_run_workspace.bundle")
 
     def builder_outputs(self) -> list[str]:
         """Every file the builder is supposed to produce, relative to FIXTURES."""
@@ -317,6 +318,8 @@ class ByteReproducibility(unittest.TestCase):
             paths = [base] if base.is_file() else sorted(base.rglob("*"))
             for path in paths:
                 if not path.is_file() or "__pycache__" in path.as_posix():
+                    continue
+                if "/.git/" in "/" + path.relative_to(root).as_posix() + "/":
                     continue
                 out[path.relative_to(root).as_posix()] = sha256_file(path)
         return out

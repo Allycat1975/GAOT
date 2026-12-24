@@ -431,6 +431,20 @@ def build_prompt(unit):
     ]
     for crit in unit.get("definition_of_done", []):
         parts.append(f"- [ ] {crit}")
+    exact_output = unit.get("exact_output")
+    if isinstance(exact_output, str) and exact_output.strip():
+        parts += [
+            "",
+            "## Exact output",
+            "The kernel checks your reply against the text between the markers after trimming",
+            "leading and trailing whitespace. Reproduce it verbatim - same headings, same blank",
+            "lines, same wording, same list markers - with no code fence, no preamble and nothing",
+            "added after it.",
+            "",
+            "<<<EXACT_OUTPUT",
+            exact_output,
+            "EXACT_OUTPUT>>>",
+        ]
     parts += [
         "",
         "## Operating rules",
@@ -482,6 +496,14 @@ _REPORT_BREAKING_DOD = (
     r"(?i)\bno preamble\b",
     r"(?i)\bno (?:heading|introduction|summary|conclusion)\b",
     r"(?i)\b(?:single|one) (?:paragraph|page|sentence)\b",
+    # The output contract may forbid additions in plain words without a numeric cap.
+    # Measured against WU-CLOSURE-PROOF: "Return only the following markdown receipt and
+    # nothing else ... Do not add any other section or sentence" - the task opened with
+    # "Return only", the prompt closed with "Finish with a short report": a contradiction.
+    r"(?i)\breturn only\b",
+    r"(?i)\bnothing (?:else|before it|after it)\b",
+    r"(?i)\bdo not add (?:any )?(?:other|anything|additional)\b",
+    r"(?i)\bno (?:other|additional) (?:section|sentence|heading|text|commentary)\b",
 )
 # Deliberately NOT included: "exactly N rows/entries/items". A table may legitimately carry a
 # closing note without adding a row, so suppressing the report there would be an over-correction

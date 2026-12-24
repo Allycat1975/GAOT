@@ -402,11 +402,27 @@ def _render(prompt: str, issue: str, diff: str, test_command: str, test_result) 
 # --- the oracle -----------------------------------------------------------
 
 
+def _manifest_run_id(run: Path | None) -> str | None:
+    """The run id from manifest.json, never the directory name when a manifest exists."""
+    if run is None:
+        return None
+    try:
+        manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+    if isinstance(manifest, dict):
+        value = manifest.get("run_id")
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return None
+
+
 def review(run_dir, context=None) -> dict:
     """Judge one change. Read-only; never reads the producer's rationale (O-04)."""
     ctx = dict(context or {})
     run = Path(run_dir) if run_dir is not None else None
-    run_id = str(ctx.get("run_id") or (run.name if run is not None else "unknown"))
+    run_id = str(ctx.get("run_id") or _manifest_run_id(run)
+                 or (run.name if run is not None else "unknown"))
     model = ctx.get("model")
     model_meta = {
         "provider": str(ctx.get("provider") or ("injected" if model else "none")),

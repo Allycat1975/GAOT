@@ -1,0 +1,21 @@
+{
+  "name": "conversation-harvester",
+  "version": "1.0",
+  "created": "2026-06-16",
+  "category": "knowledge",
+  "domain": "all",
+  "stage": "all",
+  "description": "Extracts knowledge atoms from Guardian Claude Code sessions and creates structured nodes in the Conversation Knowledge Graph",
+  "companion_tool": "_warehouse/tools/conversation_graph/harvest.ps1",
+  "output_location": "_warehouse/knowledge/conversation_graph/",
+  "guardian_approval_required": true,
+  "performance_record": {
+    "deployments": 7,
+    "sessions_harvested": 47,
+    "nodes_created": 75,
+    "first_use": "2026-06-16",
+    "last_use": "2026-06-16"
+  },
+  "source_research": ["conversation_graph_design_2026-06-16"],
+  "composites_used": []
+}

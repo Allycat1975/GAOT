@@ -154,7 +154,8 @@ class FabricatedRunFixture(unittest.TestCase):
                 self.assertIn("response_body", entry)
         # (b) the artefact is present in a git tree that can be walked
         anchor = unit["git_anchor"]
-        repo = GENUINE.parent / anchor["repo"]
+        from factory.oracle.tests import support as _support
+        repo = _support.workspace_checkout(manifest, GENUINE)
         blob = subprocess.run(
             ["git", "-C", str(repo), "cat-file", "-p", f"{anchor['commit']}:{anchor['path']}"],
             capture_output=True, text=True, timeout=60,

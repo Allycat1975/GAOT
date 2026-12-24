@@ -752,16 +752,61 @@ def _read_ledger(path: Path):
     return entries, None
 
 
-def _recompute_chain(entries: list[dict]):
-    """Recompute every hash from the payloads. Returns (ok, head, broken_at, reason)."""
+def _ledger_key_material(context: dict | None = None):
+    """Key bytes for a keyed ledger, from context or the kernel's external key file env."""
+    import base64
+    import os
+    context = context or {}
+    raw = context.get("ledger_key")
+    if isinstance(raw, (bytes, bytearray)):
+        return bytes(raw)
+    if isinstance(raw, str) and raw.strip():
+        candidate = raw.strip()
+        try:
+            return bytes.fromhex(candidate) if len(candidate) % 2 == 0 else base64.b64decode(candidate, validate=True)
+        except ValueError:
+            pass
+    path = context.get("ledger_key_path") or os.environ.get("GAOT_LEDGER_KEY_PATH")
+    if not path:
+        return None
+    try:
+        text = Path(str(path)).read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    try:
+        return bytes.fromhex(text)
+    except ValueError:
+        try:
+            return base64.b64decode(text, validate=True)
+        except Exception:
+            return None
+
+
+def _recompute_chain(entries: list[dict], ledger_key: bytes | None = None):
+    """Recompute every hash from the payloads. Returns (ok, head, broken_at, reason).
+
+    ``ok`` is ``None`` when a keyed entry cannot be checked because the external key is
+    not available: "cannot verify" is not "contradicted".
+    """
+    import hashlib
+    import hmac
     prev = ZERO_HASH
     for index, entry in enumerate(entries, start=1):
         if entry.get("seq") != index:
             return False, None, entry.get("seq"), "seq %r at position %d" % (entry.get("seq"), index)
         if entry.get("prev_hash") != prev:
             return False, None, entry.get("seq"), "prev_hash does not link at seq %r" % entry.get("seq")
-        body = _canonical_json({key: entry[key] for key in ("seq", "ts_utc", "kind", "payload")})
-        expected = _sha256_bytes((prev + body).encode("utf-8"))
+        scheme = str(entry.get("scheme") or "sha256").lower()
+        if scheme in ("hmac-sha256", "hmac_sha256"):
+            body = _canonical_json({key: entry.get(key) for key in
+                                    ("seq", "ts_utc", "kind", "payload", "scheme", "key_id")})
+            if ledger_key is None:
+                return (None, None, entry.get("seq"),
+                        "ledger is HMAC-keyed (scheme=%s) and the external key is not available" % scheme)
+            expected = hmac.new(ledger_key, (prev + body).encode("utf-8"), hashlib.sha256).hexdigest()
+        else:
+            body = _canonical_json({key: entry[key] for key in ("seq", "ts_utc", "kind", "payload")})
+            expected = _sha256_bytes((prev + body).encode("utf-8"))
         if entry.get("entry_hash") != expected:
             return (
                 False,
@@ -800,7 +845,15 @@ def _ledger_claim(report: _Report, run_dir: Path, context: dict) -> None:
         )
         return
 
-    ok, head, broken_at, reason = _recompute_chain(entries)
+    ok, head, broken_at, reason = _recompute_chain(entries, _ledger_key_material(context))
+    if ok is None:
+        report.add(
+            name,
+            "canister",
+            "unavailable",
+            reason + "; the chain bytes are present but the keyed MACs cannot be recomputed",
+        )
+        return
     if not ok:
         report.add(
             name,

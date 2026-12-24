@@ -164,9 +164,9 @@ MIGRATION_MD = Path(__file__).resolve().parent.parent / "MIGRATION.md"
 #: markers"; there are 6, and two of them are at the hand-off nodes' own call
 #: sites in the runner).
 RUNNER_SITES = [
-    ("_warehouse/tools/gaot1/runner.py", 1841,
+    ("_warehouse/tools/gaot1/runner.py", 2013,
      "root-of-trust-chain-plus-provider-2026-10-27"),
-    ("_warehouse/tools/gaot1/runner.py", 2100,
+    ("_warehouse/tools/gaot1/runner.py", 2272,
      "rollback-capture-always-restore-manually-2026-08-18"),
 ]
 
@@ -261,7 +261,7 @@ class MigrationDocClaimTests(unittest.TestCase):
 
     def test_the_seal_decision_site_is_at_the_cited_line(self):
         lineno = self.cited_line("**Second site — the place the decision is actually made.**")
-        self.assertEqual(lineno, 1159)
+        self.assertEqual(lineno, 1210)
         self.assert_source_line(
             "factory/oracle/authenticity.py", lineno, ["def _seal("]
         )

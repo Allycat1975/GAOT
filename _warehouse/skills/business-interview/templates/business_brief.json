@@ -1,0 +1,57 @@
+{
+  "business_brief": {
+    "owner_name": "",
+    "business_name": "",
+    "business_type": "",
+    "industry": "",
+    "stage": "startup | growth | plateau | declining | turnaround",
+    "team_size": "",
+    "primary_problem_stated": "",
+    "brief_quality": "strong | adequate | thin",
+    "genesis_map": {
+      "company": "",
+      "projects": [
+        {
+          "name": "",
+          "priority": 1,
+          "problem": "",
+          "estimated_monthly_impact": "£X",
+          "fixability": "high | medium | low"
+        },
+        {
+          "name": "",
+          "priority": 2,
+          "problem": "",
+          "estimated_monthly_impact": "£X",
+          "fixability": "high | medium | low"
+        },
+        {
+          "name": "",
+          "priority": 3,
+          "problem": "",
+          "estimated_monthly_impact": "£X",
+          "fixability": "high | medium | low"
+        }
+      ],
+      "first_micro_task": ""
+    },
+    "red_flags": [],
+    "quantified_pains": [
+      {
+        "pain": "",
+        "estimated_cost": "£X/month",
+        "evidence_basis": "owner-stated | industry-benchmark | both"
+      }
+    ],
+    "current_ai_usage": "none | basic (ChatGPT) | intermediate | advanced",
+    "digital_presence_score": 0,
+    "digital_presence_notes": "",
+    "competitive_position": "strong | parity | weak | unclear",
+    "urgency": "low | medium | high",
+    "owner_goal": "",
+    "website_url": "",
+    "location": "",
+    "aria_research_brief": "",
+    "interview_summary": ""
+  }
+}

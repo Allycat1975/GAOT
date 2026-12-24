@@ -1,0 +1,29 @@
+# Video download + transcript extraction (required)
+yt-dlp>=2024.1.0
+
+# Web scraping + bookmark parsing (required)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# Claude Vision API for frame analysis (optional but highly recommended)
+# Set ANTHROPIC_API_KEY in environment to enable
+anthropic>=0.34.0
+
+# Frame extraction: ffmpeg must be installed on the system
+# Windows: winget install ffmpeg   OR   choco install ffmpeg
+# Mac:     brew install ffmpeg
+# Linux:   apt install ffmpeg
+
+# ── PRODUCTISATION NOTES ──────────────────────────────────────────────────────
+# Phase 2 — Semantic search (natural language queries without exact keywords):
+#   pip install sentence-transformers chromadb
+#
+# Phase 3 — Neo4j graph database (Cypher queries, relationship traversal at scale):
+#   pip install neo4j
+#
+# Phase 4 — REST API (sellable as a hosted service):
+#   pip install fastapi uvicorn python-multipart
+#   Endpoints: POST /ingest, GET /query, GET /topics, GET /graph/{id}/neighbors
+#
+# Phase 5 — Speaker diarisation + entity extraction from transcripts:
+#   pip install pyannote.audio spacy

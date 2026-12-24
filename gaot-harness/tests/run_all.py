@@ -44,6 +44,10 @@ BOOTSTRAP = HERE / "_suite_runner.py"
 SKIP_DIRS = {
     "__pycache__", ".venv", "venv", ".git", "node_modules", ".pytest_cache",
     ".runtime", "runs", "artifacts", ".mypy_cache", ".ruff_cache",
+    # Deferred test modules named by the owning tool as NOT implemented yet
+    # (ruling_bindings/tests/pending/README.md). They are documentation of a gap,
+    # not suites; running them would fail on the missing feature, not the release.
+    "pending",
 }
 
 # The kernel's own contract suites, in the repository's top-level tests/ directory.
@@ -104,6 +108,9 @@ def declared_groups() -> list[Group]:
         Group("gates", HARNESS_ROOT / "gates", "W4 pure gate functions"),
         Group("benchmark", HARNESS_ROOT / "benchmark", "W7 per-role benchmark"),
         Group("harness", HARNESS_ROOT / "tests", "W8 runner, CI, kernel interface"),
+        Group("oracle", REPO_ROOT / "factory" / "oracle" / "tests", "G-02 oracle panel"),
+        Group("ruling", REPO_ROOT / "_warehouse" / "tools" / "ruling_bindings" / "tests",
+              "G-03 ruling-to-code bindings checker"),
     ]
 
     for group in groups:

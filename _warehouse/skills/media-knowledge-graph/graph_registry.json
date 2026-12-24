@@ -1,0 +1,60 @@
+{
+  "graphs": [
+    {
+      "path": "_warehouse/knowledge/browser_intelligence/2026-07-27/genesis-current-window-approved/04_graph/graph.db",
+      "label": "Genesis Current Window Approved",
+      "trust": "trusted",
+      "enabled": true,
+      "tags": ["genesis", "browser-intelligence", "approved"]
+    },
+    {
+      "path": "_warehouse/knowledge/creative_director/_media_graph_output/graph.db",
+      "label": "Creative Director Research",
+      "trust": "trusted",
+      "enabled": true,
+      "tags": ["creative-director", "creative-media", "transcripts", "techniques", "approved-assets", "marketing", "psychology", "ads", "genie", "forest"]
+    },
+    {
+      "path": "_warehouse/knowledge/firefox_capture/approved_2026-07-27_graph/graph.db",
+      "label": "Firefox Capture Approved",
+      "trust": "working",
+      "enabled": false,
+      "tags": ["firefox-capture", "duplicate-candidate"]
+    },
+    {
+      "path": "_warehouse/tools/browser_capture_bridge/_smoke_ingest_output/graph/graph.db",
+      "label": "Browser Capture Smoke Output",
+      "trust": "untrusted",
+      "enabled": false,
+      "tags": ["smoke-test"]
+    },
+    {
+      "path": "C:/Users/Laurien/Downloads/Temenos Platform/research/aria_gann_jenkins_KNOWLEDGE_GRAPH/graph.db",
+      "label": "ARIA Gann-Jenkins Document Corpus",
+      "trust": "trusted",
+      "enabled": true,
+      "tags": ["temenos", "aria-gann-jenkins", "gann", "jenkins", "cycles", "astrology", "financial-astro", "documents", "legacy-data-graph"]
+    },
+    {
+      "path": "C:/Users/Laurien/Downloads/Temenos Platform/research/aria_gann_jenkins_KNOWLEDGE_GRAPH/media/graph.db",
+      "label": "ARIA Gann-Jenkins Media Research (Bioelectricity, Cycles)",
+      "trust": "trusted",
+      "enabled": true,
+      "tags": ["temenos", "aria-gann-jenkins", "bioelectricity", "min-zhao", "michael-levin", "cycles", "media-knowledge-graph"]
+    },
+    {
+      "path": "_warehouse/knowledge/agent_architecture/_media_graph_output/graph.db",
+      "label": "Agent Architecture Research (AgentOS teardown, autonomous orchestration)",
+      "trust": "trusted",
+      "enabled": true,
+      "tags": ["agent-architecture", "agentos", "autonomous-orchestration", "cron", "triggers", "definition-of-done", "circuit-breakers", "escalation-inbox", "mycelium-relevant", "role-certification"]
+    },
+    {
+      "path": "_warehouse/knowledge/browser_intelligence/2026-08-11/intelligencer-072552/04_graph/graph.db",
+      "label": "Intelligencer 2026-08-11 (contains Levin MIT 'Platonic Space' talk)",
+      "trust": "working",
+      "enabled": true,
+      "tags": ["mixed-content", "michael-levin", "platonic-space", "causal-emergence", "aria-gann-jenkins-relevant"]
+    }
+  ]
+}

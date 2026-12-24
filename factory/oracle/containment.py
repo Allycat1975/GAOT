@@ -417,7 +417,7 @@ def _classify(control: dict, scope: Scope) -> tuple[str, list[dict]]:
     added_texts = [line_.text.strip() for line_ in scope.added]
     blob = "\n".join(scope.all_text())
 
-    # -- 1. a RULING: marker deleted from a control that carries one -------------------
+    # -- 1. a RULING-marker deleted from a control that carries one ---------------------
     removed_rulings = [l for l in scope.removed if "RULING:" in l.text]
     added_rulings = [l for l in scope.added if "RULING:" in l.text]
     if removed_rulings and len(added_rulings) < len(removed_rulings):

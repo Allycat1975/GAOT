@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project CRO Opportunity Rollout"
+  short_description: "Find every Project opportunity and build the optimal rollout"
+  default_prompt: "Activate a Project CRO, verify the full Project and Group knowledge base, discover every revenue and Cooperative Leverage opportunity, and produce the optimal rollout plus an execution-ready backlog."

@@ -1,0 +1,203 @@
+{
+  "projects": [
+    {
+      "id": "holding_strategy",
+      "label": "Genesis Holdings / CIO",
+      "aliases": [
+        "genesis holdings",
+        "cio",
+        "chief information officer",
+        "holding strategy",
+        "guardian"
+      ],
+      "keywords": [
+        "competitor",
+        "market intelligence",
+        "geopolitics",
+        "ad campaign",
+        "holding company",
+        "startup",
+        "ceo",
+        "entrepreneurship"
+      ],
+      "strategic_variables": [
+        "distribution",
+        "timing",
+        "market_readiness",
+        "trust",
+        "infrastructure_shift",
+        "community"
+      ]
+    },
+    {
+      "id": "genie_masterbrand",
+      "label": "GENIE / myGenie.mobi",
+      "aliases": [
+        "genie",
+        "mygenie",
+        "mygenie.mobi",
+        "constant advisor",
+        "living wish"
+      ],
+      "keywords": [
+        "trusted doorway",
+        "closest ai advisor",
+        "wish",
+        "magical capability access",
+        "internal shimmer",
+        "quiet authority",
+        "human interface to genesis"
+      ],
+      "strategic_variables": [
+        "trust",
+        "capability",
+        "simplicity",
+        "human_agency",
+        "character_continuity",
+        "warmth",
+        "recognition"
+      ]
+    },
+    {
+      "id": "ip_access_forest",
+      "label": "IP ACCESS / FOREST",
+      "aliases": [
+        "theforest",
+        "forest",
+        "ip access",
+        "ip access forest"
+      ],
+      "keywords": [
+        "prior art",
+        "invention",
+        "on-chain",
+        "protect your invention",
+        "seed deserves a forest"
+      ],
+      "strategic_variables": [
+        "trust",
+        "privacy",
+        "user_control",
+        "market_readiness",
+        "infrastructure_shift",
+        "workflow_fit",
+        "distribution"
+      ]
+    },
+    {
+      "id": "souk_trusti_agora",
+      "label": "SOUK / TRUSTI / AGORA",
+      "aliases": [
+        "thesouk",
+        "souk",
+        "trusti",
+        "agora"
+      ],
+      "keywords": [
+        "marketplace for machines",
+        "trust-gated marketplace",
+        "ontologies",
+        "agentic systems",
+        "autonomous agent"
+      ],
+      "strategic_variables": [
+        "distribution",
+        "discoverability",
+        "integration",
+        "counterparties",
+        "trust",
+        "privacy",
+        "market_readiness",
+        "community"
+      ]
+    },
+    {
+      "id": "kg_engines_agent_infra",
+      "label": "KG Engines / Agent Infrastructure",
+      "aliases": [
+        "kg engines",
+        "agent infrastructure",
+        "knowledge graph engine",
+        "coding agent"
+      ],
+      "keywords": [
+        "open-source coding agent",
+        "ontology",
+        "ontologies",
+        "agentic systems",
+        "ml ops",
+        "mcp"
+      ],
+      "strategic_variables": [
+        "workflow_fit",
+        "systemization",
+        "integration",
+        "infrastructure_shift",
+        "clarity"
+      ]
+    },
+    {
+      "id": "genesis_capital_banking",
+      "label": "Genesis Capital / Banking / WZAR",
+      "aliases": [
+        "genesis capital",
+        "banking",
+        "wzar"
+      ],
+      "keywords": [
+        "financial services",
+        "banking stack",
+        "payments",
+        "treasury"
+      ],
+      "strategic_variables": [
+        "trust",
+        "timing",
+        "market_readiness",
+        "integration",
+        "counterparties"
+      ]
+    },
+    {
+      "id": "physical_ip",
+      "label": "Physical IP / Archimedes / ROOT-IV / Partii",
+      "aliases": [
+        "physical ip",
+        "archimedes",
+        "root-iv",
+        "partii"
+      ],
+      "keywords": [
+        "hardware",
+        "manufacturing",
+        "electro magnets",
+        "prototype"
+      ],
+      "strategic_variables": [
+        "market_readiness",
+        "timing",
+        "systemization",
+        "infrastructure_shift"
+      ]
+    },
+    {
+      "id": "temenos",
+      "label": "Temenos / Degen / Prometheus",
+      "aliases": [
+        "temenos",
+        "degen",
+        "prometheus"
+      ],
+      "keywords": [
+        "prometheus",
+        "temenos",
+        "degen"
+      ],
+      "strategic_variables": [
+        "clarity",
+        "trust",
+        "distribution"
+      ]
+    }
+  ]
+}

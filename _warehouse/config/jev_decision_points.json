@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "policy_version": "jev-policy-1.0.0",
+  "description": "JEV decision points. A decision point is DECLARED here, never coded into the engine. The three levels the system started with (engine / role / skill) are three instances of this pattern, listed alongside two GAOT-specific instances that mirror controls GAOT already enforces. Adding a decision point is an entry in this file plus a candidate list in jev_candidates.json.",
+  "notes": [
+    "Gates are deterministic and run before scoring. A gated candidate is never recommended, whatever it would score.",
+    "weights must sum to 1.0; the engine refuses a decision point whose weights do not.",
+    "min_margin, when set, is compared against the top-two score margin. refuse_on_low_margin decides whether ambiguity is a refusal or an advisory note.",
+    "confidence is the top-two margin only. It is not a probability and must not be reported as one."
+  ],
+  "decision_points": [
+    {
+      "decision_point_id": "engine.select",
+      "question": "Which engine/harness should execute this work?",
+      "candidate_source": "jev_candidates.json#engines",
+      "gates": [
+        {
+          "gate": "availability"
+        },
+        {
+          "gate": "health",
+          "allowed": [
+            "healthy",
+            "degraded"
+          ]
+        }
+      ],
+      "weights": {
+        "capability": 0.35,
+        "identity": 0.1,
+        "health": 0.25,
+        "cost": 0.2,
+        "success": 0.1
+      },
+      "fallback": {
+        "policy": "refuse",
+        "reason": "no_eligible_candidate"
+      }
+    },
+    {
+      "decision_point_id": "role.select",
+      "question": "Which role/avatar should take this task inside the chosen engine?",
+      "candidate_source": "jev_candidates.json#roles",
+      "candidate_filter": {
+        "engine": "gaot_harness"
+      },
+      "gates": [
+        {
+          "gate": "availability"
+        },
+        {
+          "gate": "licence",
+          "required_state": "FULL"
+        },
+        {
+          "gate": "health",
+          "allowed": [
+            "healthy",
+            "degraded"
+          ]
+        },
+        {
+          "gate": "authority"
+        },
+        {
+          "gate": "context_match",
+          "context_field": "engine",
+          "candidate_field": "engine"
+        }
+      ],
+      "weights": {
+        "capability": 0.4,
+        "identity": 0.15,
+        "health": 0.15,
+        "success": 0.2,
+        "cost": 0.1
+      },
+      "min_margin": 0.04,
+      "refuse_on_low_margin": true,
+      "fallback": {
+        "policy": "refuse",
+        "reason": "no_eligible_candidate"
+      }
+    },
+    {
+      "decision_point_id": "skill.select",
+      "question": "Which skill set should this role load for this task?",
+      "candidate_source": "jev_candidates.json#skills",
+      "gates": [
+        {
+          "gate": "availability"
+        },
+        {
+          "gate": "health",
+          "allowed": [
+            "healthy",
+            "degraded"
+          ]
+        },
+        {
+          "gate": "authority"
+        }
+      ],
+      "weights": {
+        "capability": 0.45,
+        "identity": 0.1,
+        "affinity": 0.2,
+        "health": 0.1,
+        "cost": 0.1,
+        "success": 0.05
+      },
+      "min_margin": 0.02,
+      "refuse_on_low_margin": true,
+      "fallback": {
+        "policy": "refuse",
+        "reason": "no_eligible_candidate"
+      }
+    },
+    {
+      "decision_point_id": "gaot.licence_admission",
+      "question": "Which registered role asset admits this unit, if any? (mirror of GAOT's P7 licence gate)",
+      "candidate_source": "jev_candidates.json#licence_assets",
+      "gates": [
+        {
+          "gate": "availability"
+        },
+        {
+          "gate": "licence",
+          "required_state": "FULL"
+        }
+      ],
+      "weights": {
+        "capability": 0.55,
+        "identity": 0.3,
+        "health": 0.15
+      },
+      "min_margin": 0.0001,
+      "refuse_on_low_margin": false,
+      "fallback": {
+        "policy": "refuse",
+        "reason": "no_eligible_candidate"
+      }
+    },
+    {
+      "decision_point_id": "gaot.owner_route",
+      "question": "Which owner route does this boundary path belong to? (mirror of owner_routing.json)",
+      "candidate_source": "jev_candidates.json#owners",
+      "gates": [
+        {
+          "gate": "availability"
+        }
+      ],
+      "weights": {
+        "capability": 0.55,
+        "identity": 0.15,
+        "specificity": 0.3
+      },
+      "min_margin": 0.0001,
+      "refuse_on_low_margin": true,
+      "fallback": {
+        "policy": "declared_candidate",
+        "candidate": "ceo_genesis_holdings",
+        "when": "top_score_is_zero"
+      },
+      "fallback_note": "No route token matched: the registry's default_owner is a declared fallback, not a score. GAOT's route_path() still owns the real decision; this mirror exists to make disagreement visible."
+    }
+  ]
+}
