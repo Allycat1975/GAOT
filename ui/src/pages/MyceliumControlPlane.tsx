@@ -9,6 +9,7 @@ import { useBreadcrumbs } from "../context/BreadcrumbContext";
 import { useCompany } from "../context/CompanyContext";
 import { queryKeys } from "../lib/queryKeys";
 import { timeAgo } from "../lib/timeAgo";
+import { workUnitStatusLabel } from "../lib/workUnitStatus";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -42,7 +43,7 @@ function observedFor(row: Row): string {
   return "occurredAt" in row ? row.occurredAt : row.observedAt;
 }
 
-function ProjectionList({ title, description, rows, icon: Icon }: { title: string; description: string; rows: Row[]; icon: typeof Bot }) {
+function ProjectionList({ title, description, rows, icon: Icon, labelStatus }: { title: string; description: string; rows: Row[]; icon: typeof Bot; labelStatus?: (status: string) => string }) {
   return (
     <Card>
       <CardHeader>
@@ -61,7 +62,7 @@ function ProjectionList({ title, description, rows, icon: Icon }: { title: strin
                   {detailFor(row) ? <p className="mt-1 truncate text-xs text-muted-foreground">{detailFor(row)}</p> : null}
                   <p className="mt-1 text-xs text-muted-foreground">Observed {timeAgo(observedFor(row))}</p>
                 </div>
-                {"status" in row ? <Badge variant={statusVariant(row.status)}>{row.status}</Badge> : null}
+                {"status" in row ? <Badge variant={statusVariant(row.status)}>{labelStatus ? labelStatus(row.status) : row.status}</Badge> : null}
               </li>
             ))}
           </ul>
@@ -112,7 +113,7 @@ export function MyceliumControlPlane() {
       <div className="grid gap-4 xl:grid-cols-2">
         <ProjectionList title="Workers" description="Certified Mycelium workers and their current availability." rows={workers.data ?? []} icon={Bot} />
         <ProjectionList title="Goals" description="Canonical goals; GAOT cannot create or edit them here." rows={goals.data ?? []} icon={Target} />
-        <ProjectionList title="Work units" description="Explicitly assigned canonical work. Done means Guardian-accepted only." rows={workUnits.data ?? []} icon={BadgeCheck} />
+        <ProjectionList title="Work units" description="Explicitly assigned canonical work. Done means Guardian-accepted only." rows={workUnits.data ?? []} icon={BadgeCheck} labelStatus={workUnitStatusLabel} />
         <ProjectionList title="Runs" description="Execution lifecycle, distinct from Guardian acceptance." rows={runs.data ?? []} icon={Activity} />
         <ProjectionList title="Evidence" description="Immutable evidence attached to canonical work." rows={evidence.data ?? []} icon={FileCheck2} />
         <ProjectionList title="Activity" description="Canonical control-plane events." rows={activity.data ?? []} icon={Activity} />

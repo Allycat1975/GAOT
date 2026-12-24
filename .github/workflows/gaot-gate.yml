@@ -1,0 +1,22 @@
+name: GAOT trust-core gate
+
+on:
+  pull_request:
+  push:
+    branches: [main, "fix/security-p0", "rescue/production-baseline"]
+
+jobs:
+  gaot-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install harness runtime dependencies
+        run: python -m pip install -r gaot-harness/service/requirements.txt
+      - name: GAOT harness gate (includes oracle panel and ruling-bindings suites)
+        working-directory: gaot-harness
+        run: python make.py verify
+      - name: Ruling-to-code bindings checker
+        run: python _warehouse/tools/ruling_bindings/cli.py check . --ignore '_warehouse/tools/ruling_bindings/tests/*'

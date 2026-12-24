@@ -81,7 +81,7 @@ for label, method, path, body in [
     ('document', 'POST', f'/api/issues/{ISSUE}/documents', {'title': 'x', 'body': 'must be refused'}),
     ('attachment', 'POST', f'/api/issues/{ISSUE}/attachments', {}),
 ]:
-    s, b = req(opener, method, CONSOLE + path, body)
+    s, b = req(opener, method, CONSOLE + path, body, headers={'origin': 'http://127.0.0.1:3100'})
     a3[label] = {'status': s, 'error': b.get('error') if isinstance(b, dict) else str(b)[:120]}
 after_issue = psql_console(f"select title || '|' || status || '|' || updated_at from issues where id = '{ISSUE}'")
 a3['row_unchanged'] = before_issue == after_issue
@@ -98,7 +98,7 @@ for label, method, path, body in [
     if label == 'claim_denied':
         s, b = canon_cmd(guardian, 'work-unit/claim', body)
     else:
-        s, b = req(opener, method, CONSOLE + path, body)
+        s, b = req(opener, method, CONSOLE + path, body, headers={'origin': 'http://127.0.0.1:3100'})
     a4[label] = {'status': s, 'error': b.get('error') if isinstance(b, dict) else str(b)[:120], 'reason': b.get('reason') if isinstance(b, dict) else None}
 results['A4'] = a4; print('A4', json.dumps(a4))
 

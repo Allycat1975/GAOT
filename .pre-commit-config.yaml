@@ -1,0 +1,16 @@
+# GAOT release gates (G-03/G-08). Install with `pre-commit install`.
+repos:
+  - repo: local
+    hooks:
+      - id: gaot-harness-verify
+        name: GAOT harness gate (service, adapter, contract, gates, benchmark, harness, oracle, ruling, kernel)
+        entry: python3 gaot-harness/make.py verify
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: gaot-ruling-bindings
+        name: Ruling-to-code bindings checker (G-03)
+        entry: python3 _warehouse/tools/ruling_bindings/cli.py check . --ignore _warehouse/tools/ruling_bindings/tests/*
+        language: system
+        pass_filenames: false
+        always_run: true
