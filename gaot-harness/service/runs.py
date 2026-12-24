@@ -312,6 +312,41 @@ def project_unit(settings: Settings, run_id: str, unit_id: str) -> dict | None:
     }
 
 
+def _resume_anchor_problem(settings: Settings, run_id: str, entries: list[dict]) -> str | None:
+    """Mirror the kernel's anchor requirement: a resume needs an external local anchor.
+
+    The kernel (ResumeIndex.assess -> anchor.verify_anchor) refuses an unanchored run
+    with `anchor_absent`, and refuses an anchor whose seq/head do not equal the ledger.
+    """
+    anchor_path = settings.repo_root / "_anchors" / "ledger_anchors.jsonl"
+    if not anchor_path.is_file():
+        return "anchor_absent: no local anchor record exists for this run"
+    records = []
+    try:
+        for raw in anchor_path.read_text(encoding="utf-8").splitlines():
+            raw = raw.strip()
+            if not raw:
+                continue
+            try:
+                record = json.loads(raw)
+            except ValueError:
+                continue
+            if isinstance(record, dict) and record.get("run_id") == run_id:
+                records.append(record)
+    except OSError as exc:
+        return f"anchor_unreadable: {exc}"
+    if not records:
+        return "anchor_absent: no local anchor record exists for this run"
+    record = records[-1]
+    expected_seq = len(entries)
+    expected_head = entries[-1].get("entry_hash") if entries else None
+    if record.get("seq") != expected_seq:
+        return f"anchor_mismatch: anchored seq {record.get('seq')} does not equal ledger seq {expected_seq}"
+    if record.get("head_hash") != expected_head:
+        return "anchor_mismatch: anchored head hash does not equal the ledger head hash"
+    return None
+
+
 def resume_eligibility(settings: Settings, run_id: str, manifest_override: dict | None = None) -> dict:
     """Mirror ResumeIndex.verify_resumable without importing the kernel.
 
@@ -332,6 +367,9 @@ def resume_eligibility(settings: Settings, run_id: str, manifest_override: dict 
         return {"eligible": False, "reason": "run/start carries no manifest_fingerprint"}
     if report["runEndPresent"]:
         return {"eligible": False, "reason": "this run already ended (run/end present)"}
+    anchor_problem = _resume_anchor_problem(settings, run_id, report["entries"])
+    if anchor_problem is not None:
+        return {"eligible": False, "reason": anchor_problem}
 
     manifest, source = manifest_override, "body"
     if manifest is None:

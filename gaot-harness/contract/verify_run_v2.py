@@ -95,8 +95,11 @@ Exit codes
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
+import hmac
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -250,6 +253,53 @@ def sha256_hex(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+KEYED_SCHEME = "hmac-sha256"
+LEDGER_KEY_PATH_ENV = "GAOT_LEDGER_KEY_PATH"
+LEDGER_KEY_ENV = "GAOT_LEDGER_KEY"
+KDF_SALT = b"gaot-ledger-key-id-v1-salt"
+KDF_ITERATIONS = 210_000
+KDF_DKLEN = 16
+
+
+def _ledger_key_material():
+    """Resolve the keyed-ledger key from the environment; never from the run dir."""
+    path = os.environ.get(LEDGER_KEY_PATH_ENV)
+    raw = None
+    if path:
+        candidate = Path(path).expanduser()
+        try:
+            raw = candidate.read_text(encoding="utf-8").strip()
+        except OSError:
+            return None, None, f"ledger key file unreadable: {candidate}"
+    else:
+        env = os.environ.get(LEDGER_KEY_ENV)
+        if env:
+            raw = env.strip()
+    if not raw:
+        return None, None, "no ledger key supplied (set GAOT_LEDGER_KEY_PATH or GAOT_LEDGER_KEY)"
+    key = None
+    if len(raw) % 2 == 0 and re.fullmatch(r"[0-9a-fA-F]{64,}", raw):
+        try:
+            key = bytes.fromhex(raw)
+        except ValueError:
+            key = None
+    if key is None:
+        try:
+            decoded = base64.b64decode(raw, validate=True)
+            if len(decoded) >= 32:
+                key = decoded
+        except Exception:
+            pass
+    if key is None:
+        text = raw.encode("utf-8")
+        if len(text) >= 32:
+            key = text
+    if key is None or len(key) < 32:
+        return None, None, "ledger key material is too short"
+    key_id = hashlib.pbkdf2_hmac("sha256", key, KDF_SALT, KDF_ITERATIONS, dklen=KDF_DKLEN).hex()
+    return key, key_id, None
+
+
 def canonical_json(obj: Any) -> str:
     """Byte-identical to the kernel's durability.canonical_json."""
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
@@ -313,7 +363,8 @@ class Result:
 
 
 class LedgerEntry:
-    __slots__ = ("seq", "ts_utc", "kind", "payload", "prev_hash", "entry_hash")
+    __slots__ = ("seq", "ts_utc", "kind", "payload", "prev_hash", "entry_hash",
+                 "scheme", "key_id")
 
     def __init__(self, data: dict) -> None:
         self.seq = data["seq"]
@@ -322,6 +373,8 @@ class LedgerEntry:
         self.payload = data["payload"]
         self.prev_hash = data["prev_hash"]
         self.entry_hash = data["entry_hash"]
+        self.scheme = data.get("scheme")
+        self.key_id = data.get("key_id")
 
 
 class Run:
@@ -730,11 +783,18 @@ def check_ledger(run: Run) -> tuple[bool, list[str], str, list[str]]:
         if not isinstance(data, dict):
             return False, ["ledger_keys_invalid"], f"line {number}: not an object", warnings
         required = {"seq", "ts_utc", "kind", "payload", "prev_hash", "entry_hash"}
-        if set(data) != required:
-            extra = sorted(set(data) - required)
+        allowed = required | {"scheme", "key_id"}
+        if set(data) != required and not (required <= set(data) <= allowed):
+            extra = sorted(set(data) - allowed)
             missing = sorted(required - set(data))
             detail = f"line {number}: missing={missing} extra={extra}"
             return False, ["ledger_keys_invalid"], detail, warnings
+        if "scheme" in data and not isinstance(data["scheme"], str):
+            return False, ["ledger_keys_invalid"], f"line {number}: scheme is not a string", warnings
+        if "key_id" in data and data["key_id"] is not None and not isinstance(data["key_id"], str):
+            return False, ["ledger_keys_invalid"], f"line {number}: key_id is not a string", warnings
+        if data.get("scheme") == KEYED_SCHEME and not data.get("key_id"):
+            return False, ["ledger_keys_invalid"], f"line {number}: keyed entry lacks key_id", warnings
         if not isinstance(data["payload"], dict):
             return False, ["ledger_keys_invalid"], f"line {number}: payload is not an object", warnings
         if not isinstance(data["seq"], int):
@@ -759,13 +819,32 @@ def check_ledger(run: Run) -> tuple[bool, list[str], str, list[str]]:
     if entries[0].prev_hash != "0" * 64:
         codes.append("ledger_genesis_broken")
 
-    # chain recomputation -- the file's own hashes are compared, never trusted
+    # chain recomputation -- the file's own hashes are compared, never trusted.
+    # A keyed ledger uses HMAC-SHA256 over the body that includes scheme + key_id.
+    key_material, key_id_expected, key_error = _ledger_key_material()
+    previous_scheme = None
     prev = "0" * 64
     broken_at: int | None = None
     for entry in entries:
-        body = canonical_json({"seq": entry.seq, "ts_utc": entry.ts_utc,
-                               "kind": entry.kind, "payload": entry.payload})
-        expected = sha256_hex((prev + body).encode("utf-8"))
+        scheme = entry.scheme or "sha256"
+        if scheme not in ("sha256", "legacy", KEYED_SCHEME):
+            return False, ["ledger_scheme_unknown"], f"line {entry.seq}: scheme={scheme!r}", warnings
+        if previous_scheme is not None and scheme != previous_scheme:
+            return False, ["ledger_mixed_schemes"], f"line {entry.seq}: scheme changed mid-file", warnings
+        previous_scheme = scheme
+        if scheme == KEYED_SCHEME:
+            if key_material is None:
+                return False, ["ledger_key_missing"], key_error or "keyed ledger requires a key", warnings
+            if entry.key_id != key_id_expected:
+                return False, ["ledger_key_mismatch"], f"line {entry.seq}: key_id does not match the supplied key", warnings
+            body = canonical_json({"seq": entry.seq, "ts_utc": entry.ts_utc,
+                                   "kind": entry.kind, "payload": entry.payload,
+                                   "scheme": entry.scheme, "key_id": entry.key_id})
+            expected = hmac.new(key_material, (prev + body).encode("utf-8"), hashlib.sha256).hexdigest()
+        else:
+            body = canonical_json({"seq": entry.seq, "ts_utc": entry.ts_utc,
+                                   "kind": entry.kind, "payload": entry.payload})
+            expected = sha256_hex((prev + body).encode("utf-8"))
         if entry.prev_hash != prev:
             codes.append("ledger_prev_hash_broken")
             broken_at = entry.seq
@@ -1409,6 +1488,11 @@ def _resolve_variable(run: Run, unit: dict, name: str) -> tuple[bool, str, str]:
             if isinstance(variables, dict) and name in variables:
                 return True, "", ""
             if isinstance(variables, list) and name in variables:
+                return True, "", ""
+            delivered = data.get("delivered") if isinstance(data, dict) else None
+            if isinstance(delivered, list) and any(
+                isinstance(item, dict) and item.get("name") == name for item in delivered
+            ):
                 return True, "", ""
         except (OSError, ValueError):
             pass
@@ -2644,8 +2728,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="independent verification report, outside the run directory (A12)")
     parser.add_argument("--archive-attestation", type=Path, default=None,
                         help="write this verifier's report for the run under DIR/<run_id>/ (A12)")
+    parser.add_argument("--ledger-key-path", type=Path, default=None,
+                        help="external key file for HMAC-keyed ledger chains (outside the run directory)")
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
     args = parser.parse_args(argv)
+    if args.ledger_key_path is not None:
+        os.environ[LEDGER_KEY_PATH_ENV] = str(args.ledger_key_path)
 
     if not args.run_dir.is_dir():
         print(f"error: run directory not found: {args.run_dir}", file=sys.stderr)

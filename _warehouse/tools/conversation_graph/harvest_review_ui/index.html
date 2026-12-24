@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genesis Operational Review</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10141b; --panel:#171e29; --line:#2b394b; --text:#e7edf5; --muted:#9aa9bb; --accent:#79c2ff; --good:#74d3a1; --bad:#ff8b8b; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,sans-serif; }
+    main { max-width:1280px; margin:0 auto; padding:28px; } header { display:flex; justify-content:space-between; gap:24px; align-items:flex-end; margin-bottom:20px; }
+    h1 { margin:0 0 6px; font-size:28px; } p { margin:4px 0; color:var(--muted); } .warning { border:1px solid #735f2a; background:#2b2514; padding:12px 14px; border-radius:8px; color:#f5dda0; }
+    .controls, .stats { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; } input, select, button { border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); padding:9px 11px; } button { cursor:pointer; } button:hover { border-color:var(--accent); }
+    .stats span { background:var(--panel); border:1px solid var(--line); padding:9px 12px; border-radius:6px; } .stats b { color:var(--accent); }
+    .queue { display:grid; gap:10px; } article { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:15px; } article.reviewed { opacity:.72; }
+    .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:12px; margin-bottom:7px; } .meta b { color:var(--accent); } .preview { margin:10px 0; white-space:normal; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .actions button[data-action="approve"] { color:var(--good); } .actions button[data-action="reject"] { color:var(--bad); }
+    #message { min-height:24px; color:var(--good); } .empty { color:var(--muted); padding:24px 0; } code { color:#cbd9e9; }
+    nav { display:flex; gap:8px; margin:18px 0; } nav button.active { border-color:var(--accent); color:var(--accent); } section.view[hidden] { display:none; }
+    .grid { display:grid; gap:10px; } .label { color:var(--muted); font-size:13px; } .notice { border:1px solid var(--line); padding:12px; border-radius:8px; margin:12px 0; color:var(--muted); }
+    .conditional { border-color:#735f2a; } .proposal-status { color:var(--accent); } .stale { color:#f5dda0; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Genesis Operational Review</h1><p>Review harvest candidates, self-improvement proposals, and role controls.</p></div>
+    <div class="warning">Review actions create a hash-bound ledger only. Approval makes a candidate eligible for the separate graph-acceptance gate; it does not write the graph or export content.</div>
+  </header>
+  <nav><button class="active" data-view="harvest-view">Harvest candidates</button><button data-view="proposals-view">Self-improvement proposals</button><button data-view="certifications-view">Conditional role/avatar assets</button></nav>
+  <section id="harvest-view" class="view">
+  <div class="controls">
+    <label>Reviewer <input id="reviewer" placeholder="name / authority" autocomplete="off"></label>
+    <label>Status <select id="status"><option value="pending">Pending</option><option value="">All</option><option value="approved-for-conversion">Approved</option><option value="rejected">Rejected</option><option value="merge-candidate">Merge</option><option value="on-hold">On hold</option></select></label>
+    <button id="refresh">Refresh</button>
+  </div>
+  <div id="stats" class="stats"></div><div id="message"></div>
+  <section id="queue" class="queue"></section>
+  </section>
+  <section id="proposals-view" class="view" hidden>
+    <div class="notice">Canonical lifecycle state is reconstructed from Beads events. Approving or rejecting records a review event only; it never applies a refinement. Application and post-change verification remain separate explicit operations.</div>
+    <div id="proposal-stats" class="stats"></div><div id="proposal-message"></div>
+    <div id="proposals" class="grid"></div>
+  </section>
+  <section id="certifications-view" class="view" hidden>
+    <div class="notice">Conditional assets remain unavailable for unattended dispatch until the exact missing control is ratified. This view is evidence, not a licence change.</div>
+    <div id="certification-stats" class="stats"></div><div id="certification-message"></div>
+    <div id="certifications" class="grid"></div>
+  </section>
+</main>
+<script>
+  const queue = document.getElementById('queue'); const stats = document.getElementById('stats'); const message = document.getElementById('message');
+  const esc = value => String(value ?? '');
+  async function api(path, options) { const response = await fetch(path, options); const data = await response.json(); if (!response.ok || data.ok === false) throw new Error(data.error || response.statusText); return data; }
+  function textNode(tag, value, className) { const el=document.createElement(tag); if (className) el.className=className; el.textContent=esc(value); return el; }
+  function renderStats(data) { stats.replaceChildren(...Object.entries(data).map(([key,value]) => { const el=document.createElement('span'); el.append(textNode('b', value), document.createTextNode(' '+key.replaceAll('_',' '))); return el; })); }
+  function card(item) {
+    const article=document.createElement('article'); if (item.status !== 'pending') article.classList.add('reviewed');
+    const meta=document.createElement('div'); meta.className='meta'; meta.append(textNode('b', item.type), textNode('span', item.date), textNode('span', item.source_queue), textNode('span', item.source_session), textNode('span', item.source_role), textNode('span', item.status));
+    const title=document.createElement('code'); title.textContent=item.id;
+    const preview=document.createElement('div'); preview.className='preview'; preview.textContent=item.preview;
+    const actions=document.createElement('div'); actions.className='actions';
+    for (const action of ['approve','reject','merge','hold']) { const button=document.createElement('button'); button.dataset.action=action; button.textContent=action; button.onclick=()=>review(item, action); actions.append(button); }
+    article.append(meta,title,preview,actions); return article;
+  }
+  function proposalCard(item) {
+    const article=document.createElement('article'); if (item.actionability !== 'actionable') article.classList.add('stale');
+    const meta=document.createElement('div'); meta.className='meta'; meta.append(textNode('b', item.status), textNode('span', item.actionability), textNode('span', item.reviewer || 'awaiting explicit reviewer'));
+    const title=textNode('h3', item.title); const details=document.createElement('div');
+    for (const [label,value] of [['Finding',item.finding],['Action',item.action],['Evidence',item.evidence],['Benefit',item.benefit],['Risk',item.risk],['Required approval',item.required_approval],['Source',item.source],['Why waiting',item.actionability_explanation],['Superseding evidence',item.superseded_by_evidence],['Superseding reason',item.superseded_reason]]) { const row=document.createElement('p'); row.append(textNode('span', label+': ', 'label'), textNode('span', value || 'not recorded')); details.append(row); }
+    const actions=document.createElement('div'); actions.className='actions';
+    for (const action of ['approve','reject']) { const button=document.createElement('button'); button.textContent=action; button.disabled=item.status !== 'proposed'; button.onclick=()=>reviewProposal(item, action); actions.append(button); }
+    article.append(meta,title,details,actions); return article;
+  }
+  function certificationCard(item) {
+    const article=document.createElement('article'); article.className='conditional';
+    const meta=document.createElement('div'); meta.className='meta'; meta.append(textNode('b', item.asset_type), textNode('span', item.asset_id), textNode('span', item.licence_state));
+    const source=document.createElement('p'); const link=document.createElement('a'); link.href=item.source_href; link.textContent=item.source_path; link.target='_blank'; source.append(textNode('span','Source asset: ','label'),link);
+    const audit=document.createElement('p'); audit.append(textNode('span','Audit evidence: ','label'),textNode('span',item.audit_evidence.command+'; '+item.audit_evidence.audit_path));
+    const missing=document.createElement('p'); missing.append(textNode('span','Missing control: ','label'),textNode('span',item.missing_controls.join(', ')));
+    const required=document.createElement('p'); required.append(textNode('span','Exact ratification required: ','label'),textNode('span',item.ratification_required));
+    article.append(meta,source,audit,missing,required); return article;
+  }
+  async function load() { message.textContent='Loading…'; try { const status=await api('/api/status'); renderStats(status); const filter=document.getElementById('status').value; const data=await api('/api/candidates?status='+encodeURIComponent(filter)); queue.replaceChildren(...data.items.map(card)); message.textContent=`Loaded ${data.items.length} candidate(s).`; } catch(error) { message.textContent=error.message; } }
+  async function review(item, action) { const reviewer=document.getElementById('reviewer').value.trim(); if (!reviewer) { message.textContent='Enter a reviewer before recording an action.'; return; } const note=window.prompt('Optional review note:', '') ?? ''; try { await api('/api/review', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({candidate_id:item.id, action, reviewer, note, expected_sha256:item.sha256})}); message.textContent=`Recorded ${action} for ${item.id}.`; await load(); } catch(error) { message.textContent=error.message; } }
+  async function reviewProposal(item, action) { const reviewer=window.prompt('Explicit reviewer identity:', ''); if (!reviewer || !reviewer.trim()) return; try { await api('/api/proposal-review', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({proposal_id:item.id, action, reviewer:reviewer.trim()})}); document.getElementById('proposal-message').textContent=`Recorded ${action} for ${item.id}; no refinement was applied.`; await loadProposals(); } catch(error) { document.getElementById('proposal-message').textContent=error.message; } }
+  async function loadProposals() { const target=document.getElementById('proposals'); try { const data=await api('/api/proposals?limit=500'); document.getElementById('proposal-stats').replaceChildren(textNode('span', data.total+' canonical proposals')); const active=data.items.filter(item=>item.status!=='superseded'); const superseded=data.items.filter(item=>item.status==='superseded'); target.replaceChildren(); const activeHeading=textNode('h2','Actionable and reviewed proposals'); target.append(activeHeading,...active.map(proposalCard)); if(superseded.length){ const supersededHeading=textNode('h2','Superseded proposals and evidence'); target.append(supersededHeading,...superseded.map(proposalCard)); } } catch(error) { document.getElementById('proposal-message').textContent=error.message; } }
+  async function loadCertifications() { const target=document.getElementById('certifications'); try { const data=await api('/api/certifications'); document.getElementById('certification-stats').replaceChildren(textNode('span', data.total+' non-FULL assets')); target.replaceChildren(...data.items.map(certificationCard)); } catch(error) { document.getElementById('certification-message').textContent=error.message; } }
+  document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{ document.querySelectorAll('nav button').forEach(item=>item.classList.remove('active')); button.classList.add('active'); document.querySelectorAll('section.view').forEach(view=>view.hidden=view.id!==button.dataset.view); if(button.dataset.view==='proposals-view') loadProposals(); if(button.dataset.view==='certifications-view') loadCertifications(); });
+  document.getElementById('refresh').onclick=load; document.getElementById('status').onchange=load; load();
+</script>
+</body>
+</html>

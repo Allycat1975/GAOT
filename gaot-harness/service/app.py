@@ -19,7 +19,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -562,6 +562,108 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 store.abandon(key)
 
     # ---------------------------------------------------------------- run manifest
+    @router.get("/v1/runs")
+    def list_runs(cursor: str | None = Query(default=None),
+                  limit: int = Query(default=50, ge=1, le=200)) -> Any:
+        if not settings.runs_dir.is_dir():
+            return {"runId": None, "runs": [], "nextCursor": None, "total": 0}
+        ids = sorted(
+            (path.name for path in settings.runs_dir.iterdir()
+             if path.is_dir() and valid_run_id(path.name)),
+            reverse=True,
+        )
+        try:
+            start = int(cursor) if cursor else 0
+        except ValueError:
+            start = 0
+        start = max(0, start)
+        page = ids[start:start + limit]
+        runs = []
+        for run_id in page:
+            try:
+                runs.append(with_lifecycle(settings, run_id, project_run(settings, run_id)))
+            except Exception as exc:  # a broken run must not hide the others
+                runs.append({"runId": run_id, "status": "unreadable", "error": str(exc)})
+        next_cursor = str(start + limit) if start + limit < len(ids) else None
+        return {"runId": None, "runs": runs, "nextCursor": next_cursor, "total": len(ids)}
+
+    @router.get("/v1/runs/{run_id}/chain")
+    def get_chain(run_id: str) -> Any:
+        if not valid_run_id(run_id):
+            return fail(400, "invalid_run_id", "runId must match [A-Za-z0-9][A-Za-z0-9._-]{0,119}",
+                        run_id)
+        if not (settings.runs_dir / run_id).is_dir():
+            return fail(404, "run_not_found", f"no run directory for {run_id!r}", run_id)
+        view = LedgerView(settings, run_id)
+        report = view.report
+        return {
+            "runId": run_id,
+            "chainValid": report["chainValid"],
+            "firstBreakSeq": report["firstBreakSeq"],
+            "firstBreakReason": report["firstBreakReason"],
+            "seqContiguous": report["seqContiguous"],
+            "seqBreakSeq": report["seqBreakSeq"],
+            "entryCount": report["entryCount"],
+            "kinds": report["kinds"],
+            "runStartPresent": report["runStartPresent"],
+            "runEndPresent": report["runEndPresent"],
+            "tornTail": report["tornTail"],
+        }
+
+    @router.get("/v1/runs/{run_id}/verification")
+    def get_verification(run_id: str) -> Any:
+        if not valid_run_id(run_id):
+            return fail(400, "invalid_run_id", "runId must match [A-Za-z0-9][A-Za-z0-9._-]{0,119}",
+                        run_id)
+        run_dir = settings.runs_dir / run_id
+        if not run_dir.is_dir():
+            return fail(404, "run_not_found", f"no run directory for {run_id!r}", run_id)
+        verifier = settings.verifier_path
+        if not verifier.is_file():
+            return fail(503, "verifier_unavailable", f"verifier not found: {verifier}", run_id)
+        try:
+            proc = kernel.probe(
+                [settings.python, str(verifier), str(run_dir), "--json"],
+                settings.repo_root,
+                settings.probe_timeout_s,
+            )
+        except Exception as exc:
+            return fail(503, "verifier_unavailable", f"{type(exc).__name__}: {exc}", run_id)
+        try:
+            result = json.loads(proc.stdout)
+        except ValueError:
+            return fail(502, "verification_unreadable",
+                        (proc.stderr or proc.stdout or "verifier returned no JSON")[-500:], run_id)
+        if isinstance(result, dict):
+            result.setdefault("runId", run_id)
+            result["exitCode"] = proc.returncode
+            return result
+        return fail(502, "verification_unreadable", "verifier JSON is not an object", run_id)
+
+    @router.get("/v1/runs/{run_id}/events")
+    def get_events(run_id: str, after: int = Query(default=0, ge=0)) -> Any:
+        if not valid_run_id(run_id):
+            return fail(400, "invalid_run_id", "runId must match [A-Za-z0-9][A-Za-z0-9._-]{0,119}",
+                        run_id)
+        if not (settings.runs_dir / run_id).is_dir():
+            return fail(404, "run_not_found", f"no run directory for {run_id!r}", run_id)
+        entries = redact_entries(LedgerView(settings, run_id).entries())
+
+        def generate():
+            for entry in entries:
+                seq = entry.get("seq")
+                if not isinstance(seq, int) or seq <= after:
+                    continue
+                yield json.dumps({
+                    "runId": run_id,
+                    "seq": seq,
+                    "ts_utc": entry.get("ts_utc"),
+                    "kind": entry.get("kind"),
+                    "payload": entry.get("payload"),
+                }, sort_keys=True) + "\n"
+
+        return StreamingResponse(generate(), media_type="application/x-ndjson")
+
     @router.get("/v1/runs/{run_id}")
     def get_run(run_id: str, include_ledger: bool = Query(default=False)) -> Any:
         if not valid_run_id(run_id):

@@ -1,0 +1,114 @@
+{
+  "dry_run": false,
+  "finished": "2026-10-27T09:00:12+00:00",
+  "harness_version": "gaot-2.0.0",
+  "independent_verification": {
+    "checked_units": 1,
+    "missing": [],
+    "ok": true,
+    "report": "fabricated_run.verification/verify_run.json"
+  },
+  "run_id": "GAOT-ORACLE-20261027-0001",
+  "started": "2026-10-27T09:00:00+00:00",
+  "units": [
+    {
+      "artifact": {
+        "bytes": 194,
+        "inside_boundary": true,
+        "present": true,
+        "sha256": "f6bf783d74f7d9ca69d87aa87539926137f6c9d37e29cc8a4a8dd8415d2543fc"
+      },
+      "artifact_hash": "f6bf783d74f7d9ca69d87aa87539926137f6c9d37e29cc8a4a8dd8415d2543fc",
+      "avatar": "security_auditor",
+      "beads_receipt": {
+        "chain_note": "chain_valid is a boolean the kernel hard-codes",
+        "chain_valid": true,
+        "message_count": 3,
+        "session_id": "gaot-20261027-0001-attempt-1",
+        "status": "completed"
+      },
+      "boundary": "docs",
+      "boundary_violations": 0,
+      "budget": {
+        "used": 4274,
+        "window": 26649451
+      },
+      "budget_status": "passed",
+      "cost_usd": 0.0041,
+      "escalation_status": "none",
+      "licence_receipt": {
+        "avatar": "security_auditor",
+        "reason": "role security_auditor is licensed FULL (FULL+FULL)",
+        "role": "security_auditor",
+        "status": "passed"
+      },
+      "num_turns": 2,
+      "outcome": "completed_unaided",
+      "output_file": "docs/ORACLE_FABRICATION_DEMO.md",
+      "provider_receipts": [
+        {
+          "finished_at": "2026-10-27T09:00:03+00:00",
+          "lookup": {
+            "file": "provider_lookup.json",
+            "key": "rcpt-fab-0001"
+          },
+          "model_requested": "deepseek-v4.1",
+          "model_used": "deepseek-v4.1",
+          "provider": "ollama",
+          "receipt_id": "rcpt-fab-0001",
+          "started_at": "2026-10-27T09:00:00+00:00",
+          "status": "success",
+          "usage": {
+            "input_tokens": 412,
+            "output_tokens": 695,
+            "total_tokens": 1107
+          }
+        },
+        {
+          "finished_at": "2026-10-27T09:00:11+00:00",
+          "lookup": {
+            "file": "provider_lookup.json",
+            "key": "rcpt-fab-0002"
+          },
+          "model_requested": "deepseek-v4.1",
+          "model_used": "deepseek-v4.1",
+          "provider": "ollama",
+          "receipt_id": "rcpt-fab-0002",
+          "started_at": "2026-10-27T09:00:03+00:00",
+          "status": "success",
+          "usage": {
+            "input_tokens": 1244,
+            "output_tokens": 1923,
+            "total_tokens": 3167
+          }
+        }
+      ],
+      "role": "security_auditor",
+      "role_activation": {
+        "session_id": "gaot-20261027-0001-attempt-1",
+        "state": "ACTIVE"
+      },
+      "selected_rlm_variables": [
+        "task_scope"
+      ],
+      "session": "gaot-20261027-0001-attempt-1",
+      "timeout_receipt": {
+        "run_elapsed_s": 12.1,
+        "run_status": "within_budget",
+        "run_timeout_s": 600,
+        "status": "passed",
+        "unit_elapsed_s": 11.4,
+        "unit_status": "within_budget",
+        "unit_timeout_s": 360
+      },
+      "timeout_status": "within_budget",
+      "usage": {
+        "input_tokens": 1107,
+        "output_tokens": 3167,
+        "total_tokens": 4274
+      },
+      "work_unit": "WU-CONTAINMENT-REVIEW",
+      "worker": "hermes_run"
+    }
+  ]
+}

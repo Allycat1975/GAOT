@@ -27,6 +27,7 @@ from .support import (
     kernel_tree,
     make_settings,
     poll,
+    write_anchor,
     write_manifest,
 )
 
@@ -450,7 +451,7 @@ class RunLifecycleTests(unittest.TestCase):
         http_report = ledger_mod.verify_ledger_file(run_dir / "ledger.jsonl")
         self.assertTrue(http_report["chainValid"])
         self.assertEqual(http_report["kinds"],
-                         ["run/start", "unit/start", "unit/outcome", "run/end"])
+                         ["run/start", "unit/intent", "unit/start", "unit/outcome", "run/end"])
 
         # Same kernel, same shape: run the CLI directly and compare.
         cli_id = f"W1-CLI-{body['runId'].split('-')[-1]}"
@@ -548,6 +549,7 @@ class RunLifecycleTests(unittest.TestCase):
             prev = entry["entry_hash"]
             lines.append(json.dumps(entry, sort_keys=True))
         (run_dir / "ledger.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        write_anchor(self.settings, run_id, run_dir)
 
         # The service's own record for the run, so resume keeps the dry-run posture.
         stored = self.tmp / "state" / "runs" / run_id
@@ -580,8 +582,8 @@ class RunLifecycleTests(unittest.TestCase):
         post = self.client.get(f"/v1/runs/{run_id}/ledger", headers=AUTH).json()
         self.assertTrue(post["chainValid"], f"break at seq {post['firstBreakSeq']}: {post['firstBreakReason']}")
         self.assertTrue(post["runEndPresent"])
-        self.assertEqual(post["kinds"], ["run/start", "unit/start", "unit/start",
-                                         "unit/outcome", "run/end"])
+        self.assertEqual(post["kinds"], ["run/start", "unit/start", "unit/intent",
+                                         "unit/start", "unit/outcome", "run/end"])
 
     def test_resume_refuses_when_posture_is_unknown(self):
         """No job record ⇒ the service cannot prove this was a dry run ⇒ refuse."""

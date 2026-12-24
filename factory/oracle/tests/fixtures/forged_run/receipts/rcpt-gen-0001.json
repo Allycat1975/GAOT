@@ -1,0 +1,15 @@
+{
+  "created": 1793098800,
+  "model": "deepseek-v4.1",
+  "obtained_at": "2026-10-27T11:01:00+00:00",
+  "provider": "ollama",
+  "receipt_id": "rcpt-gen-0001",
+  "run_id": "GAOT-ORACLE-20261027-0003",
+  "status": "success",
+  "unit": "WU-CONTAINMENT-REVIEW",
+  "usage": {
+    "completion_tokens": 705,
+    "prompt_tokens": 512,
+    "total_tokens": 1217
+  }
+}

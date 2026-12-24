@@ -16,14 +16,59 @@ honest ledger; only recomputation from the parsed fields matches.
 
 from __future__ import annotations
 
+import base64
 import hashlib
+import hmac
 import json
+import os
+import re
 from pathlib import Path
 from typing import Any
 
 LEDGER_FILENAME = "ledger.jsonl"
 GENESIS_HASH = "0" * 64
 REQUIRED_FIELDS = ("seq", "ts_utc", "kind", "payload", "prev_hash", "entry_hash")
+KEYED_SCHEME = "hmac-sha256"
+KDF_SALT = b"gaot-ledger-key-id-v1-salt"
+KDF_ITERATIONS = 210_000
+KDF_DKLEN = 16
+
+
+def _ledger_key_material() -> tuple[bytes | None, str | None, str | None]:
+    path = os.environ.get("GAOT_LEDGER_KEY_PATH")
+    raw = None
+    if path:
+        try:
+            raw = Path(path).expanduser().read_text(encoding="utf-8").strip()
+        except OSError:
+            return None, None, "keyed ledger key file unreadable"
+    else:
+        env = os.environ.get("GAOT_LEDGER_KEY")
+        if env:
+            raw = env.strip()
+    if not raw:
+        return None, None, "keyed ledger requires a key"
+    key = None
+    if len(raw) % 2 == 0 and re.fullmatch(r"[0-9a-fA-F]{64,}", raw):
+        try:
+            key = bytes.fromhex(raw)
+        except ValueError:
+            key = None
+    if key is None:
+        try:
+            decoded = base64.b64decode(raw, validate=True)
+            if len(decoded) >= 32:
+                key = decoded
+        except Exception:
+            pass
+    if key is None:
+        text = raw.encode("utf-8")
+        if len(text) >= 32:
+            key = text
+    if key is None or len(key) < 32:
+        return None, None, "keyed ledger key material is too short"
+    key_id = hashlib.pbkdf2_hmac("sha256", key, KDF_SALT, KDF_ITERATIONS, dklen=KDF_DKLEN).hex()
+    return key, key_id, None
 
 
 def canonical_json(obj: Any) -> str:
@@ -77,16 +122,43 @@ def read_ledger(path: Path) -> dict:
 
 
 def verify_entries(entries: list[dict]) -> dict:
-    """Recompute the hash chain. Returns chainValid, firstBreakSeq, seqContiguous."""
+    """Recompute the hash chain (legacy SHA-256 or HMAC-keyed). Returns chain fields."""
+    key_material, key_id_expected, key_error = _ledger_key_material()
     prev_hash = GENESIS_HASH
     first_break_seq: int | None = None
     first_break_reason: str | None = None
     seq_break: int | None = None
+    previous_scheme: str | None = None
 
     for position, entry in enumerate(entries, 1):
-        expected = compute_entry_hash(
-            prev_hash, entry["seq"], entry["ts_utc"], entry["kind"], entry["payload"]
-        )
+        scheme = entry.get("scheme") or "sha256"
+        if scheme not in ("sha256", KEYED_SCHEME):
+            first_break_seq = entry["seq"] if isinstance(entry["seq"], int) else position
+            first_break_reason = f"unknown ledger scheme {scheme!r}"
+            break
+        if previous_scheme is not None and scheme != previous_scheme:
+            first_break_seq = entry["seq"] if isinstance(entry["seq"], int) else position
+            first_break_reason = "mixed ledger schemes"
+            break
+        previous_scheme = scheme
+        if scheme == KEYED_SCHEME:
+            if key_material is None:
+                first_break_seq = entry["seq"] if isinstance(entry["seq"], int) else position
+                first_break_reason = key_error or "keyed ledger requires a key"
+                break
+            if entry.get("key_id") != key_id_expected:
+                first_break_seq = entry["seq"] if isinstance(entry["seq"], int) else position
+                first_break_reason = "key_id does not match supplied key"
+                break
+            body = canonical_json({
+                "seq": entry["seq"], "ts_utc": entry["ts_utc"], "kind": entry["kind"],
+                "payload": entry["payload"], "scheme": scheme, "key_id": entry.get("key_id"),
+            })
+            expected = hmac.new(key_material, (prev_hash + body).encode("utf-8"), hashlib.sha256).hexdigest()
+        else:
+            expected = compute_entry_hash(
+                prev_hash, entry["seq"], entry["ts_utc"], entry["kind"], entry["payload"]
+            )
         if entry.get("entry_hash") != expected:
             first_break_seq = entry["seq"] if isinstance(entry["seq"], int) else position
             first_break_reason = "entry_hash does not match recomputed hash"

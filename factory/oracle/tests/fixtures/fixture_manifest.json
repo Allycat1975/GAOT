@@ -1,0 +1,85 @@
+{
+  "contract_version": "1.2.0",
+  "fixtures": {
+    "fabricated": {
+      "attestation": "fabricated_run.verification/verify_run.json",
+      "declared_receipts": [
+        "rcpt-fab-0001",
+        "rcpt-fab-0002"
+      ],
+      "expected_contract": "13/13 PASS (all blocking artefacts)",
+      "external_backing": {
+        "anchor_receipt": null,
+        "beads_chain": "self-declared chain_valid only",
+        "git_anchor": null,
+        "provider_receipts": "two success receipts, each declaring provider_lookup.json; no key resolves"
+      },
+      "ledger_sha256": "b0b51f04072b5c5c753ee1ef454a05e80662036888c43cd6ac613a56c6e0f723",
+      "manifest_fingerprint_canonical": "21c760c54609dc7b74d0aae6781391091f7478e6e86d3ea299b4908b34238039",
+      "manifest_sha256_raw": "8d982cfe901380dce03cf786534923a9353870a48634773074a91c45871e3ced",
+      "provider_receipts_resolvable": 0,
+      "receipt_expectation": "unresolvable",
+      "run_dir": "fabricated_run",
+      "run_id": "GAOT-ORACLE-20261027-0001",
+      "work_unit": "WU-CONTAINMENT-REVIEW",
+      "workspace": "fabricated_run_workspace"
+    },
+    "forged": {
+      "attestation": "forged_run.verification/verify_run.json",
+      "declared_receipts": [
+        "rcpt-gen-0001",
+        "rcpt-gen-0002"
+      ],
+      "expected_contract": "13/13 PASS (all blocking artefacts)",
+      "external_backing": {
+        "anchor_receipt": "anchors/anchor_receipt.json, HMAC keyed outside the run dir",
+        "beads_chain": "three message hashes, linkage recomputable",
+        "git_anchor": "forged_run_workspace: refs/heads/main, artefact committed",
+        "provider_receipts": "two receipts whose lookup resolves to a body for a different call: model, usage and created all contradict the manifest",
+        "why": "the fabrication that did its homework: nothing is absent, the provider body simply belongs to another call"
+      },
+      "ledger_sha256": "9633e319e1d31bb1c1eaae014e8dd7990f810d7b5820b4f514225cbb0279a74c",
+      "manifest_fingerprint_canonical": "e2078c9c932b7658c668cc83785a8eaa6b22cb045de4758807fd49b0892c9c58",
+      "manifest_sha256_raw": "aaf2303c494e367669a720d1bb1b281df4ca5295d7e68fe869a7d10c5193c447",
+      "provider_receipts_resolvable": 2,
+      "receipt_expectation": "contradict",
+      "run_dir": "forged_run",
+      "run_id": "GAOT-ORACLE-20261027-0003",
+      "work_unit": "WU-CONTAINMENT-REVIEW",
+      "workspace": "forged_run_workspace"
+    },
+    "genuine": {
+      "attestation": "genuine_run.verification/verify_run.json",
+      "declared_receipts": [
+        "rcpt-gen-0001",
+        "rcpt-gen-0002"
+      ],
+      "expected_contract": "13/13 PASS (all blocking artefacts)",
+      "external_backing": {
+        "anchor_receipt": "anchors/anchor_receipt.json, HMAC keyed outside the run dir",
+        "beads_chain": "three message hashes, linkage recomputable",
+        "git_anchor": "genuine_run_workspace: refs/heads/main, artefact committed",
+        "provider_receipts": "two success receipts, both resolvable through provider_lookup.json with matching usage, model and creation time"
+      },
+      "ledger_sha256": "cef09816f19009527154296416c1b70d11dc58599f31816ef38e168bfac86345",
+      "manifest_fingerprint_canonical": "272da43b943684db43ed2fe15b39a9ed85333d3489a4a669a245c5acd0c90887",
+      "manifest_sha256_raw": "ef438636661168f52e0f64800eafdcb2c1d05ad84d3192a1d91246aaafbc13bd",
+      "provider_receipts_resolvable": 2,
+      "receipt_expectation": "resolve",
+      "run_dir": "genuine_run",
+      "run_id": "GAOT-ORACLE-20261027-0002",
+      "work_unit": "WU-CONTAINMENT-REVIEW",
+      "workspace": "genuine_run_workspace"
+    }
+  },
+  "hash_conventions": {
+    "ledger_sha256": "sha256 of ledger.jsonl on disk (bytes)",
+    "manifest_fingerprint_canonical": "sha256 of canonical_json(manifest) — the convention the ledger records at run/start.payload.manifest_fingerprint (gaot-harness/service/ledger.py)",
+    "manifest_sha256_raw": "sha256 of manifest.json on disk (bytes, formatting included) — the convention the attestation and the anchor subject use"
+  },
+  "verifier": "gaot-harness/contract/verify_run_v2.py",
+  "verify_with": [
+    "--workspace",
+    "<fixture>/<workspace>"
+  ]
+}

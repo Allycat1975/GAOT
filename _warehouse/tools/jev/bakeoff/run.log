@@ -1,0 +1,133 @@
+occ 5314 -> eligible 5314 | questions 3939 | tasks 200 | options 69 | models 39
+id         name                                       acc_task acc_flat   conf    gap    ECE    @50    @70    @90    @95  cov@2%
+e12c       StartLux-4B + recipe                          99.63    99.44  94.67  -4.77   4.96 100.00  99.97  99.92  99.90   100.0
+v2         JevAgentRL-v2 (exploratory)                   99.36    99.04  99.99   0.95   0.96 100.00 100.00  99.96  99.52   100.0
+e16b       StartLux-9B + recipe                          99.31    98.98  91.42  -7.57   7.64 100.00 100.00  99.85  99.84   100.0
+rl         AgentDecision-4B v1                           99.20    98.87  99.86   0.99   1.04 100.00 100.00  99.96  99.90   100.0
+e12        AgentDecision-4B                              99.14    98.85  96.49  -2.37   2.60 100.00 100.00  99.92  99.88   100.0
+e16a       AgentDecision-4B (mixed+)                     99.14    98.85  94.82  -4.04   4.22 100.00 100.00  99.96  99.94   100.0
+sft_v1     Qwen3-4B + SFT (v1)                           99.19    98.85  99.91   1.06   1.08  99.85  99.81  99.85  99.82   100.0
+e5_q06     Qwen3-0.6B student                            99.14    98.83  99.93   1.10   1.10 100.00  99.87  99.41  99.27   100.0
+e14a       Qwen3.5-0.8B scoring head (agent states)      99.20    98.81  99.89   1.08   1.12 100.00 100.00  99.77  99.43   100.0
+e18f       Qwen3.5-0.8B with a trained defer option      99.15    98.81 100.00   1.19   1.19  99.36  99.46  99.58  99.11   100.0
+e27sp      Qwen3.5-0.8B + surface augmentation + publ    99.19    98.80  99.48   0.69   0.77  99.96  99.95  99.75  99.76   100.0
+e14ag      Qwen3.5-0.8B scoring head (agent states +     99.11    98.66  99.93   1.27   1.27  99.81  99.84  99.35  99.29   100.0
+e7d_tier   AgentDecision-4B v1 + tier-rule training      99.06    98.66  99.75   1.08   1.21 100.00  99.97  99.52  99.45   100.0
+e17gen     Qwen3.5-0.8B one-token read-out               99.00    98.55  99.98   1.43   1.43 100.00  99.78  98.83  98.83   100.0
+e5_q17     Qwen3-1.7B student                            98.89    98.36  99.95   1.59   1.59 100.00  99.84  99.35  99.21   100.0
+e27s       Qwen3.5-0.8B + surface augmentation           98.82    98.29  99.04   0.76   0.84 100.00 100.00  99.62  99.60   100.0
+e5_mc1     MiniCPM5-1B student                           98.58    98.10  99.82   1.72   1.72  99.89  99.68  99.29  99.19   100.0
+e28        AgentDecision-0.8B                            98.47    97.91  89.18  -8.74   8.84  99.92  99.62  99.10  98.85    99.9
+sl27b      StartLux-Decision-27B (Q8_0)                  93.95    95.52  94.56  -0.96   1.23 100.00  99.52  97.99  97.48    89.9
+openjevhf  OpenJev-27B (HF, FP8)                         92.39    94.47  96.05   1.59   2.10  97.82  97.04  97.28  96.67    46.8
+jev        Jev (typesafe/jev-1.13)                       91.47    93.41  90.90  -2.52   4.08  98.08  97.28  95.96  94.53    50.8
+sl9b       StartLux-Decision-9B                          91.80    93.38  87.02  -6.36   7.09  99.44  98.09  97.51  96.24    82.2
+oaidec     OpenAI Decisions API (gpt-6-luna)             90.93    92.47  73.19 -19.28  19.28  96.09  95.59  93.96  93.54     5.0
+openjev    OpenJev (DiffusionGemma-26B-A4B)              91.06    91.91  90.63  -1.28   3.02  94.96  95.67  95.04  93.88     0.1
+sl4b       StartLux-Decision-4B                          89.11    91.14  83.51  -7.63   7.79  97.48  97.15  95.25  93.64    35.3
+imajev     Imajev-4B                                     76.93    79.07  78.01  -1.06   9.46  91.91  87.34  80.77  79.73    15.8
+intern     Intern-Decision-4B                            75.21    76.08  81.01   4.93   4.93  89.12  84.54  79.80  78.13     4.0
+sl2b       StartLux-Decision-2B                          68.44    66.62  69.39   2.78  17.67  70.12  66.51  66.46  67.06     3.8
+jevk5      JevK5 v0.2 (4B)                               65.00    61.70  84.54  22.84  22.84  80.88  71.75  64.73  63.19     2.2
+decider    decider-4b v2.1                               63.24    60.07  84.11  24.04  26.08  73.35  63.58  61.51  60.99    10.5
+clefflash  Clef-Flash 9B                                 47.69    49.23  74.40  25.18  25.22  48.02  52.18  51.24  50.50     0.1
+base       Qwen3-4B (untrained)                          50.10    46.20  61.91  15.71  15.97  60.67  54.44  49.28  47.58     0.1
+e31        Qwen3-4B + GRPO without SFT                   48.49    44.34  59.40  15.06  15.08  59.35  51.59  46.79  45.68     0.2
+sl0.8b     StartLux-Decision-0.8B                        48.35    43.41  46.48   3.06   5.63  52.24  48.01  44.62  44.31     3.0
+bosun      Bosun 3.1 1.7B                                36.29    34.27  60.63  26.36  28.98  40.31  37.26  35.63  35.20     0.0
+e14g       Qwen3.5-0.8B scoring head (generic mix onl    23.94    24.56  77.57  53.01  53.01  23.56  23.84  23.35  24.11     0.1
+verdict    Verdict 1.4 (151M)                            19.04    19.61  31.49  11.88  14.79  19.95  19.84  19.57  19.83     0.0
+laya       Laya (421M)                                   11.00    11.22  41.51  30.30  30.30  13.55  12.74  11.96  11.69     0.0
+clm        CLM v0.1 (8B)                                 11.93    10.95  48.07  37.12  37.12  10.35   9.78   8.63   9.87     0.0
+
+-- jev bins --
+{'bin': '0.2-0.3', 'n': 6, 'mean_conf_pct': 27.33, 'acc_pct': 50.0, 'gap_pp': -22.67}
+{'bin': '0.3-0.4', 'n': 27, 'mean_conf_pct': 35.85, 'acc_pct': 44.44, 'gap_pp': -8.59}
+{'bin': '0.4-0.5', 'n': 95, 'mean_conf_pct': 45.91, 'acc_pct': 65.26, 'gap_pp': -19.36}
+{'bin': '0.5-0.6', 'n': 281, 'mean_conf_pct': 55.19, 'acc_pct': 73.67, 'gap_pp': -18.48}
+{'bin': '0.6-0.7', 'n': 218, 'mean_conf_pct': 65.28, 'acc_pct': 78.44, 'gap_pp': -13.16}
+{'bin': '0.7-0.8', 'n': 299, 'mean_conf_pct': 75.55, 'acc_pct': 87.29, 'gap_pp': -11.74}
+{'bin': '0.8-0.9', 'n': 421, 'mean_conf_pct': 84.66, 'acc_pct': 93.59, 'gap_pp': -8.93}
+{'bin': '0.9-1.0', 'n': 3967, 'mean_conf_pct': 98.2, 'acc_pct': 97.15, 'gap_pp': 1.05}
+
+-- e12 bins --
+{'bin': '0.4-0.5', 'n': 14, 'mean_conf_pct': 47.08, 'acc_pct': 57.14, 'gap_pp': -10.06}
+{'bin': '0.5-0.6', 'n': 33, 'mean_conf_pct': 55.09, 'acc_pct': 60.61, 'gap_pp': -5.51}
+{'bin': '0.6-0.7', 'n': 56, 'mean_conf_pct': 64.82, 'acc_pct': 53.57, 'gap_pp': 11.25}
+{'bin': '0.7-0.8', 'n': 78, 'mean_conf_pct': 75.98, 'acc_pct': 87.18, 'gap_pp': -11.2}
+{'bin': '0.8-0.9', 'n': 362, 'mean_conf_pct': 86.63, 'acc_pct': 99.45, 'gap_pp': -12.82}
+{'bin': '0.9-1.0', 'n': 4771, 'mean_conf_pct': 98.37, 'acc_pct': 99.92, 'gap_pp': -1.54}
+
+-- comparisons --
+e12_vs_jev {"name_a": "AgentDecision-4B", "name_b": "Jev (typesafe/jev-1.13)", "acc_a_pct": 98.85, "acc_b_pct": 93.41, "diff_pp": 5.44, "only_a_right": 308, "only_b_right": 19, "mcnemar_exact_p": 2.246e-68, "bootstrap_95ci_diff_pp": [4.8, 6.1], "n_pairs": 5314, "significant_at_0.05": true}
+e12_vs_e28 {"name_a": "AgentDecision-4B", "name_b": "AgentDecision-0.8B", "acc_a_pct": 98.85, "acc_b_pct": 97.91, "diff_pp": 0.94, "only_a_right": 57, "only_b_right": 7, "mcnemar_exact_p": 7.638e-11, "bootstrap_95ci_diff_pp": [0.66, 1.24], "n_pairs": 5314, "significant_at_0.05": true}
+jev_vs_e28 {"name_a": "Jev (typesafe/jev-1.13)", "name_b": "AgentDecision-0.8B", "acc_a_pct": 93.41, "acc_b_pct": 97.91, "diff_pp": -4.5, "only_a_right": 53, "only_b_right": 292, "mcnemar_exact_p": 3.761e-41, "bootstrap_95ci_diff_pp": [-5.18, -3.82], "n_pairs": 5314, "significant_at_0.05": true}
+e12_vs_rl {"name_a": "AgentDecision-4B", "name_b": "AgentDecision-4B v1", "acc_a_pct": 98.85, "acc_b_pct": 98.87, "diff_pp": -0.02, "only_a_right": 8, "only_b_right": 9, "mcnemar_exact_p": 1.0, "bootstrap_95ci_diff_pp": [-0.17, 0.13], "n_pairs": 5314, "significant_at_0.05": false}
+jev_vs_oaidec {"name_a": "Jev (typesafe/jev-1.13)", "name_b": "OpenAI Decisions API (gpt-6-luna)", "acc_a_pct": 93.41, "acc_b_pct": 92.47, "diff_pp": 0.94, "only_a_right": 161, "only_b_right": 111, "mcnemar_exact_p": 0.002899, "bootstrap_95ci_diff_pp": [0.34, 1.56], "n_pairs": 5314, "significant_at_0.05": true}
+e12_vs_oaidec {"name_a": "AgentDecision-4B", "name_b": "OpenAI Decisions API (gpt-6-luna)", "acc_a_pct": 98.85, "acc_b_pct": 92.47, "diff_pp": 6.38, "only_a_right": 354, "only_b_right": 15, "mcnemar_exact_p": 3.187e-85, "bootstrap_95ci_diff_pp": [5.7, 7.08], "n_pairs": 5314, "significant_at_0.05": true}
+e12_vs_openjevhf {"name_a": "AgentDecision-4B", "name_b": "OpenJev-27B (HF, FP8)", "acc_a_pct": 98.85, "acc_b_pct": 94.47, "diff_pp": 4.38, "only_a_right": 256, "only_b_right": 23, "mcnemar_exact_p": 6.106e-51, "bootstrap_95ci_diff_pp": [3.78, 5.01], "n_pairs": 5314, "significant_at_0.05": true}
+e12_vs_sl27b {"name_a": "AgentDecision-4B", "name_b": "StartLux-Decision-27B (Q8_0)", "acc_a_pct": 98.85, "acc_b_pct": 95.52, "diff_pp": 3.33, "only_a_right": 191, "only_b_right": 14, "mcnemar_exact_p": 7.072e-41, "bootstrap_95ci_diff_pp": [2.82, 3.86], "n_pairs": 5314, "significant_at_0.05": true}
+
+-- curve compare --
+e12_vs_jev {"acc_at_90pct_coverage_a": 99.92, "acc_at_90pct_coverage_b": 95.96, "diff_pp": 3.96, "k_covered": 4783, "note": "each model selects its own covered subset; the subsets differ, so this difference is unpaired and its CI follows the binomial, not McNemar", "ci95_halfwidth_pp": 0.81}
+e12_vs_e28 {"acc_at_90pct_coverage_a": 99.92, "acc_at_90pct_coverage_b": 99.1, "diff_pp": 0.82, "k_covered": 4783, "note": "each model selects its own covered subset; the subsets differ, so this difference is unpaired and its CI follows the binomial, not McNemar", "ci95_halfwidth_pp": 0.81}
+
+-- power --
+100 {'se_diff_pp_worst_case_p50': 7.07, 'ci95_halfwidth_pp_p50': 13.86, 'min_detectable_diff_pp_p90_vs_p85': 9.14, 'min_detectable_diff_pp_p95_vs_p90': 7.27}
+200 {'se_diff_pp_worst_case_p50': 5.0, 'ci95_halfwidth_pp_p50': 9.8, 'min_detectable_diff_pp_p90_vs_p85': 6.46, 'min_detectable_diff_pp_p95_vs_p90': 5.14}
+1000 {'se_diff_pp_worst_case_p50': 2.24, 'ci95_halfwidth_pp_p50': 4.38, 'min_detectable_diff_pp_p90_vs_p85': 2.89, 'min_detectable_diff_pp_p95_vs_p90': 2.3}
+5314 {'se_diff_pp_worst_case_p50': 0.97, 'ci95_halfwidth_pp_p50': 1.9, 'min_detectable_diff_pp_p90_vs_p85': 1.25, 'min_detectable_diff_pp_p95_vs_p90': 1.0}
+
+-- dedup --
+e12 {'n_unique_questions': 3939, 'acc_pct': 98.45, 'ece_pct': np.float64(2.07), 'overconfidence_gap_pp': -1.45, 'acc_at_90pct_coverage': 99.89, 'acc_at_95pct_coverage': 99.84}
+jev {'n_unique_questions': 3939, 'acc_pct': 93.55, 'ece_pct': np.float64(2.75), 'overconfidence_gap_pp': -1.05, 'acc_at_90pct_coverage': 96.5, 'acc_at_95pct_coverage': 95.16}
+e28 {'n_unique_questions': 3939, 'acc_pct': 97.21, 'ece_pct': np.float64(6.73), 'overconfidence_gap_pp': -6.61, 'acc_at_90pct_coverage': 99.01, 'acc_at_95pct_coverage': 98.42}
+rl {'n_unique_questions': 3939, 'acc_pct': 98.5, 'ece_pct': np.float64(1.42), 'overconfidence_gap_pp': 1.39, 'acc_at_90pct_coverage': 99.94, 'acc_at_95pct_coverage': 99.89}
+oaidec {'n_unique_questions': 3939, 'acc_pct': 92.0, 'ece_pct': np.float64(18.22), 'overconfidence_gap_pp': -18.22, 'acc_at_90pct_coverage': 93.82, 'acc_at_95pct_coverage': 93.27}
+dedup comparison {'e12_only_right': 212, 'jev_only_right': 19, 'mcnemar_p': 1.979e-42}
+
+-- wilson --
+e12 [98.54, 99.11] [95.2, 99.9] [96.6, 99.7]
+jev [92.72, 94.06] [87.3, 97.1] [89.3, 96.2]
+e28 [97.5, 98.27] [93.6, 99.5] [95.2, 99.3]
+
+-- cost/latency --
+base        lat_med= 219.0 ms  cost/dec=$0.0000000
+bosun       lat_med= 451.0 ms  cost/dec=$0.0000000
+clefflash   lat_med=1154.0 ms  cost/dec=$0.0000000
+clm         lat_med= 232.0 ms  cost/dec=$0.0000000
+decider     lat_med= 675.0 ms  cost/dec=$0.0000000
+e12         lat_med= 626.0 ms  cost/dec=$0.0000000
+e12c        lat_med= 756.0 ms  cost/dec=$0.0000000
+e14a        lat_med= 127.0 ms  cost/dec=$0.0000000
+e14ag       lat_med= 125.0 ms  cost/dec=$0.0000000
+e14g        lat_med= 125.0 ms  cost/dec=$0.0000000
+e16a        lat_med= 232.0 ms  cost/dec=$0.0000000
+e16b        lat_med= 463.0 ms  cost/dec=$0.0000000
+e17gen      lat_med= 282.0 ms  cost/dec=$0.0000000
+e18f        lat_med= 127.0 ms  cost/dec=$0.0000000
+e27s        lat_med=  66.0 ms  cost/dec=$0.0000000
+e27sp       lat_med=  66.0 ms  cost/dec=$0.0000000
+e28         lat_med= 209.0 ms  cost/dec=$0.0000000
+e31         lat_med= 233.0 ms  cost/dec=$0.0000000
+e5_mc1      lat_med= 142.0 ms  cost/dec=$0.0000000
+e5_q06      lat_med= 174.0 ms  cost/dec=$0.0000000
+e5_q17      lat_med= 243.0 ms  cost/dec=$0.0000000
+e7d_tier    lat_med= 626.0 ms  cost/dec=$0.0000000
+imajev      lat_med=8728.0 ms  cost/dec=$0.0000000
+intern      lat_med= 437.0 ms  cost/dec=$0.0000258
+jev         lat_med= 159.0 ms  cost/dec=$0.0000869
+jevk5       lat_med= 995.0 ms  cost/dec=$0.0000000
+laya        lat_med= 107.0 ms  cost/dec=$0.0000000
+oaidec      lat_med= 157.0 ms  cost/dec=$0.0001391
+openjev     lat_med= 686.0 ms  cost/dec=$0.0000000
+openjevhf   lat_med=5587.0 ms  cost/dec=$0.0000000
+rl          lat_med= 234.0 ms  cost/dec=$0.0000000
+sft_v1      lat_med= 234.0 ms  cost/dec=$0.0000000
+sl0.8b      lat_med=  86.0 ms  cost/dec=$0.0000000
+sl27b       lat_med=2995.0 ms  cost/dec=$0.0000000
+sl2b        lat_med= 152.0 ms  cost/dec=$0.0000000
+sl4b        lat_med= 349.0 ms  cost/dec=$0.0000000
+sl9b        lat_med= 593.0 ms  cost/dec=$0.0000000
+v2          lat_med= 337.0 ms  cost/dec=$0.0000000
+verdict     lat_med= 113.0 ms  cost/dec=$0.0000000

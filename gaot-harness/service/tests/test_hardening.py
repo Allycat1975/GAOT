@@ -30,6 +30,7 @@ from .support import (
     make_settings,
     poll,
     production_runs_snapshot,
+    write_anchor,
     write_manifest,
 )
 
@@ -70,6 +71,7 @@ def crashed_run(settings, run_id: str, *, manifest: dict, dry_run: bool | None,
     )]
     entries += extra_entries or [("unit/start", {"unit_id": manifest["units"][0]["work_unit"]})]
     write_ledger(run_dir, entries)
+    write_anchor(settings, run_id, run_dir)
 
     stored = settings.jobs_dir / run_id
     stored.mkdir(parents=True, exist_ok=True)

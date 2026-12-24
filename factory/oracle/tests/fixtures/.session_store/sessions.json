@@ -1,0 +1,26 @@
+{
+  "kind": "fixture_only_session_store",
+  "note": "Stand-in for the beads session store, keyed by session id. The key property is the one the anchor models: the producer cannot write here, so a session id resolving in this store is evidence the producer did not supply. The fabricated run's session is deliberately absent.",
+  "sessions": {
+    "gaot-20261027-0002-attempt-1": {
+      "message_hashes": [
+        "b80038a8d19bafb69ed9b071d7bf9d5af40322e4fa6b254bdf2eccca0b3fd168",
+        "8063120e5faf7f821f2d814a358f1995a3c5f3e06a8709253b9310f4d6a9839a",
+        "b5457842937f5bcd81c30f5814ef0a4e4900030138c3c50757d8aa313bcbdd9e"
+      ],
+      "run_id": "GAOT-ORACLE-20261027-0002",
+      "status": "completed",
+      "work_unit": "WU-CONTAINMENT-REVIEW"
+    },
+    "gaot-20261027-0003-attempt-1": {
+      "message_hashes": [
+        "075d16125f7bbcf701ed1fbc109942396eee836c0e0dc44aa1a4aa217e8a4a96",
+        "8063120e5faf7f821f2d814a358f1995a3c5f3e06a8709253b9310f4d6a9839a",
+        "a8565402befae49def00532ec4c51d085a8e5a362a2cab42bf793e25859cc585"
+      ],
+      "run_id": "GAOT-ORACLE-20261027-0003",
+      "status": "completed",
+      "work_unit": "WU-CONTAINMENT-REVIEW"
+    }
+  }
+}

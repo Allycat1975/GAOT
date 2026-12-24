@@ -1,0 +1,9 @@
+﻿[2026-12-01 06:02:55] Starting extraction
+[2026-12-01 06:03:42] Starting bounded conversion (limit 3)
+Model: deepseek-v4.1-flash
+Queue files: 0; export-approved: 0
+
+=== HERMES/RLM HARVEST CONVERSION COMPLETE ===
+Processed files: 0
+New nodes: 0
+[2026-12-01 06:03:45] PARTIAL - capture succeeded; 54 queue file(s) remain behind the export-approval gate

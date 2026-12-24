@@ -62,6 +62,12 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+# Explicitly passed to the kernel child: the service's own GAOT_* variables stay here,
+# but the ledger key path (outside the run directory) must reach the kernel so it writes
+# and verifies keyed chains. The legacy opt-in is for explicit test/migration runs only.
+_CHILD_ENV_PASSTHROUGH = frozenset({"GAOT_LEDGER_KEY_PATH", "GAOT_LEDGER_LEGACY_OK"})
+
+
 def child_env(base: dict | None = None) -> dict:
     """The environment a kernel child is given: what it needs, not what we know.
 
@@ -79,7 +85,9 @@ def child_env(base: dict | None = None) -> dict:
     env: dict[str, str] = {}
     for key, value in source.items():
         upper = key.upper()
-        if upper.startswith(_SERVICE_ENV_PREFIX) or _SECRET_ENV_RE.search(key):
+        if _SECRET_ENV_RE.search(key):
+            continue
+        if upper.startswith(_SERVICE_ENV_PREFIX) and upper not in _CHILD_ENV_PASSTHROUGH:
             continue
         env[key] = value
     env["PYTHONIOENCODING"] = "utf-8"

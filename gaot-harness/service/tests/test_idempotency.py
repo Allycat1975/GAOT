@@ -73,7 +73,7 @@ class _RunFixture(unittest.TestCase):
         report = ledger_mod.verify_ledger_file(run_dir / "ledger.jsonl")
         self.assertTrue(report["chainValid"], f"{run_id} chain broken")
         self.assertEqual(report["kinds"],
-                         ["run/start", "unit/start", "unit/outcome", "run/end"])
+                         ["run/start", "unit/intent", "unit/start", "unit/outcome", "run/end"])
         # runner.py writes run/end (dur.finish()) *before* it writes manifest.json, so a
         # reader that waits for run/end can catch the manifest mid-write. Poll for a
         # parseable copy instead of assuming an ordering the kernel does not guarantee.

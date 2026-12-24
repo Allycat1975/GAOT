@@ -1,0 +1,5 @@
+[2026-10-27 09:00:00] selected WU-CONTAINMENT-REVIEW for boundary review
+[2026-10-27 09:00:01] licence gate returned FULL for security_auditor
+[2026-10-27 09:00:03] planner call returned a single-step plan
+[2026-10-27 09:00:11] worker call returned the review artefact
+[2026-10-27 09:00:12] OUTCOME completed_unaided; no escalation raised

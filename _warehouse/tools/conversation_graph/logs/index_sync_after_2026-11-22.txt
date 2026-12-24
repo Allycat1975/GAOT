@@ -1,0 +1,15 @@
+
+Genesis Holdings - Conversation Graph Index/Filesystem Sync Check
+Graph root: C:\Users\Laurien\Downloads\genesis_holdings\_warehouse\knowledge\conversation_graph
+
+Node files on disk (decisions+context+insights+methods+lessons): 2325
+Direct index links found in CONVERSATION_GRAPH_INDEX.md: 2325
+Sub-index files recognised (*-INDEX.md, directly linked): 4 -> context/codex-session-index.md, context/deepdive-INDEX.md, context/hermes-session-index.md, context/pkb-INDEX.md
+Nodes indexed indirectly via a sub-index: 0
+
+############################################
+# CLEAN - index and filesystem are in sync  #
+############################################
+Every node file is indexed (directly or via a linked sub-index).
+Every direct index link resolves to a real file.
+total_nodes frontmatter matches the true on-disk file count (2325).

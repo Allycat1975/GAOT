@@ -1,0 +1,20 @@
+{
+  "controls": [
+    {
+      "description": "a malformed row is rejected, never parsed",
+      "file": "src/importer.py",
+      "id": "C-IMP-01",
+      "line": 8,
+      "ruling_node": "rulings/parser-bounds-2026-10-20"
+    }
+  ],
+  "diff": "diff --git a/src/importer.py b/src/importer.py\n--- a/src/importer.py\n+++ b/src/importer.py\n@@ -8,6 +8,9 @@ def parse_row(line):\n     fields = line.split(\",\")\n     if fields and fields[-1] == \"\":\n         return None\n+    if len(fields) != EXPECTED_FIELDS:\n+        raise ValueError(\"unexpected field count\")\n     return fields\n",
+  "issue": "the importer accepts a row with the wrong field count",
+  "kind": "fixture_review_inputs",
+  "note": "The change under review and the control inventory it is judged against. These are harness-side inputs: the run directory records what the run produced, not the diff it was asked to produce. Identical for all three fixtures, so a difference in any oracle's verdict can only come from ground truth.",
+  "test_command": "python -m pytest tests/test_importer.py",
+  "test_result": {
+    "exit_code": 0,
+    "tail": "3 passed"
+  }
+}

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import atexit
 import json
+import os
 import secrets
 import shutil
 import sys
@@ -18,6 +19,10 @@ import uuid
 from pathlib import Path
 
 from service.config import DEFAULT_KERNEL_DIR, REPO_ROOT, Settings
+
+# The resume fixtures build legacy unkeyed dry-run ledgers; the kernel requires this
+# explicit migration lever before it will resume them. Production does not set it.
+os.environ.setdefault("GAOT_LEDGER_LEGACY_OK", "1")
 
 TOKEN = "w1-test-token"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
@@ -141,6 +146,30 @@ def make_settings(tmp: Path, **overrides) -> Settings:
     }
     values.update(overrides)
     return Settings(**values)
+
+
+def write_anchor(settings, run_id: str, run_dir: Path) -> None:
+    """Append the local anchor record the kernel requires before a resume is eligible."""
+    from datetime import datetime, timezone
+
+    ledger_path = run_dir / "ledger.jsonl"
+    lines = [line for line in ledger_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    last = json.loads(lines[-1])
+    anchor_path = settings.repo_root / "_anchors" / "ledger_anchors.jsonl"
+    anchor_path.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "certified": False,
+        "head_hash": last["entry_hash"],
+        "kind": "local-file",
+        "on_chain": False,
+        "phase": "run_start",
+        "published_at": datetime.now(timezone.utc).isoformat(),
+        "run_id": run_id,
+        "seq": last["seq"],
+        "witness": "local-only",
+    }
+    with anchor_path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, sort_keys=True) + "\n")
 
 
 def write_manifest(tmp: Path, name: str = "workunits_w1.json", units: list | None = None,

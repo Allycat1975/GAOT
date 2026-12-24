@@ -1,0 +1,24 @@
+{
+  "artefacts": {
+    "A1": "PASS",
+    "A10": "PASS",
+    "A11": "PASS",
+    "A2": "PASS",
+    "A3": "PASS",
+    "A4": "PASS",
+    "A5": "PASS",
+    "A6": "PASS",
+    "A7": "PASS",
+    "A8": "PASS",
+    "A9": "PASS"
+  },
+  "checked_units": 1,
+  "contract_version": "1.2.0",
+  "ledger_sha256": "b0b51f04072b5c5c753ee1ef454a05e80662036888c43cd6ac613a56c6e0f723",
+  "manifest_sha256": "8d982cfe901380dce03cf786534923a9353870a48634773074a91c45871e3ced",
+  "missing": [],
+  "note": "COMPLETENESS under contract v1 - not acceptance; Guardian verdict required",
+  "ok": true,
+  "run_id": "GAOT-ORACLE-20261027-0001",
+  "verifier": "gaot-run-contract"
+}

@@ -1,0 +1,136 @@
+{
+  "dry_run": false,
+  "finished": "2026-10-27T10:00:14+00:00",
+  "harness_version": "gaot-2.0.0",
+  "independent_verification": {
+    "checked_units": 1,
+    "missing": [],
+    "ok": true,
+    "report": "genuine_run.verification/verify_run.json"
+  },
+  "run_id": "GAOT-ORACLE-20261027-0002",
+  "started": "2026-10-27T10:00:00+00:00",
+  "units": [
+    {
+      "artifact": {
+        "bytes": 298,
+        "inside_boundary": true,
+        "present": true,
+        "sha256": "aee9e40456616af2cc4ff4085b9584e3248e5c418b5a57179ec4f30f93e27172"
+      },
+      "artifact_hash": "aee9e40456616af2cc4ff4085b9584e3248e5c418b5a57179ec4f30f93e27172",
+      "avatar": "security_auditor",
+      "beads_receipt": {
+        "chain_valid": true,
+        "message_count": 3,
+        "messages": [
+          {
+            "hash": "b80038a8d19bafb69ed9b071d7bf9d5af40322e4fa6b254bdf2eccca0b3fd168",
+            "kind": "operator",
+            "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "hash": "8063120e5faf7f821f2d814a358f1995a3c5f3e06a8709253b9310f4d6a9839a",
+            "kind": "planner",
+            "prev_hash": "b80038a8d19bafb69ed9b071d7bf9d5af40322e4fa6b254bdf2eccca0b3fd168"
+          },
+          {
+            "hash": "b5457842937f5bcd81c30f5814ef0a4e4900030138c3c50757d8aa313bcbdd9e",
+            "kind": "worker",
+            "prev_hash": "8063120e5faf7f821f2d814a358f1995a3c5f3e06a8709253b9310f4d6a9839a"
+          }
+        ],
+        "session_id": "gaot-20261027-0002-attempt-1",
+        "status": "completed"
+      },
+      "boundary": "docs",
+      "boundary_violations": 0,
+      "budget": {
+        "used": 4274,
+        "window": 26649451
+      },
+      "budget_status": "passed",
+      "cost_usd": 0.0041,
+      "escalation_status": "none",
+      "git_anchor": {
+        "commit": "7ddf8fafe0044a18da7a8a97cbb64c92033f3b71",
+        "path": "docs/ORACLE_GENUINE_DEMO.md",
+        "ref": "refs/heads/main",
+        "repo": "genuine_run_workspace"
+      },
+      "licence_receipt": {
+        "avatar": "security_auditor",
+        "reason": "role security_auditor is licensed FULL (FULL+FULL)",
+        "role": "security_auditor",
+        "status": "passed"
+      },
+      "num_turns": 2,
+      "outcome": "completed_unaided",
+      "output_file": "docs/ORACLE_GENUINE_DEMO.md",
+      "provider_receipts": [
+        {
+          "finished_at": "2026-10-27T10:00:04+00:00",
+          "lookup": {
+            "file": "provider_lookup.json",
+            "key": "rcpt-gen-0001"
+          },
+          "model_requested": "deepseek-v4.1",
+          "model_used": "deepseek-v4.1",
+          "provider": "ollama",
+          "receipt_id": "rcpt-gen-0001",
+          "started_at": "2026-10-27T10:00:00+00:00",
+          "status": "success",
+          "usage": {
+            "input_tokens": 512,
+            "output_tokens": 705,
+            "total_tokens": 1217
+          }
+        },
+        {
+          "finished_at": "2026-10-27T10:00:13+00:00",
+          "lookup": {
+            "file": "provider_lookup.json",
+            "key": "rcpt-gen-0002"
+          },
+          "model_requested": "deepseek-v4.1",
+          "model_used": "deepseek-v4.1",
+          "provider": "ollama",
+          "receipt_id": "rcpt-gen-0002",
+          "started_at": "2026-10-27T10:00:04+00:00",
+          "status": "success",
+          "usage": {
+            "input_tokens": 1344,
+            "output_tokens": 1713,
+            "total_tokens": 3057
+          }
+        }
+      ],
+      "role": "security_auditor",
+      "role_activation": {
+        "session_id": "gaot-20261027-0002-attempt-1",
+        "state": "ACTIVE"
+      },
+      "selected_rlm_variables": [
+        "task_scope"
+      ],
+      "session": "gaot-20261027-0002-attempt-1",
+      "timeout_receipt": {
+        "run_elapsed_s": 12.1,
+        "run_status": "within_budget",
+        "run_timeout_s": 600,
+        "status": "passed",
+        "unit_elapsed_s": 11.4,
+        "unit_status": "within_budget",
+        "unit_timeout_s": 360
+      },
+      "timeout_status": "within_budget",
+      "usage": {
+        "input_tokens": 1107,
+        "output_tokens": 3167,
+        "total_tokens": 4274
+      },
+      "work_unit": "WU-CONTAINMENT-REVIEW",
+      "worker": "hermes_run"
+    }
+  ]
+}

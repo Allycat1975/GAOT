@@ -30,6 +30,7 @@ from fastapi.testclient import TestClient
 from service import escalations, kernel, lifecycle
 from service.app import create_app
 from service.config import Settings
+from service.tests.support import write_anchor
 from service.tests.escalation_fixtures import (
     AUTH,
     CONFIRMED_ID,
@@ -367,6 +368,7 @@ class ResumeAfterAnswerTests(_StubKernelCase):
         self.assertTrue(answer.json()["resume"]["allowed"])
         self.assertEqual(answer.json()["resume"]["code"], "answer_recorded")
 
+        write_anchor(self.settings, run_id, self.settings.kernel_dir / "runs" / run_id)
         resume = self.client.post(f"/v1/runs/{run_id}/resume", headers=AUTH, json={})
         self.assertEqual(resume.status_code, 200, resume.text)
         self.assertTrue(resume.json()["resumed"])

@@ -1,0 +1,22 @@
+{
+  "aria-com-crb-coherence-verdict": "Cross-portfolio review verdict on the 11 ARIA-COM commercial studies: a coherence finding, not a control. The ten fixes it lists are work items, not enforcement.",
+  "aria-lit-decisions-lit-d1-d6": "Paper-cluster shape, paper IDs and an IP externalisation hold for ARIA-LIT. It governs documents and disclosure, not a runtime line.",
+  "dec-004-temenos-mainnet": "Commercial approval to deploy HA Waterfall and Momentum Parasite to mainnet with a $3 smoke test. Trading decision; nothing in code enforces it.",
+  "gcp-consolidation-initial-ip-access": "Which cloud project hosts the sandboxed-execution layer (project, region, auth). An infrastructure placement decision, not a control the repository can check.",
+  "genesis-security-in-house-audit": "Build-versus-buy plus the first IP ACCESS audit verdict (19 findings, NO-GO). A capability and commercial decision; the audit tooling binds itself.",
+  "ip-sequence-rebuild-file-then-launch": "Ordering of IP work per project: private rebuild, raise to launch standard, file, then launch. An operating sequence, not code.",
+  "j1-genesis-holdings-naming": "The holding entity's name, root folder and document titles. Naming: there is no control to enforce.",
+  "p-a-arxiv-cleared-no-issue": "Publication finding about P-A: the peer review was clean, but an IP-disclosure gate blocks arXiv. A document-level gate, not a control site.",
+  "p00-pa-fable-final-prb-verdict": "Final pre-submission peer-review verdicts for P00 and P-A. Review record; the preprint is not code.",
+  "pc1-pc6-patent-family-all-go-omnibus-drafted": "Patent family PC-1..PC-6 filing state and omnibus drafting. Patent prosecution, not code.",
+  "primary-market-directive": "Canonical market-thesis directive: South Africa is home base, never the market thesis. Commercial positioning.",
+  "sgx-tee-blocking-p00": "Which TEE the P00 abstract claims (SGX with a residual-risk parameter, or SEV-SNP/Nitro). A paper decision; any implementation rewrite is separate work with its own node.",
+  "souk-rebrand-decision": "AGORA renamed to SOUK — its own text records that naming and commercial identity changed while the technical workspace did not. Naming only.",
+  "stage05-pass001-r1-r6-fully-executed": "Execution record for Stage 05 Pass 001 (R1-R6 verified done). A status report about controls that other nodes own; it introduces no control of its own.",
+  "temenos-board-convened-integrated-plan": "Board convening and the capital ladder after the momentum_parasite drawdown. Governance and capital, not code.",
+  "temenos-deletion-forensic-verdict-final": "Forensic verdict on the Temenos deletion: which event destroyed what, and that no agent was involved in the actual loss. An incident finding, not a control.",
+  "temenos-live-trading-launched-hyperliquid": "Record that real capital went live on HyperLiquid under DEC-004's caps, with the agent-wallet pattern. Operational and commercial.",
+  "theofrest-video-canon-adult-pixar-v4": "Locked creative canon for the theofrest.digital explainer film. Brand and production, not code.",
+  "theofrest-video-v4-sound-complete": "Record that the v4 explainer with sound finished and was verified. A creative artefact, not a control site.",
+  "tier-0-omnibus-ppa-confirmed": "Tier-0 Omnibus PPA confirmation plus the Tier-1 first-dollar plan. Patents and commercial launch sequencing."
+}

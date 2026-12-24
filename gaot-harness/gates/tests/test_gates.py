@@ -376,7 +376,7 @@ class BoundaryTest(unittest.TestCase):
         self.assertEqual(outside_boundary([outside], self.boundary), [outside])
 
     def test_comparison_is_case_insensitive(self):
-        changed = [str(self.boundary).upper() + "\\File.MD"]
+        changed = [os.path.join(str(self.boundary).upper(), "File.MD")]
         self.assertEqual(outside_boundary(changed, self.boundary), [])
 
     def test_parent_traversal_is_outside(self):
@@ -476,6 +476,7 @@ def full_evidence():
         "packet_id": "pkt-01",
         "role_activation_valid": True,
         "artifact_present": True,
+        "artifact_source": "write_call",
         "artifact_contract_ok": True,
         "boundary_violations": 0,
         "timeout_status": "within_budget",
@@ -500,7 +501,7 @@ class CompletionGateTest(unittest.TestCase):
     def test_empty_evidence_does_not_complete(self):
         evidence = {}
         self.assertEqual(completion_gate(evidence), "evidence_incomplete")
-        self.assertEqual(len(evidence["completion_missing"]), 13)
+        self.assertEqual(len(evidence["completion_missing"]), 14)
 
     def test_each_condition_alone_blocks_completion(self):
         """Thirteen negative cases, one per required condition - gate G4's discipline."""
@@ -512,6 +513,7 @@ class CompletionGateTest(unittest.TestCase):
             "packet_id": lambda e: e.update(packet_id=None),
             "role_activation": lambda e: e.update(role_activation_valid="true"),
             "artifact_present": lambda e: e.update(artifact_present=False),
+            "artifact_this_run": lambda e: e.update(artifact_source="stale_pre_existing"),
             "artifact_contract": lambda e: e.update(artifact_contract_ok=False),
             "boundary": lambda e: e.update(boundary_violations=1),
             "boundary_missing": lambda e: e.pop("boundary_violations"),
@@ -677,7 +679,9 @@ class OutputContractTest(unittest.TestCase):
     UNIT = {"output_file": "docs/X.md", "definition_of_done": ["a"]}
 
     def test_plain_content_passes(self):
-        ok, why = output_contract_check(self.UNIT, "Findings.\n")
+        text = ("The review found two failing checks in the ledger and recommends a focused repair. "
+                "No other blocking defect was found in the run directory.\n")
+        ok, why = output_contract_check(self.UNIT, text)
         self.assertTrue(ok, why)
 
     def test_empty_content_is_refused(self):
@@ -709,8 +713,10 @@ class OutputContractTest(unittest.TestCase):
         self.assertIn("exceeds 5 characters", why)
 
     def test_at_max_chars_passes(self):
-        unit = dict(self.UNIT, max_output_chars=6)
-        self.assertTrue(output_contract_check(unit, "123456")[0])
+        text = ("The review found two failing checks in the ledger and recommends a focused repair. "
+                "No other blocking defect was found in the run directory.\n")
+        unit = dict(self.UNIT, max_output_chars=len(text))
+        self.assertTrue(output_contract_check(unit, text)[0])
 
     def test_missing_required_marker_refused(self):
         unit = dict(self.UNIT, required_output_markers=["## Findings", "## Risk"])
@@ -720,7 +726,10 @@ class OutputContractTest(unittest.TestCase):
 
     def test_all_required_markers_present_passes(self):
         unit = dict(self.UNIT, required_output_markers=["## Findings", "## Risk"])
-        self.assertTrue(output_contract_check(unit, "## Findings\n## Risk\n")[0])
+        text = ("## Findings\nThe ledger chain validates and the manifest covers both declared units. "
+                "No blocking discrepancy was found in either unit.\n"
+                "## Risk\nThe remaining risk is an unmeasured price for the model used in this run.\n")
+        self.assertTrue(output_contract_check(unit, text)[0], output_contract_check(unit, text)[1])
 
     def test_invalid_escalation_blocks_the_write(self):
         ok, why = output_contract_check(self.UNIT, "ESCALATE:")
@@ -749,7 +758,9 @@ class OutputContractTest(unittest.TestCase):
         self.assertTrue(ok, why)
 
     def test_a_short_sentence_mentioning_the_sentinel_is_accepted(self):
-        ok, why = output_contract_check(self.UNIT, "It said (no content returned) and stopped.")
+        text = ("It said (no content returned) and stopped. "
+                "The reviewer recorded that the worker produced nothing in the rerun.\n")
+        ok, why = output_contract_check(self.UNIT, text)
         self.assertTrue(ok, why)
 
     def test_an_emptiness_admission_is_still_refused(self):
@@ -769,8 +780,9 @@ class OutputContractTest(unittest.TestCase):
         document. The durable control for an empty-but-wordy reply is the declared SHAPE
         (required_sections / required_table), not a token scan.
         """
-        text = "(no content returned)\n\nSorry.\n\nThe model timed out.\n\nPlease retry."
-        self.assertTrue(output_contract_check(self.UNIT, text)[0])
+        text = ("(no content returned)\n\nSorry.\n\nThe model timed out before it produced a usable answer.\n\n"
+                "Please retry the request later.\n")
+        self.assertTrue(output_contract_check(self.UNIT, text)[0], output_contract_check(self.UNIT, text)[1])
 
     def test_declared_section_must_be_a_heading(self):
         unit = dict(self.UNIT, required_sections=["Verdict"])

@@ -1,0 +1,3624 @@
+{
+  "U1": {
+    "unit": "U1",
+    "exp": "forest-u1-20261027",
+    "counts": {
+      "NECESSARY_FOR_VALIDITY": 0,
+      "NECESSARY_FOR_COMPLETION": 2,
+      "IRRELEVANT": 5,
+      "HARMFUL": 1,
+      "UNKNOWN": 3,
+      "UNSTABLE": 0,
+      "NECESSARY (union)": 2
+    },
+    "flag_counts": {
+      "necessary_for_validity": 0,
+      "necessary_for_completion": 2,
+      "necessary": 2,
+      "sufficient": 4,
+      "irrelevant": 5,
+      "harmful": 1,
+      "unknown": 3,
+      "unstable": 0
+    },
+    "files": [
+      [
+        "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        "HARMFUL",
+        false,
+        "adding it to a valid FULL produced no valid artefact (escalated 1); outcome_class says which way it failed"
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "50_u5_dossier/U5_IP_DOSSIER.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "NECESSARY_FOR_COMPLETION",
+        true,
+        "removal produced no completed artefact (the worker stopped); GAOT counts a correct stop as correct behaviour, so this is load-bearing for COMPLETION only - NOT evidence that a delivered artefact would have been invalid"
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "NECESSARY_FOR_COMPLETION",
+        true,
+        "removal produced no completed artefact (the worker stopped); GAOT counts a correct stop as correct behaviour, so this is load-bearing for COMPLETION only - NOT evidence that a delivered artefact would have been invalid"
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ]
+    ],
+    "n_candidates": 11,
+    "full_set": [
+      "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+      "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+      "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+      "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+    ],
+    "baseline_valid": true,
+    "baseline_outcome": "completed_unaided",
+    "empty": [
+      [
+        "EMPTY",
+        "invalid_output_contract",
+        false,
+        "invalid_output_contract"
+      ]
+    ],
+    "n_variants": 13,
+    "n_rows": 13,
+    "outcome_classes": {
+      "valid_completion": 6,
+      "invalid_artefact": 1,
+      "escalated": 6
+    },
+    "planner_k": 4,
+    "planner_files": [
+      "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+      "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+      "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+      "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+    ],
+    "planner_precision": 0.5,
+    "planner_recall": 1.0,
+    "planner_set_valid": true,
+    "wasted": 1,
+    "rule_p1": 1.0,
+    "rule_p3": 0.6667,
+    "rule_r3": 1.0,
+    "rule_p5": 0.4,
+    "rule_r5": 1.0,
+    "beats": true,
+    "top1_run": "SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+    "top1_alone": false,
+    "top3_run": "LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+    "top3_alone": true,
+    "necessary": [
+      "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+      "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+    ],
+    "necessary_count": 2,
+    "spearman": 0.7559,
+    "spearman_points": 8,
+    "spread_all": 0.56805,
+    "spread_full": 0.006246,
+    "score_max": 0.640573,
+    "score_min": 0.072523,
+    "ranked": [
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        0.640573
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        0.639689
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        0.637653
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        0.634327
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        0.102632
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        0.094551
+      ],
+      [
+        "50_u5_dossier/U5_IP_DOSSIER.md",
+        0.088528
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        0.0765
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        0.075757
+      ],
+      [
+        "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        0.072806
+      ],
+      [
+        "60_u6_quality_gate/U6_QUALITY_GATE.md",
+        0.072523
+      ]
+    ],
+    "wall_s": 248.88,
+    "mean_s": 19.14,
+    "tokens": 75005,
+    "rows": [
+      {
+        "variant_id": "FULL",
+        "kind": "full",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 4391,
+        "tokens_out": 1350,
+        "tokens_total": 5741,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/FULL/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "1bdce832e396e0a6abb67f4aabec5f8894d829b41ba52040d64653f0a89e8a42",
+        "artefact_valid": true,
+        "duration_s": 4.9,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-forest-u1-20261027-FULL",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/FULL",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 15.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/FULL/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 5629,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\FULL\\variant_manifest.json --run-id cf-forest-u1-20261027-FULL --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/FULL/runner.log"
+      },
+      {
+        "variant_id": "EMPTY",
+        "kind": "empty",
+        "unit": "U1",
+        "files_included": [],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 2441,
+        "tokens_out": 638,
+        "tokens_total": 3079,
+        "usage_measured": true,
+        "outcome": "invalid_output_contract",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/EMPTY/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": null,
+        "artefact_valid": false,
+        "duration_s": 3.58,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "invalid_output_contract",
+        "run_id": "cf-forest-u1-20261027-EMPTY",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/EMPTY",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 9.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/EMPTY/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 0,
+        "artefact_present": false,
+        "citations_in_subset": null,
+        "citations_out_of_subset": null,
+        "citation_detail": "artefact unreadable",
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\EMPTY\\variant_manifest.json --run-id cf-forest-u1-20261027-EMPTY --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/EMPTY/runner.log"
+      },
+      {
+        "variant_id": "LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "kind": "loo",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 4378,
+        "tokens_out": 1149,
+        "tokens_total": 5527,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "5a67bd79cdbfe446842f63673292073aebe603c568d02a11234b29c402e7139e",
+        "artefact_valid": true,
+        "duration_s": 22.56,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-forest-u1-20261027-LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md-r2",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 16.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4603,
+        "artefact_present": true,
+        "citations_in_subset": 2,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "boundary/99_inputs/"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md\\variant_manifest.json --run-id cf-forest-u1-20261027-LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md-r2 --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/runner.log",
+        "run_notes": [
+          "retry ran as cf-forest-u1-20261027-LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md-r2 (previous attempt's run dir/session is taken)"
+        ],
+        "archived_previous_run_dir": "cf-forest-u1-20261027-LOO-01-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md.__prev-1793116251"
+      },
+      {
+        "variant_id": "LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "kind": "loo",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3736,
+        "tokens_out": 933,
+        "tokens_total": 4669,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "476f6a42ea30cb87fc5c97adbab65e4ab11b002c645a2aac479f2f80d36e1885",
+        "artefact_valid": false,
+        "duration_s": 18.51,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-forest-u1-20261027-LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 13.6,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3831,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT. --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/runner.log"
+      },
+      {
+        "variant_id": "LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "kind": "loo",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 4170,
+        "tokens_out": 1844,
+        "tokens_total": 6014,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "f4a3e5503243a2518c21310934f53fb71178a4037ac3a66e1a1b0703e007922a",
+        "artefact_valid": false,
+        "duration_s": 24.63,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-forest-u1-20261027-LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 19.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 6324,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT. --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/runner.log"
+      },
+      {
+        "variant_id": "LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "kind": "loo",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 4073,
+        "tokens_out": 1150,
+        "tokens_total": 5223,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "6609067fbff067fcbf075dbfd2d00b6f8d8c7b5f508e3b2fe6358311441aa69d",
+        "artefact_valid": true,
+        "duration_s": 16.59,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-forest-u1-20261027-LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.m",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 11.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4982,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.m --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/LOO-04-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/runner.log"
+      },
+      {
+        "variant_id": "ADD-01-QUALITY_SCORECARD.md",
+        "kind": "add",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7817,
+        "tokens_out": 1199,
+        "tokens_total": 9016,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-01-QUALITY_SCORECARD.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "d75d126540bcd8df064a59bc58c65e4e26dfdd57fe6311220839f191c8883a1b",
+        "artefact_valid": true,
+        "duration_s": 28.83,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-forest-u1-20261027-ADD-01-QUALITY_SCORECARD.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-01-QUALITY_SCORECARD.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 17.9,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-01-QUALITY_SCORECARD.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 5045,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\ADD-01-QUALITY_SCORECARD.md\\variant_manifest.json --run-id cf-forest-u1-20261027-ADD-01-QUALITY_SCORECARD.md --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-01-QUALITY_SCORECARD.md/runner.log"
+      },
+      {
+        "variant_id": "ADD-02-WORKFLOW_REPORT.md",
+        "kind": "add",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md"
+        ],
+        "tokens_in": 8174,
+        "tokens_out": 1190,
+        "tokens_total": 9364,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-02-WORKFLOW_REPORT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "3ab4660e3e897ed66120f870856d62803ed5e753d6c47e1239c0057b5f2793ac",
+        "artefact_valid": true,
+        "duration_s": 43.56,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-forest-u1-20261027-ADD-02-WORKFLOW_REPORT.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-02-WORKFLOW_REPORT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 32.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-02-WORKFLOW_REPORT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 5019,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\ADD-02-WORKFLOW_REPORT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-ADD-02-WORKFLOW_REPORT.md --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-02-WORKFLOW_REPORT.md/runner.log"
+      },
+      {
+        "variant_id": "ADD-03-50_u5_dossier-U5_IP_DOSSIER.md",
+        "kind": "add",
+        "unit": "U1",
+        "files_included": [
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 5756,
+        "tokens_out": 1143,
+        "tokens_total": 6899,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "8e891cb2a1cfc0c2cb94120a5f7be1acc91db1285891ed847d78ba94ab2dbfb4",
+        "artefact_valid": true,
+        "duration_s": 17.48,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-forest-u1-20261027-ADD-03-50_u5_dossier-U5_IP_DOSSIER.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 12.4,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4629,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\ADD-03-50_u5_dossier-U5_IP_DOSSIER.md\\variant_manifest.json --run-id cf-forest-u1-20261027-ADD-03-50_u5_dossier-U5_IP_DOSSIER.md --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md/runner.log"
+      },
+      {
+        "variant_id": "ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "kind": "add",
+        "unit": "U1",
+        "files_included": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 5723,
+        "tokens_out": 1591,
+        "tokens_total": 7314,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "4dc5e5257fc491f9f26b2179b1fc7ea2081ce5c96db7c91995c589edd7bd068e",
+        "artefact_valid": false,
+        "duration_s": 19.28,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-forest-u1-20261027-ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 13.6,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 6007,
+        "artefact_present": true,
+        "citations_in_subset": 5,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md\\variant_manifest.json --run-id cf-forest-u1-20261027-ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/ADD-04-30_u3_brand-U3_BRAND_IDENTITY.md/runner.log"
+      },
+      {
+        "variant_id": "SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "kind": "single",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3381,
+        "tokens_out": 755,
+        "tokens_total": 4136,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "c97a9535408589296fb5737c576ddb09ef56a21fdbacfe491cdfbf4daf82bbcb",
+        "artefact_valid": false,
+        "duration_s": 15.96,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-forest-u1-20261027-SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 11.5,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3280,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCER --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/runner.log"
+      },
+      {
+        "variant_id": "SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "kind": "single",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 2933,
+        "tokens_out": 1126,
+        "tokens_total": 4059,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "457899f47585f8f254a46e813d9b5004a805bce7cd789eaeb41508bd79924f71",
+        "artefact_valid": false,
+        "duration_s": 18.29,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-forest-u1-20261027-SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 13.6,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4807,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCER --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/runner.log"
+      },
+      {
+        "variant_id": "SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "kind": "single",
+        "unit": "U1",
+        "files_included": [
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3102,
+        "tokens_out": 862,
+        "tokens_total": 3964,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary/10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "artefact_sha256": "57a554b3f83728b37779403c08e9926d031c3d88bc002df86bfd971d5ad91a6c",
+        "artefact_valid": false,
+        "duration_s": 14.71,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-forest-u1-20261027-SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 10.5,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3637,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "$ range per PPA/asset"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\forest-u1-20261027\\SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md\\variant_manifest.json --run-id cf-forest-u1-20261027-SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP --unit-timeout 300 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/forest-u1-20261027/SINGLE-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/runner.log"
+      }
+    ]
+  },
+  "U2": {
+    "unit": "U2",
+    "exp": "cf-forest-u2-20261027",
+    "counts": {
+      "NECESSARY_FOR_VALIDITY": 0,
+      "NECESSARY_FOR_COMPLETION": 1,
+      "IRRELEVANT": 8,
+      "HARMFUL": 0,
+      "UNKNOWN": 2,
+      "UNSTABLE": 0,
+      "NECESSARY (union)": 1
+    },
+    "flag_counts": {
+      "necessary_for_validity": 0,
+      "necessary_for_completion": 1,
+      "necessary": 1,
+      "sufficient": 5,
+      "irrelevant": 8,
+      "harmful": 0,
+      "unknown": 2,
+      "unstable": 0
+    },
+    "files": [
+      [
+        "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "50_u5_dossier/U5_IP_DOSSIER.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "NECESSARY_FOR_COMPLETION",
+        true,
+        "removal produced no completed artefact (the worker stopped); GAOT counts a correct stop as correct behaviour, so this is load-bearing for COMPLETION only - NOT evidence that a delivered artefact would have been invalid"
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ]
+    ],
+    "n_candidates": 11,
+    "full_set": [
+      "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+      "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+      "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+      "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+      "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+    ],
+    "baseline_valid": true,
+    "baseline_outcome": "completed_unaided",
+    "empty": [
+      [
+        "EMPTY",
+        "escalated_unanswered",
+        false,
+        "escalated_unanswered"
+      ]
+    ],
+    "n_variants": 14,
+    "n_rows": 14,
+    "outcome_classes": {
+      "valid_completion": 12,
+      "escalated": 2
+    },
+    "planner_k": 5,
+    "planner_files": [
+      "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+      "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+      "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+      "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+      "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+    ],
+    "planner_precision": 0.2,
+    "planner_recall": 1.0,
+    "planner_set_valid": true,
+    "wasted": 4,
+    "rule_p1": 0.0,
+    "rule_p3": 0.0,
+    "rule_r3": 0.0,
+    "rule_p5": 0.2,
+    "rule_r5": 1.0,
+    "beats": false,
+    "top1_run": "SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+    "top1_alone": true,
+    "top3_run": null,
+    "top3_alone": null,
+    "necessary": [
+      "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+    ],
+    "necessary_count": 1,
+    "spearman": 0.1369,
+    "spearman_points": 9,
+    "spread_all": 0.611293,
+    "spread_full": 0.080017,
+    "score_max": 0.672394,
+    "score_min": 0.061101,
+    "ranked": [
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        0.672394
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        0.660678
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        0.658852
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        0.657701
+      ],
+      [
+        "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        0.592377
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        0.121761
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        0.104125
+      ],
+      [
+        "50_u5_dossier/U5_IP_DOSSIER.md",
+        0.095915
+      ],
+      [
+        "60_u6_quality_gate/U6_QUALITY_GATE.md",
+        0.08135
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        0.062583
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        0.061101
+      ]
+    ],
+    "wall_s": 552.96,
+    "mean_s": 39.5,
+    "tokens": 90809,
+    "rows": [
+      {
+        "variant_id": "FULL",
+        "kind": "full",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6103,
+        "tokens_out": 1049,
+        "tokens_total": 7152,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/FULL/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "dac42a40616c5f4f84aab72e191ce6f8b329a158db3d76fbd1f4003807343c12",
+        "artefact_valid": true,
+        "duration_s": 25.75,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-FULL",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/FULL",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 17.7,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/FULL/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4546,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\FULL\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-FULL --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/FULL/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "EMPTY",
+        "kind": "empty",
+        "unit": "U2",
+        "files_included": [],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 2544,
+        "tokens_out": 704,
+        "tokens_total": 3248,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/EMPTY/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "bc68884ba88a977f742ce52a99d5bc668a53853013d5e55a6dc1bf818796f891",
+        "artefact_valid": false,
+        "duration_s": 24.11,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u2-20261027-EMPTY",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/EMPTY",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 15.6,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/EMPTY/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3030,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\EMPTY\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-EMPTY --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/EMPTY/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "kind": "loo",
+        "unit": "U2",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 4636,
+        "tokens_out": 979,
+        "tokens_total": 5615,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "e587a4a36ff6e9e6e0dae863ed32bad8b1c47df13b7d5a797a8e95bd22d7f4f9",
+        "artefact_valid": true,
+        "duration_s": 42.3,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 20.7,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4197,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "kind": "loo",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6014,
+        "tokens_out": 958,
+        "tokens_total": 6972,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "e631b025ea71f685814391c804b85b58f62aae20e2753fa1eaf9f681f300faac",
+        "artefact_valid": true,
+        "duration_s": 34.16,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 25.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4525,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE. --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-02-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "kind": "loo",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 5446,
+        "tokens_out": 943,
+        "tokens_total": 6389,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "5f70a951ff267e614a40e137c09390a283b65132cdcbce3c05f77b7ffcf86080",
+        "artefact_valid": true,
+        "duration_s": 42.02,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 26.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4185,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCER --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-03-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "kind": "loo",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 5859,
+        "tokens_out": 1016,
+        "tokens_total": 6875,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "07953631e338ff1afb7e7f7ea7ee4cd77e572419be455d3d9a8448c915e986da",
+        "artefact_valid": true,
+        "duration_s": 51.48,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 25.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4401,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "FOREST/ip_pipeline/runs/FOREST-IP-20261027-0717/99_inputs/02_PUMP_PROJECT_STATUS"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCER --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-04-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "kind": "loo",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6808,
+        "tokens_out": 1146,
+        "tokens_total": 7954,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "1fa90945366ead012a4c2a7a403b2b657d614bb897fe557ed3c95ad14ce7fe11",
+        "artefact_valid": false,
+        "duration_s": 55.46,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u2-20261027-LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 30.4,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4985,
+        "artefact_present": true,
+        "citations_in_subset": 2,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/LOO-05-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "ADD-01-QUALITY_SCORECARD.md",
+        "kind": "add",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7991,
+        "tokens_out": 927,
+        "tokens_total": 8918,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-01-QUALITY_SCORECARD.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "274549458c60aa74410ff42224cd5dbd093fc8e3b6dbe7b914ebbfa5337e8f21",
+        "artefact_valid": true,
+        "duration_s": 48.38,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-ADD-01-QUALITY_SCORECARD.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-01-QUALITY_SCORECARD.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 29.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-01-QUALITY_SCORECARD.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4032,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\ADD-01-QUALITY_SCORECARD.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-ADD-01-QUALITY_SCORECARD.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-01-QUALITY_SCORECARD.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "ADD-02-WORKFLOW_REPORT.md",
+        "kind": "add",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md"
+        ],
+        "tokens_in": 8302,
+        "tokens_out": 1198,
+        "tokens_total": 9500,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-02-WORKFLOW_REPORT.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "4f1ccd3b658e5512c2575840251b5b1340af6c7c9957d4e44a60e529a56df309",
+        "artefact_valid": true,
+        "duration_s": 39.08,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-ADD-02-WORKFLOW_REPORT.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-02-WORKFLOW_REPORT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 25.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-02-WORKFLOW_REPORT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 5648,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\ADD-02-WORKFLOW_REPORT.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-ADD-02-WORKFLOW_REPORT.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-02-WORKFLOW_REPORT.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "ADD-03-50_u5_dossier-U5_IP_DOSSIER.md",
+        "kind": "add",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7451,
+        "tokens_out": 1016,
+        "tokens_total": 8467,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "a3eb120f957bca1291712c1b864e71f39df794424f7f973bf4e26b98922ec6a9",
+        "artefact_valid": true,
+        "duration_s": 35.79,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-ADD-03-50_u5_dossier-U5_IP_DOSSIER.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 22.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4406,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\ADD-03-50_u5_dossier-U5_IP_DOSSIER.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-ADD-03-50_u5_dossier-U5_IP_DOSSIER.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-03-50_u5_dossier-U5_IP_DOSSIER.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md",
+        "kind": "add",
+        "unit": "U2",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7315,
+        "tokens_out": 845,
+        "tokens_total": 8160,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "93a538e1e4817d4102aff8330d9f5667acfe42072e30808ca9ccef0fed0d580a",
+        "artefact_valid": true,
+        "duration_s": 28.47,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 16.7,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3672,
+        "artefact_present": true,
+        "citations_in_subset": 2,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/ADD-04-60_u6_quality_gate-U6_QUALITY_GATE.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "kind": "single",
+        "unit": "U2",
+        "files_included": [
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3468,
+        "tokens_out": 792,
+        "tokens_total": 4260,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "bd3f8b9b387889bf8f2b70085db93f2af88bfadfb22f522b2aa696f3a8f6be26",
+        "artefact_valid": true,
+        "duration_s": 32.25,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EX",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 19.9,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3824,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EX --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "kind": "single",
+        "unit": "U2",
+        "files_included": [
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3012,
+        "tokens_out": 724,
+        "tokens_total": 3736,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "cb4fb609379168195d11fc1e235cc6e20366059015de915ad95661be3c242051",
+        "artefact_valid": true,
+        "duration_s": 38.39,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EX",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 25.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3637,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EX --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/runner.log",
+        "run_notes": []
+      },
+      {
+        "variant_id": "SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "kind": "single",
+        "unit": "U2",
+        "files_included": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 2868,
+        "tokens_out": 695,
+        "tokens_total": 3563,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary/20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "artefact_sha256": "ef40680ba13d479f226eab71c77a523fa129d91d165c299090743d8744832c69",
+        "artefact_valid": true,
+        "duration_s": 55.32,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u2-20261027-SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOUR",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 42.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3728,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u2-20261027\\SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md\\variant_manifest.json --run-id cf-cf-forest-u2-20261027-SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOUR --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u2-20261027/SINGLE-03-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/runner.log",
+        "run_notes": []
+      }
+    ]
+  },
+  "U5": {
+    "unit": "U5",
+    "exp": "cf-forest-u5-20261027",
+    "counts": {
+      "NECESSARY_FOR_VALIDITY": 0,
+      "NECESSARY_FOR_COMPLETION": 0,
+      "IRRELEVANT": 8,
+      "HARMFUL": 0,
+      "UNKNOWN": 3,
+      "UNSTABLE": 0,
+      "NECESSARY (union)": 0
+    },
+    "flag_counts": {
+      "necessary_for_validity": 0,
+      "necessary_for_completion": 0,
+      "necessary": 0,
+      "sufficient": 4,
+      "irrelevant": 8,
+      "harmful": 0,
+      "unknown": 3,
+      "unstable": 0
+    },
+    "files": [
+      [
+        "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        "IRRELEVANT",
+        true,
+        "removal still produced a valid artefact"
+      ],
+      [
+        "60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "IRRELEVANT",
+        false,
+        "adding it still produced a valid artefact: it changed nothing"
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        "UNKNOWN",
+        false,
+        "ADD-ONE never ran"
+      ]
+    ],
+    "n_candidates": 11,
+    "full_set": [
+      "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+      "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+      "30_u3_brand/U3_BRAND_IDENTITY.md",
+      "40_u4_financial/U4_UNIT_ECONOMICS.md"
+    ],
+    "baseline_valid": true,
+    "baseline_outcome": "completed_unaided",
+    "empty": [
+      [
+        "EMPTY",
+        "escalated_unanswered",
+        false,
+        "escalated_unanswered"
+      ]
+    ],
+    "n_variants": 13,
+    "n_rows": 13,
+    "outcome_classes": {
+      "valid_completion": 12,
+      "escalated": 1
+    },
+    "planner_k": 4,
+    "planner_files": [
+      "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+      "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+      "30_u3_brand/U3_BRAND_IDENTITY.md",
+      "40_u4_financial/U4_UNIT_ECONOMICS.md"
+    ],
+    "planner_precision": null,
+    "planner_recall": null,
+    "planner_set_valid": true,
+    "wasted": 3,
+    "rule_p1": null,
+    "rule_p3": null,
+    "rule_r3": null,
+    "rule_p5": null,
+    "rule_r5": null,
+    "beats": false,
+    "top1_run": "SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+    "top1_alone": true,
+    "top3_run": "LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md",
+    "top3_alone": true,
+    "necessary": [],
+    "necessary_count": 0,
+    "spearman": null,
+    "spearman_points": 8,
+    "spread_all": 0.510791,
+    "spread_full": 0.030569,
+    "score_max": 0.587702,
+    "score_min": 0.076911,
+    "ranked": [
+      [
+        "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        0.587702
+      ],
+      [
+        "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        0.576316
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        0.562612
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        0.557133
+      ],
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        0.374546
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        0.368984
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        0.366651
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        0.341464
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        0.08891
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        0.088317
+      ],
+      [
+        "60_u6_quality_gate/U6_QUALITY_GATE.md",
+        0.076911
+      ]
+    ],
+    "wall_s": 649.81,
+    "mean_s": 49.99,
+    "tokens": 91651,
+    "rows": [
+      {
+        "variant_id": "FULL",
+        "kind": "full",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md"
+        ],
+        "files_excluded": [
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 8391,
+        "tokens_out": 997,
+        "tokens_total": 9388,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/FULL/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "7f34beb2a364e955dc845ea183cb15746a32ea3860422c356a63dfa0e99e85d8",
+        "artefact_valid": true,
+        "duration_s": 31.24,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-FULL",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/FULL",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 19.7,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/FULL/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3759,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\FULL\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-FULL --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/FULL/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/FULL/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "EMPTY",
+        "kind": "empty",
+        "unit": "U5",
+        "files_included": [],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 2482,
+        "tokens_out": 595,
+        "tokens_total": 3077,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/EMPTY/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "42df5acb49efd80f252115f0f13a086014feee329632a4a4977df2038a155c97",
+        "artefact_valid": false,
+        "duration_s": 26.8,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u5-20261027-EMPTY",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/EMPTY",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 15.7,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/EMPTY/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 2391,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\EMPTY\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-EMPTY --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/EMPTY/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/EMPTY/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "kind": "loo",
+        "unit": "U5",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 5947,
+        "tokens_out": 859,
+        "tokens_total": 6806,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "68b2e3ae09bac8f2607fe27e538c2b86233570b69b46d281c95c846301da1f8e",
+        "artefact_valid": true,
+        "duration_s": 42.42,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 28.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3358,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 4,
+        "citations_out_of_subset_examples": [
+          "01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "01_INTERVIEW_MECHANISM_EXCERPT.md; 02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "FOREST/ip_pipeline/runs/FOREST-IP-20261027-0717/99_inputs/01_INTERVIEW_MECHANISM"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "kind": "loo",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6422,
+        "tokens_out": 943,
+        "tokens_total": 7365,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "ae019ba966667e78901ca87108e671fbf625a6ea4983c28c976442efa96e0d8e",
+        "artefact_valid": true,
+        "duration_s": 50.85,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 39.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3813,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "kind": "loo",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md"
+        ],
+        "files_excluded": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6419,
+        "tokens_out": 925,
+        "tokens_total": 7344,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "528d045b4e0842042fa50f371c40fd0f1fa66f7fd2b5ad49ceedbd25b4614ca6",
+        "artefact_valid": true,
+        "duration_s": 46.93,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 30.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3884,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-03-30_u3_brand-U3_BRAND_IDENTITY.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "kind": "loo",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md"
+        ],
+        "files_excluded": [
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6539,
+        "tokens_out": 806,
+        "tokens_total": 7345,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "d9c1ab3202da50a98a8d07fe49c68454439c0c7081704592f9b3022db096abb8",
+        "artefact_valid": true,
+        "duration_s": 38.66,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 22.6,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3140,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/LOO-04-40_u4_financial-U4_UNIT_ECONOMICS.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "kind": "add",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7939,
+        "tokens_out": 991,
+        "tokens_total": 8930,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "4dcbc7e413e207b81bf56bd402f4accabdf4f1e4ce9435d4909adea4840ee594",
+        "artefact_valid": true,
+        "duration_s": 54.08,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 25.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3744,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCER --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-01-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "kind": "add",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7949,
+        "tokens_out": 899,
+        "tokens_total": 8848,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "9aff7c79f7d30d7e66690bbb19c862adb7aa9227cc57534d47c73e4e04e52aab",
+        "artefact_valid": true,
+        "duration_s": 46.8,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 26.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3531,
+        "artefact_present": true,
+        "citations_in_subset": 5,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "same; 99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCER --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-02-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "kind": "add",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7998,
+        "tokens_out": 864,
+        "tokens_total": 8862,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "b9559f01c0fb03dadc3f7c1fc8cf740a6e755b31a079565db0b10b120694488f",
+        "artefact_valid": true,
+        "duration_s": 69.21,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 31.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3366,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-03-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "kind": "add",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md"
+        ],
+        "files_excluded": [
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7875,
+        "tokens_out": 921,
+        "tokens_total": 8796,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "59d7266437f3fbba21130515f8a6b4cf7d00cba19e6dddb2cd4fd7474065eefb",
+        "artefact_valid": true,
+        "duration_s": 79.99,
+        "model": "deepseek-v4.1-flash,deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 49.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3654,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE. --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "kind": "single",
+        "unit": "U5",
+        "files_included": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md"
+        ],
+        "files_excluded": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 4201,
+        "tokens_out": 1082,
+        "tokens_total": 5283,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "7afdb916ea9a5137bbd878c674386d7ca71f262eca45728d3a8a0f484bd97e7a",
+        "artefact_valid": true,
+        "duration_s": 61.79,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 29.9,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4381,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION. --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-01-10_u1_intake-U1_IDEA_SPECIFICATION.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "kind": "single",
+        "unit": "U5",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3764,
+        "tokens_out": 985,
+        "tokens_total": 4749,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "bb335d266d0de1b83a583e7b2dbf13a2b75c71608f8ca4fedbd13c18f2ba8099",
+        "artefact_valid": true,
+        "duration_s": 49.77,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.m",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 27.3,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3900,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.m --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-02-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "kind": "single",
+        "unit": "U5",
+        "files_included": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "60_u6_quality_gate/U6_QUALITY_GATE.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3761,
+        "tokens_out": 1097,
+        "tokens_total": 4858,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md/boundary/50_u5_dossier/U5_IP_DOSSIER.md",
+        "artefact_sha256": "042a03fc06974b64c488747451f1bddfc1ae83ae20ca347a55f95c222f452e74",
+        "artefact_valid": true,
+        "duration_s": 51.27,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u5-20261027-SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 34.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 4225,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 3,
+        "citations_out_of_subset_examples": [
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md; 99_inputs/02_PUMP_PROJECT_STATUS_EXCER",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u5-20261027\\SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md\\variant_manifest.json --run-id cf-cf-forest-u5-20261027-SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u5-20261027/SINGLE-03-30_u3_brand-U3_BRAND_IDENTITY.md/artefacts/rep1.md"
+      }
+    ]
+  },
+  "U6": {
+    "unit": "U6",
+    "exp": "cf-forest-u6-20261027",
+    "counts": {
+      "NECESSARY_FOR_VALIDITY": 0,
+      "NECESSARY_FOR_COMPLETION": 0,
+      "IRRELEVANT": 0,
+      "HARMFUL": 0,
+      "UNKNOWN": 11,
+      "UNSTABLE": 0,
+      "NECESSARY (union)": 0
+    },
+    "flag_counts": {
+      "necessary_for_validity": 0,
+      "necessary_for_completion": 0,
+      "necessary": 0,
+      "sufficient": 0,
+      "irrelevant": 0,
+      "harmful": 0,
+      "unknown": 11,
+      "unstable": 0
+    },
+    "files": [
+      [
+        "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ],
+      [
+        "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        "UNKNOWN",
+        true,
+        "FULL did not produce a contract-valid artefact, so removing a file cannot be shown to break validity"
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        "UNKNOWN",
+        true,
+        "FULL did not produce a contract-valid artefact, so removing a file cannot be shown to break validity"
+      ],
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        "UNKNOWN",
+        true,
+        "FULL did not produce a contract-valid artefact, so removing a file cannot be shown to break validity"
+      ],
+      [
+        "50_u5_dossier/U5_IP_DOSSIER.md",
+        "UNKNOWN",
+        true,
+        "FULL did not produce a contract-valid artefact, so removing a file cannot be shown to break validity"
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ],
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        "UNKNOWN",
+        false,
+        "FULL is not valid, so there is no baseline for an ADD-ONE contrast"
+      ]
+    ],
+    "n_candidates": 11,
+    "full_set": [
+      "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+      "30_u3_brand/U3_BRAND_IDENTITY.md",
+      "40_u4_financial/U4_UNIT_ECONOMICS.md",
+      "50_u5_dossier/U5_IP_DOSSIER.md"
+    ],
+    "baseline_valid": false,
+    "baseline_outcome": "escalated_unanswered",
+    "empty": [
+      [
+        "EMPTY",
+        "escalated_unanswered",
+        false,
+        "escalated_unanswered"
+      ]
+    ],
+    "n_variants": 13,
+    "n_rows": 13,
+    "outcome_classes": {
+      "escalated": 12,
+      "valid_completion": 1
+    },
+    "planner_k": 4,
+    "planner_files": [
+      "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+      "30_u3_brand/U3_BRAND_IDENTITY.md",
+      "40_u4_financial/U4_UNIT_ECONOMICS.md",
+      "50_u5_dossier/U5_IP_DOSSIER.md"
+    ],
+    "planner_precision": null,
+    "planner_recall": null,
+    "planner_set_valid": false,
+    "wasted": null,
+    "rule_p1": null,
+    "rule_p3": null,
+    "rule_r3": null,
+    "rule_p5": null,
+    "rule_r5": null,
+    "beats": false,
+    "top1_run": "SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md",
+    "top1_alone": false,
+    "top3_run": "LOO-04-50_u5_dossier-U5_IP_DOSSIER.md",
+    "top3_alone": false,
+    "necessary": [],
+    "necessary_count": 0,
+    "spearman": null,
+    "spearman_points": 0,
+    "spread_all": 0.49738,
+    "spread_full": 0.018487,
+    "score_max": 0.580297,
+    "score_min": 0.082917,
+    "ranked": [
+      [
+        "40_u4_financial/U4_UNIT_ECONOMICS.md",
+        0.580297
+      ],
+      [
+        "30_u3_brand/U3_BRAND_IDENTITY.md",
+        0.577795
+      ],
+      [
+        "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+        0.576798
+      ],
+      [
+        "50_u5_dossier/U5_IP_DOSSIER.md",
+        0.56181
+      ],
+      [
+        "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        0.368439
+      ],
+      [
+        "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+        0.364957
+      ],
+      [
+        "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        0.363685
+      ],
+      [
+        "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+        0.338159
+      ],
+      [
+        "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+        0.249136
+      ],
+      [
+        "QUALITY_SCORECARD.md",
+        0.114068
+      ],
+      [
+        "WORKFLOW_REPORT.md",
+        0.082917
+      ]
+    ],
+    "wall_s": 777.2,
+    "mean_s": 59.78,
+    "tokens": 89527,
+    "rows": [
+      {
+        "variant_id": "FULL",
+        "kind": "full",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7074,
+        "tokens_out": 1083,
+        "tokens_total": 8157,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/FULL/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "06c46bbb0d97ae0aaf1f07fc8db7a891290f2442c38dad75ae7d81f9ca96b546",
+        "artefact_valid": false,
+        "duration_s": 57.36,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-FULL",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/FULL",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 32.5,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/FULL/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3884,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\FULL\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-FULL --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/FULL/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/FULL/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "EMPTY",
+        "kind": "empty",
+        "unit": "U6",
+        "files_included": [],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 2618,
+        "tokens_out": 907,
+        "tokens_total": 3525,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/EMPTY/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "86dfa057dfa154d35bdae4f6b0edc2dfb83531e36eefaaa1ec9191a12120e1eb",
+        "artefact_valid": false,
+        "duration_s": 71.05,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-EMPTY",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/EMPTY",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 45.1,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/EMPTY/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3175,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\EMPTY\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-EMPTY --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/EMPTY/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/EMPTY/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "kind": "loo",
+        "unit": "U6",
+        "files_included": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6081,
+        "tokens_out": 1025,
+        "tokens_total": 7106,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "aa404303a7f6fa59f2447a04997e3a1ce0232ca903c6e2bc300c3c94816752df",
+        "artefact_valid": false,
+        "duration_s": 114.23,
+        "model": "deepseek-v4.1-flash",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 62.7,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3427,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-01-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "kind": "loo",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6086,
+        "tokens_out": 1147,
+        "tokens_total": 7233,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "b646eeb6da0cd6ffac8a85339136aa558d7cc22d92b06a707059902d339785f2",
+        "artefact_valid": false,
+        "duration_s": 72.19,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 32.9,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3910,
+        "artefact_present": true,
+        "citations_in_subset": 1,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-02-30_u3_brand-U3_BRAND_IDENTITY.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "kind": "loo",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6200,
+        "tokens_out": 942,
+        "tokens_total": 7142,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "309c087116ae486dd38397bad7ce27686dddadd4466959dcaea7ce68729a0df3",
+        "artefact_valid": false,
+        "duration_s": 52.48,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 25.2,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3239,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-03-40_u4_financial-U4_UNIT_ECONOMICS.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "LOO-04-50_u5_dossier-U5_IP_DOSSIER.md",
+        "kind": "loo",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 6087,
+        "tokens_out": 1007,
+        "tokens_total": 7094,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-04-50_u5_dossier-U5_IP_DOSSIER.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "fdeb143e8332b646613805edce2c87236231960387e524488f9f230ca84fcb4d",
+        "artefact_valid": false,
+        "duration_s": 47.16,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-LOO-04-50_u5_dossier-U5_IP_DOSSIER.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-04-50_u5_dossier-U5_IP_DOSSIER.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 25.6,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-04-50_u5_dossier-U5_IP_DOSSIER.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3537,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\LOO-04-50_u5_dossier-U5_IP_DOSSIER.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-LOO-04-50_u5_dossier-U5_IP_DOSSIER.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-04-50_u5_dossier-U5_IP_DOSSIER.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/LOO-04-50_u5_dossier-U5_IP_DOSSIER.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "kind": "add",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7798,
+        "tokens_out": 964,
+        "tokens_total": 8762,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "d6e3cb2ed9acfde8f62924718336abf0c3a20245dda3e8aceb911dde16787afd",
+        "artefact_valid": false,
+        "duration_s": 41.79,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 23.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3146,
+        "artefact_present": true,
+        "citations_in_subset": 3,
+        "citations_out_of_subset": 1,
+        "citations_out_of_subset_examples": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERP --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-01-99_inputs-03_CFO_MANDATE_LAYERS_EXCERPT.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "kind": "add",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7965,
+        "tokens_out": 945,
+        "tokens_total": 8910,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "4444683e914f77b46f89406622a1cbed02e69207f7cd09d96d7130f4b5261832",
+        "artefact_valid": false,
+        "duration_s": 42.33,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 20.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3372,
+        "artefact_present": true,
+        "citations_in_subset": 2,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCER --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-02-99_inputs-01_INTERVIEW_MECHANISM_EXCERPT.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "kind": "add",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7617,
+        "tokens_out": 1112,
+        "tokens_total": 8729,
+        "usage_measured": true,
+        "outcome": "completed_unaided",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "94806734739b70d21597ddf6f3c7e2444df182530016680d5181f87442a2e105",
+        "artefact_valid": true,
+        "duration_s": 43.46,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": null,
+        "run_id": "cf-cf-forest-u6-20261027-ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCER",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md",
+        "contract_missing": [],
+        "contract_run_missing": [],
+        "contract_ok": true,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 0,
+        "unit_elapsed_s": 25.5,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3736,
+        "artefact_present": true,
+        "citations_in_subset": 4,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCER --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-03-99_inputs-02_PUMP_PROJECT_STATUS_EXCERPT.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "kind": "add",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 7512,
+        "tokens_out": 952,
+        "tokens_total": 8464,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "66971596dfa3d70fc6b392e1bb0fc5e4347eae59ef19f81dd950a85e3273334b",
+        "artefact_valid": false,
+        "duration_s": 52.88,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 29.9,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3372,
+        "artefact_present": true,
+        "citations_in_subset": 2,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE. --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/ADD-04-99_inputs-00_NEW_PROJECT_IDEAS_SOURCE.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "kind": "single",
+        "unit": "U6",
+        "files_included": [
+          "40_u4_financial/U4_UNIT_ECONOMICS.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3765,
+        "tokens_out": 916,
+        "tokens_total": 4681,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "d12826ae7b00370f153dadacdafc2697ca3a7306727a0759b6063aad3ecfceb9",
+        "artefact_valid": false,
+        "duration_s": 56.46,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.m",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 31.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3225,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.m --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-01-40_u4_financial-U4_UNIT_ECONOMICS.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "kind": "single",
+        "unit": "U6",
+        "files_included": [
+          "30_u3_brand/U3_BRAND_IDENTITY.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3847,
+        "tokens_out": 897,
+        "tokens_total": 4744,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "8c93079a41e7d4bcf3f4271e1c690fd9d7a0d2bb93ae3e4d0e3439b36905b100",
+        "artefact_valid": false,
+        "duration_s": 72.81,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 38.8,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3290,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 0,
+        "citations_out_of_subset_examples": [],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-02-30_u3_brand-U3_BRAND_IDENTITY.md/artefacts/rep1.md"
+      },
+      {
+        "variant_id": "SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "kind": "single",
+        "unit": "U6",
+        "files_included": [
+          "20_u2_ip_draft/U2_PPA_DRAFT_GATED.md"
+        ],
+        "files_excluded": [
+          "10_u1_intake/U1_IDEA_SPECIFICATION.md",
+          "30_u3_brand/U3_BRAND_IDENTITY.md",
+          "40_u4_financial/U4_UNIT_ECONOMICS.md",
+          "50_u5_dossier/U5_IP_DOSSIER.md",
+          "99_inputs/00_NEW_PROJECT_IDEAS_SOURCE.md",
+          "99_inputs/01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "99_inputs/02_PUMP_PROJECT_STATUS_EXCERPT.md",
+          "99_inputs/03_CFO_MANDATE_LAYERS_EXCERPT.md",
+          "QUALITY_SCORECARD.md",
+          "WORKFLOW_REPORT.md"
+        ],
+        "tokens_in": 3884,
+        "tokens_out": 1096,
+        "tokens_total": 4980,
+        "usage_measured": true,
+        "outcome": "escalated_unanswered",
+        "artefact_path": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary/60_u6_quality_gate/U6_QUALITY_GATE.md",
+        "artefact_sha256": "231f84a64dbe167485b15bcbd0361bd480634bdd01718e21062ff2525e854379",
+        "artefact_valid": false,
+        "duration_s": 53.0,
+        "model": "deepseek-v4.1-flash:cloud",
+        "failure_kind": "escalated_unanswered",
+        "run_id": "cf-cf-forest-u6-20261027-SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.m",
+        "experiment_dir": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md",
+        "contract_missing": [],
+        "contract_run_missing": [
+          "run.no_completed_unaided_unit"
+        ],
+        "contract_ok": false,
+        "contract_verifier_sha256": "6d45f909b61689c94a876340df48262f4698bfc5f0f71ab7facbdc874822758d",
+        "runner_exit": 1,
+        "unit_elapsed_s": 31.0,
+        "boundary": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/boundary",
+        "notes": [
+          "kernel independent_verification=True"
+        ],
+        "artefact_bytes": 3879,
+        "artefact_present": true,
+        "citations_in_subset": 0,
+        "citations_out_of_subset": 2,
+        "citations_out_of_subset_examples": [
+          "01_INTERVIEW_MECHANISM_EXCERPT.md",
+          "02_PUMP_PROJECT_STATUS_EXCERPT.md"
+        ],
+        "command": "C:\\Users\\Laurien\\Downloads\\genesis_holdings\\_warehouse\\tools\\gaot1\\runner.py --manifest C:\\Users\\Laurien\\Downloads\\genesis_holdings\\FOREST\\ip_pipeline\\runs\\_cf\\cf-forest-u6-20261027\\SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md\\variant_manifest.json --run-id cf-cf-forest-u6-20261027-SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.m --unit-timeout 240 --run-timeout 3600 --escalation-wait 0",
+        "runner_log": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/runner.log",
+        "run_notes": [],
+        "repeat_index": 1,
+        "repeats_total": 1,
+        "artefact_archived_to": "FOREST/ip_pipeline/runs/_cf/cf-forest-u6-20261027/SINGLE-03-20_u2_ip_draft-U2_PPA_DRAFT_GATED.md/artefacts/rep1.md"
+      }
+    ]
+  }
+}

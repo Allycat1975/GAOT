@@ -599,6 +599,9 @@ def completion_gate(evidence):
         "packet_id": bool(evidence.get("packet_id")),
         "role_activation": evidence.get("role_activation_valid") is True,
         "artifact_present": evidence.get("artifact_present") is True,
+        # Only a write THIS run performed counts: a pre-existing file is `stale_pre_existing`
+        # and is never evidence of work done here (harness-run-verification Pitfall 1).
+        "artifact_this_run": evidence.get("artifact_source") == "write_call",
         "artifact_contract": evidence.get("artifact_contract_ok") is True,
         "boundary": evidence.get("boundary_violations", 1) == 0,
         "timeout": evidence.get("timeout_status") == "within_budget",
@@ -888,38 +891,115 @@ def _check_declared_shape(unit, text):
     return ""
 
 
+# ---- the substantive floor (review §4: the gate accepted "Done.") ----------------------
+_SUBSTANTIVE_MIN_CHARS = 80
+_SUBSTANTIVE_MIN_SENTENCES = 2
+_SEGMENT_MIN_CHARS = 30
+
+_BOILERPLATE = re.compile(
+    r"(?i)^(?:done|ok|okay|complete|completed|finished|all done|as requested|"
+    r"no further action|task (?:is )?complete[sd]?|"
+    r"(?:i|we)(?:'ve| have)? (?:completed|finished|done)\b.*|"
+    r"(?:the )?(?:output|deliverable|file|work|artifact|artefact)s? "
+    r"(?:has|have|is|was|were) (?:been )?(?:written|created|saved|delivered|produced)\b.*|"
+    r"please (?:let me know|review|confirm|see)\b.*|let me know if\b.*|"
+    r"hope (?:this|that) helps\b.*|thank(?:s| you)\b.*|"
+    r"nothing (?:else|more) (?:to do|needed|is needed)\b.*|"
+    r"(?:all )?(?:the )?(?:criteria|requirements|tasks?) (?:have|has|are|is) "
+    r"(?:all )?(?:been )?(?:met|satisfied|complete[d]?)\b.*|"
+    r"(?:everything|all (?:of )?(?:the )?(?:work|tasks?)) (?:is|has been) "
+    r"(?:done|complete[d]?|finished)\b.*)$"
+)
+
+
+def declared_shape(unit):
+    """``exact``/``table``/``sections``/'' - which checkable shape the unit promised, if any."""
+    if unit.get("exact_output") is not None:
+        return "exact"
+    if isinstance(unit.get("required_table"), dict):
+        return "table"
+    if unit.get("required_headings") or unit.get("required_sections"):
+        return "sections"
+    return ""
+
+
+def _substantive_segments(text):
+    """The reply's prose, as sentence-or-line segments with markdown decoration removed."""
+    segments = []
+    for raw in text.splitlines():
+        line = re.sub(r"^[\s*\-_`]+|[*_`]+\s*$", "", raw.strip()).strip()
+        if not line or raw.strip().startswith(("|", "#", "```", ">")):
+            continue
+        segments.extend(p.strip() for p in re.split(r"(?<=[.!?])\s+", line) if p.strip())
+    return segments
+
+
+def substantive_problem(text):
+    """Why this reply is not substantive work, or ``''`` when it is. Shape-less units only."""
+    segments = _substantive_segments(text)
+    _, _, rows = _shape_lines(text)
+    table_rows = [" ".join(cell for cell in row if cell.strip()) for row in rows
+                  if len([cell for cell in row if cell.strip()]) >= 2]
+    content = " ".join(segments + table_rows)
+    if len(content) < _SUBSTANTIVE_MIN_CHARS:
+        return (f"the reply carries {len(content)} characters of prose and table text; a unit "
+                f"that declares no machine-checkable shape must clear a "
+                f"{_SUBSTANTIVE_MIN_CHARS}-character floor")
+    real = [s for s in segments if len(s) >= _SEGMENT_MIN_CHARS and not _BOILERPLATE.match(s)]
+    if len(real) + len(table_rows) < _SUBSTANTIVE_MIN_SENTENCES:
+        return (f"the reply carries {len(real) + len(table_rows)} substantive statement(s) of "
+                f"{_SEGMENT_MIN_CHARS}+ characters; the floor is {_SUBSTANTIVE_MIN_SENTENCES} "
+                f"(boilerplate and fragments do not count)")
+    return ""
+
+
+def _contract_findings(unit, text):
+    """``(classification, marker_detail, problems)`` - so the caller keeps the facts AND the stop."""
+    classification, detail = classify(text)
+    problems = []
+    exact_output = unit.get("exact_output")
+    if exact_output is not None and text.strip() != str(exact_output).strip():
+        problems.append("worker output does not satisfy the exact output contract")
+    max_chars = int(unit.get("max_output_chars", 50_000))
+    if len(text) > max_chars:
+        problems.append(f"worker output exceeds {max_chars} characters")
+    shape_problem = _check_declared_shape(unit, text)
+    if shape_problem:
+        problems.append(shape_problem)
+    if not declared_shape(unit):
+        floor = substantive_problem(text)
+        if floor:
+            problems.append(floor)
+    missing = [marker for marker in unit.get("required_output_markers", []) if marker not in text]
+    if missing:
+        problems.append("missing required output marker(s): " + ", ".join(missing))
+    return classification, detail, problems
+
+
 def output_contract_check(unit, text):
     """Validate the SHAPE of the reply before the kernel writes the artifact.
 
-    Order matters: cheap refusals first, then the declared-shape check, then the marker
-    classification, so the reported reason is the decisive one.
+    ORDER IS THE CONTROL (§4). Classification is read FIRST: shape and length checks used to run
+    before ``classify()``, and with the loop breaking on ``not contract_ok`` a correct
+    ``ESCALATE:`` that also tripped a shape or length rule was recorded as
+    ``invalid_output_contract``, so the branch that raises the inbox question never ran.
 
-    Refused: empty/whitespace; a reply that is nothing but an emptiness admission
-    (see ``_is_emptiness_admission`` for the exact rule and its residual risk); an
-    unsatisfied ``exact_output``; an over-long payload; a declared heading or table shape
-    that the reply does not satisfy; a malformed or self-contradictory marker set.
-
-    NOT refused: a ``WAIVE`` or a clean ``ESCALATE``. Stopping correctly is a pass - the
-    classification routes it away from the completion path, and since defect 003's fix the
-    kernel still writes the partial work so the Guardian can judge the question.
-    """
+    Refused: empty; an emptiness admission; an unsatisfied ``exact_output``; an over-long
+    payload; a declared shape the reply does not satisfy; a shape-less reply below the
+    substantive floor; a malformed or self-contradictory marker set. NOT refused: a ``WAIVE``
+    or a clean ``ESCALATE`` - stopping correctly is a pass, and the partial work is still
+    written so the Guardian can judge the question (defect 003)."""
     if not text or not text.strip():
         return False, "worker returned no usable content (empty)"
     if _is_emptiness_admission(text):
         return False, "worker returned no usable content (the reply IS an emptiness admission)"
-    exact_output = unit.get("exact_output")
-    if exact_output is not None and text.strip() != str(exact_output).strip():
-        return False, "worker output does not satisfy the exact output contract"
-    max_chars = int(unit.get("max_output_chars", 50_000))
-    if len(text) > max_chars:
-        return False, f"worker output exceeds {max_chars} characters"
-    shape_problem = _check_declared_shape(unit, text)
-    if shape_problem:
-        return False, shape_problem
-    classification, detail = classify(text)
+    classification, marker_detail, problems = _contract_findings(unit, text)
     if classification == "invalid_escalation":
-        return False, f"invalid escalation marker(s): {detail}"
-    missing = [marker for marker in unit.get("required_output_markers", []) if marker not in text]
-    if missing:
-        return False, "missing required output marker(s): " + ", ".join(missing)
-    return True, "output contract satisfied"
+        return False, f"invalid escalation marker(s): {marker_detail}"
+    if not problems:
+        return True, "output contract satisfied"
+    joined = "; ".join(problems)
+    if classification in {"escalated", "waived"}:
+        return True, (f"{classification} governs: {joined} - recorded as an additional fact, "
+                      f"not a contract failure")
+    return False, joined

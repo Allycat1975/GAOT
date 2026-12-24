@@ -1,0 +1,2 @@
+﻿[2026-10-03 06:09:34] Starting extraction
+[2026-10-03 06:41:46] FAILED - Owner routing failed closed for 'c:\Users\Laurien\Downloads\genesis_holdings\boards\forest_graduation\01_TRUSTI.md': {"evidence": "path matches multiple owner routes; dispatch must stop for explicit resolution", "matched_rule": "ambiguous", "matched_rules": ["agora-souk-trusti", "ip-access-outreach-forest"], "owner": null, "owners": ["ceo_agora_protocol", "ceo_platform_web3"], "status": "ambiguous"}

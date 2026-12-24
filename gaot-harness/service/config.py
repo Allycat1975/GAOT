@@ -140,6 +140,10 @@ class Settings:
         return self.kernel_dir / "inbox.py"
 
     @property
+    def verifier_path(self) -> Path:
+        return HARNESS_ROOT / "contract" / "verify_run_v2.py"
+
+    @property
     def audit_tool(self) -> Path:
         return REPO_ROOT / "_warehouse" / "tools" / "role_harness_audit.py"
 

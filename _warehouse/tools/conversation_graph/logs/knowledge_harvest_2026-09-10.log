@@ -1,0 +1,20 @@
+﻿[2026-09-10 06:00:03] Starting extraction
+[2026-09-10 06:00:05] Starting bounded conversion (limit 3)
+[hold] CEO_DELEGATED_2026-09-07_58567d14.md: no export-approval manifest
+[hold] CEO_DELEGATED_2026-09-07_993356ac.md: no export-approval manifest
+[hold] HERMES_2026-09-09_6b155893.md: no export-approval manifest
+[hold] HERMES_2026-09-09_88b0959d.md: no export-approval manifest
+[hold] QUEUE_2026-08-27_0600.md: no export-approval manifest
+[hold] QUEUE_2026-08-29_0629.md: no export-approval manifest
+[hold] QUEUE_2026-08-30_0746.md: no export-approval manifest
+[hold] QUEUE_2026-08-31_0600.md: no export-approval manifest
+[hold] QUEUE_2026-09-01_0700.md: no export-approval manifest
+[hold] QUEUE_2026-09-03_0600.md: no export-approval manifest
+[hold] QUEUE_2026-09-04_0600.md: no export-approval manifest
+Model: deepseek-v4-flash
+Queue files: 11; export-approved: 0
+
+=== HERMES/RLM HARVEST CONVERSION BLOCKED ===
+Processed files: 0
+Held queue files without valid export approval: 11
+[2026-09-10 06:00:06] FAILED - harvest_convert_ollama.py returned exit code 2

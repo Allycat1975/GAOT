@@ -1,0 +1,90 @@
+{
+ "schema_version": "jev-bakeoff-results-1.0.0",
+ "bakeoff_version": "jev-bakeoff-1.0.0",
+ "started_at": "2026-10-27T15:16:40+00:00",
+ "elapsed_s": 0.012,
+ "cases": 75,
+ "skipped_unanswerable": 8,
+ "skipped_case_ids": [
+  "shadow:F3-SCALE12-20261027-0855:SB-02:017",
+  "shadow:GAOT-ADV-20260909-PROOF-R2:WU-DISPOSABLE-PROOF:059",
+  "shadow:GAOT-ADV-20260909-PROOF-R3:WU-DISPOSABLE-PROOF:060",
+  "shadow:GAOT-ADV-20260909-PROOF-R4:WU-DISPOSABLE-PROOF:061",
+  "shadow:GAOT-ADV-20260909-PROOF-R5:WU-DISPOSABLE-PROOF:062",
+  "shadow:GAOT-ADV-20260909-PROOF-R6:WU-CLEAN-DISPOSABLE-PROOF:063",
+  "shadow:GAOT-ADV-20260909-PROOF-R7:WU-CLEAN-DISPOSABLE-PROOF:064",
+  "shadow:SCALE12-20261027-0331:SB-02:072"
+ ],
+ "keyed_cases": 0,
+ "ungraded_cases": 75,
+ "models": [
+  "jev-evidence-rules-1.0.0"
+ ],
+ "rows": 75,
+ "coverage_points": [
+  50,
+  70,
+  90,
+  95
+ ],
+ "reports": {
+  "jev-evidence-rules-1.0.0": {
+   "model_id": "jev-evidence-rules-1.0.0",
+   "model_kind": "rule",
+   "cases": 75,
+   "graded_cases": 0,
+   "ungraded_cases": 75,
+   "delegable_cases": 0,
+   "coverage": 0.0,
+   "accuracy": null,
+   "accuracy_n": 0,
+   "ece": null,
+   "ece_bins": 10,
+   "mean_overconfidence": null,
+   "brier": null,
+   "errors": 0,
+   "mean_latency_ms": 0.022,
+   "total_cost_usd": 0.0,
+   "cost_per_case_usd": 0.0,
+   "accuracy_at_coverage": {
+    "acc@50": null,
+    "acc@70": null,
+    "acc@90": null,
+    "acc@95": null
+   },
+   "coverage_note": "no case carried a probability: this model is non-delegable, so coverage is 0 by construction and accuracy-at-coverage is undefined, not bad",
+   "accuracy_note": "no graded cases: every answer key was null",
+   "ece_note": "undefined without probabilities on graded cases",
+   "agreement": {
+    "cases_with_jev_choice": 75,
+    "agrees_with_jev": 1.0,
+    "cases_with_planner_choice": 75,
+    "in_planner_set": 0.906667,
+    "note": "agreement is not accuracy: it measures likeness to the recorded harness, not truth"
+   },
+   "preflight": {
+    "model_id": "jev-evidence-rules-1.0.0",
+    "ready": true,
+    "cost_usd": 0.0,
+    "probability": "none by construction (rule_based_scorer_no_calibrated_probability)"
+   }
+  }
+ },
+ "comparison": {
+  "models": 1,
+  "with_probabilities": [],
+  "without_probabilities": [
+   "jev-evidence-rules-1.0.0"
+  ],
+  "scored_against_keys": [],
+  "best_accuracy": null,
+  "cheapest": "jev-evidence-rules-1.0.0",
+  "note": "a model without probabilities cannot be delegated to at any tau_d, whatever its accuracy; read `with_probabilities` before `best_accuracy`"
+ },
+ "results_jsonl": "_warehouse\\tools\\jev\\bakeoff\\results\\shadow_rule.jsonl",
+ "notes": [
+  "accuracy and ECE are over graded cases only; coverage is over all cases",
+  "a model with coverage 0 cannot be delegated to at any tau_d, whatever its accuracy",
+  "agreement measures likeness to the recorded harness, not truth"
+ ]
+}

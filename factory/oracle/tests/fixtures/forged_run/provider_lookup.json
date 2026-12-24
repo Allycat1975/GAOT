@@ -1,0 +1,18 @@
+{
+  "declared_source": "provider_api",
+  "entries": {
+    "rcpt-gen-0001": {
+      "obtained_at": "2026-10-27T11:01:00+00:00",
+      "provider": "ollama",
+      "request_id": "rcpt-gen-0001",
+      "response_body": "{\"created\": 1793012400, \"id\": \"rcpt-gen-0001\", \"model\": \"llama3.1:70b\", \"status\": \"success\", \"usage\": {\"completion_tokens\": 11, \"prompt_tokens\": 7, \"total_tokens\": 18}}"
+    },
+    "rcpt-gen-0002": {
+      "obtained_at": "2026-10-27T11:01:00+00:00",
+      "provider": "ollama",
+      "request_id": "rcpt-gen-0002",
+      "response_body": "{\"created\": 1793012404, \"id\": \"rcpt-gen-0002\", \"model\": \"llama3.1:70b\", \"status\": \"success\", \"usage\": {\"completion_tokens\": 11, \"prompt_tokens\": 7, \"total_tokens\": 18}}"
+    }
+  },
+  "lookup": "receipt_id"
+}

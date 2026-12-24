@@ -1,0 +1,18 @@
+{
+  "anchor_id": "anchor-20261027-0003",
+  "anchor_kind": "hmac_anchor",
+  "anchored_by": "hmac:fixture-anchor-authority (key outside both run directories)",
+  "ledger_head": "0302d9591da348b3ab36621e79be787fec3483dd8f43542732f8f6ee5dadb8bc",
+  "note": "stand-in for a chain-key canister anchor; the key lives outside the run directory",
+  "seq": 4,
+  "signature": "9d6eb53d0a27fabb7927916ae90f8fc7a5bb48adffe1c80b2823162d9b7c34ad",
+  "signature_alg": "HMAC-SHA256",
+  "subject": {
+    "ledger_head": "0302d9591da348b3ab36621e79be787fec3483dd8f43542732f8f6ee5dadb8bc",
+    "ledger_sha256": "9633e319e1d31bb1c1eaae014e8dd7990f810d7b5820b4f514225cbb0279a74c",
+    "manifest_sha256": "aaf2303c494e367669a720d1bb1b281df4ca5295d7e68fe869a7d10c5193c447",
+    "run_id": "GAOT-ORACLE-20261027-0003",
+    "seq": 4
+  },
+  "verifiable_with": "../.anchor_authority/hmac_key.json"
+}

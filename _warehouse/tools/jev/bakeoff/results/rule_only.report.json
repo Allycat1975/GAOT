@@ -1,0 +1,82 @@
+{
+ "schema_version": "jev-bakeoff-results-1.0.0",
+ "bakeoff_version": "jev-bakeoff-1.0.0",
+ "started_at": "2026-10-27T15:31:17+00:00",
+ "elapsed_s": 0.759,
+ "cases": 3939,
+ "skipped_unanswerable": 0,
+ "skipped_case_ids": [],
+ "keyed_cases": 3939,
+ "ungraded_cases": 0,
+ "models": [
+  "jev-evidence-rules-1.0.0"
+ ],
+ "rows": 3939,
+ "coverage_points": [
+  50,
+  70,
+  90,
+  95
+ ],
+ "reports": {
+  "jev-evidence-rules-1.0.0": {
+   "model_id": "jev-evidence-rules-1.0.0",
+   "model_kind": "rule",
+   "cases": 3939,
+   "graded_cases": 3939,
+   "ungraded_cases": 0,
+   "delegable_cases": 0,
+   "coverage": 0.0,
+   "accuracy": 0.0,
+   "accuracy_n": 3939,
+   "ece": null,
+   "ece_bins": 10,
+   "mean_overconfidence": null,
+   "brier": null,
+   "errors": 3939,
+   "mean_latency_ms": 0.053,
+   "total_cost_usd": 0.0,
+   "cost_per_case_usd": 0.0,
+   "accuracy_at_coverage": {
+    "acc@50": null,
+    "acc@70": null,
+    "acc@90": null,
+    "acc@95": null
+   },
+   "coverage_note": "no case carried a probability: this model is non-delegable, so coverage is 0 by construction and accuracy-at-coverage is undefined, not bad",
+   "ece_note": "undefined without probabilities on graded cases",
+   "agreement": {
+    "cases_with_jev_choice": 0,
+    "agrees_with_jev": null,
+    "cases_with_planner_choice": 0,
+    "in_planner_set": null,
+    "note": "agreement is not accuracy: it measures likeness to the recorded harness, not truth"
+   },
+   "preflight": {
+    "model_id": "jev-evidence-rules-1.0.0",
+    "ready": true,
+    "cost_usd": 0.0,
+    "probability": "none by construction (rule_based_scorer_no_calibrated_probability)"
+   }
+  }
+ },
+ "comparison": {
+  "models": 1,
+  "with_probabilities": [],
+  "without_probabilities": [
+   "jev-evidence-rules-1.0.0"
+  ],
+  "scored_against_keys": [
+   "jev-evidence-rules-1.0.0"
+  ],
+  "best_accuracy": "jev-evidence-rules-1.0.0",
+  "cheapest": "jev-evidence-rules-1.0.0",
+  "note": "a model without probabilities cannot be delegated to at any tau_d, whatever its accuracy; read `with_probabilities` before `best_accuracy`"
+ },
+ "results_jsonl": "_warehouse\\tools\\jev\\bakeoff\\results\\rule_only.jsonl",
+ "notes": [
+  "accuracy and ECE are over graded cases only; coverage is over all cases",
+  "a model with coverage 0 cannot be delegated to at any tau_d, whatever its accuracy",
+  "agreement measures likeness to the recorded harness, not truth"
+ ]
+}
