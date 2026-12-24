@@ -261,7 +261,7 @@ class MigrationDocClaimTests(unittest.TestCase):
 
     def test_the_seal_decision_site_is_at_the_cited_line(self):
         lineno = self.cited_line("**Second site — the place the decision is actually made.**")
-        self.assertEqual(lineno, 1210)
+        self.assertEqual(lineno, 1212)
         self.assert_source_line(
             "factory/oracle/authenticity.py", lineno, ["def _seal("]
         )

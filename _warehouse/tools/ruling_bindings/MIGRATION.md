@@ -92,7 +92,7 @@ line 47, `class LocalAnchor` line 166). Insert immediately **above** line 253:
 ```
 
 **Second site — the place the decision is actually made.** `factory/oracle/authenticity.py`,
-`def _seal(verdict: dict, context: dict) -> dict:` at **line 1210**. It sets
+`def _seal(verdict: dict, context: dict) -> dict:` at **line 1212**. It sets
 `identity.anchored` and refuses to claim attribution without a chain key. Put the marker at
 the top of its body:
 
