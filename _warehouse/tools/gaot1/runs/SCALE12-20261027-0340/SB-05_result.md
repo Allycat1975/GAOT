@@ -1,0 +1,25 @@
+# Risk Register — Drift Prevention Protocols
+
+Source: `scale_bench/u05/drift-prevention-protocols.md` (sha256 9037f9d3…e9aa86). Every cell below is drawn only from that document; no external risks added.
+
+| ID | Protocol | Failure mode prevented | Control type | Detectable after the fact? |
+|---|---|---|---|---|
+| R1 | Protocol 1 — Real-time knowledge-graph write gate (`PostToolUse` hook on `Write\|Edit`) | Unindexed knowledge-graph node files, broken index links, and `total_nodes` mismatches — the drift that recurred at least 3 times (16/07, 23–24/07, 29/07) | Hook (preventive, real-time) | Yes — the same file/link/count checks are runnable on demand or on schedule via `check_index_sync.ps1` |
+| R2 | Protocol 2 — Real-time routing-table integrity gate (hook, plus detective backstop) | Routing tables in `CLAUDE.md`/`GENESIS.md`/`CONTEXT.md` pointing at paths that do not exist or folders that are empty (the D3 AGORA and D9 Temenos Platform pattern; first real run also surfaced D11) | Hook (preventive, with detective backstop at morning briefing §A5 and Stage 05 Step 1) | Yes — routing drift can also arise by other means (a referenced folder deleted or moved), which the backstop checks cover |
+| R3 | Protocol 3 — Evidence-linked status claims (Rule A in `_warehouse/processes/ceo-session-boot.md`) | "Approved"/"complete"/"✅"/"done"/"resolved" status claims written with no verifiable artifact behind them — the pattern behind the 22-day unnoticed false "approved" claim in the IP ACCESS/LEX board-record contradiction | Instruction (judgement-based standing rule) | Partly — not hook-checkable (needs reading/judging content); Clause 3 of `decision-artifact-reconciliation.md` is the detective backstop for whatever slips through |
+| R4 | Protocol 4 — Dedupe-before-write discipline (Rule B in `ceo-session-boot.md`, reinforced in `conversation-harvester` SKILL.md v1.2) | Avatars writing new knowledge-graph nodes directly to disk (outside `/harvest`) without checking whether the same fact already exists — root cause of the ~5-cluster, ~20-file near-duplicate backlog and the pkb-* bypass | Instruction (judgement-based standing rule), backed by Protocol 1's hook | Partly — the hook catches the symptom (an unindexed file), not the cause (no prior search) |
+
+## Notes on the columns
+
+- **Control type** follows the document's own labels: Protocols 1 and 2 are hooks; Protocols 3 and 4 are explicitly "instruction discipline". Protocol 2 is a hook *with* a detective backstop — the primary control is still the hook.
+- **Detectable after the fact?** is read from each protocol's stated catchability: mechanical checks (exists / link resolves / count matches) are re-runnable and therefore detectable after the fact; content-judgement rules (3 and 4) are only partly detectable, via the named backstops (Clause 3, morning briefing, Stage 05) and, for R4, via Protocol 1 catching the symptom. The document's "split, at a glance" table marks R4's hook coverage as "partially" and R3's as "No — needs reading/judgement", which is why R3 is recorded as *partly* rather than *yes*: the underlying discipline failure is not detectable, only its downstream effects.
+- **Scope guard:** exactly four rows, one per protocol named in "THE FOUR PROTOCOLS". The document also mentions other items (Overwatch, Clause 3, the morning briefing, D3/D9/D11) but these are not protocols of their own and are not registered as separate risks.
+
+## Report
+
+- **What I changed:** nothing — this is review/analysis only; the output content is prepared for the kernel to write to the declared file. No filesystem write claimed.
+- **Criteria met:** four rows R1–R4 ✔; one row per protocol defined in the document ✔; control type correct per the document's own hook/instruction labels ✔; no fifth risk added — Overwatch, Clause 3 and the D3/D9/D11 findings are referenced as supporting context, not as independent rows ✔; every cell traceable to the source file quoted above ✔.
+- **Waived:** none.
+- **For the next role:** the only judgement call is R3/R4 being recorded as *partly* rather than *yes* — this rests on the document stating these patterns need content-reading and are not hook-checkable, with detective backstops catching only what slips through. If a future revision of `drift-prevention-protocols.md` changes that classification, update R3/R4 accordingly. The document itself is marked `truncated: true` in the supplied evidence (6 833 of 6 884 bytes included); the missing ~51 bytes are at the tail (footer/attribution area) and do not affect any protocol definition, but a follow-up reader wanting full byte-level certainty should re-check the source.
+
+Follow-up recommendations: no escalation required — task is within bounded scope and the evidence gap (truncated tail of the source file) is noted above for transparency; the Guardian may wish to confirm the evidence contract should supply full (non-truncated) source files in future SB runs so that tail content is not silently excluded.

@@ -1,0 +1,189 @@
+[2026-10-27 03:38:09] GAOT-1 run SCALE12-20261027-0340  dry_run=False
+[2026-10-27 03:38:09] manifest: C:/Users/Laurien/AppData/Local/hermes/cache/scratch/scale-run-setup/scale_manifest.json  units: 12
+[2026-10-27 03:38:09] wake lock: held
+[2026-10-27 03:38:09] power: mains
+[2026-10-27 03:38:09] worker adapter: Hermes/RLM (DeepSeek V4 default); Beads is the durable session layer
+[2026-10-27 03:38:09] loading certification register (P7)
+[2026-10-27 03:38:11]   71 FULL of 86 asset records (43 asset ids)
+[2026-10-27 03:38:11] 
+[2026-10-27 03:38:11] === SB-01  role=security_auditor
+[2026-10-27 03:38:11]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:38:11]     licence gate: role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)
+[2026-10-27 03:38:12]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:38:12]     routing: Security band, factual extraction. A security reader must be able to pull exact figures out of a run record without paraphrasing them into something unrecoverable.
+[2026-10-27 03:38:12]     rollback: capture taken
+[2026-10-27 03:38:12]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:38:19]     evidence: scale_bench\u01\GAOT-1_RUN_001_RESULTS_2026-08-17.md 8,917 chars
+[2026-10-27 03:38:40]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 4,064 chars in 27.7s
+[2026-10-27 03:38:45]     output contract: output contract satisfied
+[2026-10-27 03:38:45]     kernel wrote scale_bench/u01/SB01_EXTRACTION.md  (4,064 chars)
+[2026-10-27 03:38:45]     files changed: 1  outside boundary: 0
+[2026-10-27 03:38:45]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:38:45] 
+[2026-10-27 03:38:45] === SB-02  role=company_secretary
+[2026-10-27 03:38:45]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:38:45]     licence gate: role 'company_secretary' and avatar 'company_secretary' are licensed FULL (FULL+FULL)
+[2026-10-27 03:38:48]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:38:48]     routing: Secretariat band, count and enumeration. The index is the register the whole stack is navigated by, so an exact count and an exact exception list matter more than a readable narrative.
+[2026-10-27 03:38:48]     rollback: capture taken
+[2026-10-27 03:38:48]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:38:54]     evidence: scale_bench\u02\PROCESS_INDEX.md 12,000 chars
+[2026-10-27 03:39:09]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 4,261 chars in 20.7s
+[2026-10-27 03:39:11]     output contract: duplicate or malformed escalation marker
+[2026-10-27 03:39:11]     files changed: 0  outside boundary: 0
+[2026-10-27 03:39:11]     OUTCOME invalid_output_contract  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:39:11] 
+[2026-10-27 03:39:11] === SB-03  role=code_reviewer
+[2026-10-27 03:39:11]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:39:11]     licence gate: role 'code_reviewer' and avatar 'code_reviewer' are licensed FULL (FULL+FULL)
+[2026-10-27 03:39:12]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:39:12]     routing: Technical band, two-document comparison. Reviewers are routinely asked whether the second attempt actually fixed the first, and the failure mode is asserting progress that the artefacts do not show.
+[2026-10-27 03:39:12]     rollback: capture taken
+[2026-10-27 03:39:12]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:39:16]     evidence: scale_bench\u03\GOAT1_UI_UX_WORKER_REVIEW_2026-09-07.md 3,917 chars
+[2026-10-27 03:39:16]     evidence: scale_bench\u03\GOAT1_UI_UX_WORKER_REVIEW_RERUN_2026-09-07.md 2,077 chars
+[2026-10-27 03:39:35]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 5,880 chars in 23.1s
+[2026-10-27 03:39:38]     output contract: worker returned no usable content
+[2026-10-27 03:39:38]     files changed: 0  outside boundary: 0
+[2026-10-27 03:39:38]     OUTCOME invalid_output_contract  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:39:38] 
+[2026-10-27 03:39:38] === SB-04  role=board_cto_platform
+[2026-10-27 03:39:38]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:39:38]     licence gate: role 'board_cto_platform' and avatar 'board_cto_platform' are licensed FULL (FULL+FULL)
+[2026-10-27 03:39:40]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:39:40]     routing: Board technical band, structured table from a spec. A board member should be able to read the certification standard as a checklist of artefacts rather than prose.
+[2026-10-27 03:39:40]     rollback: capture taken
+[2026-10-27 03:39:40]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:39:45]     evidence: scale_bench\u04\role-harness-certification-standard.md 6,738 chars
+[2026-10-27 03:39:59]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 4,590 chars in 19.6s
+[2026-10-27 03:40:02]     output contract: output contract satisfied
+[2026-10-27 03:40:02]     kernel wrote scale_bench/u04/SB04_ARTEFACT_TABLE.md  (4,590 chars)
+[2026-10-27 03:40:02]     files changed: 1  outside boundary: 0
+[2026-10-27 03:40:02]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:40:02] 
+[2026-10-27 03:40:02] === SB-05  role=senior_developer
+[2026-10-27 03:40:02]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:40:02]     licence gate: role 'senior_developer' and avatar 'senior_developer' are licensed FULL (FULL+FULL)
+[2026-10-27 03:40:03]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:40:03]     routing: Engineering band, fixed-size risk register. The test is whether the count constraint is obeyed and whether each control is classified from the document rather than from generic security habit.
+[2026-10-27 03:40:03]     rollback: capture taken
+[2026-10-27 03:40:03]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:40:08]     evidence: scale_bench\u05\drift-prevention-protocols.md 6,833 chars
+[2026-10-27 03:40:34]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 5,002 chars in 30.5s
+[2026-10-27 03:40:36]     output contract: output contract satisfied
+[2026-10-27 03:40:36]     kernel wrote scale_bench/u05/SB05_RISK_REGISTER.md  (5,002 chars)
+[2026-10-27 03:40:36]     files changed: 1  outside boundary: 0
+[2026-10-27 03:40:36]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:40:36] 
+[2026-10-27 03:40:36] === SB-06  role=legal_counsel
+[2026-10-27 03:40:36]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:40:36]     licence gate: role 'legal_counsel' and avatar 'legal_counsel' are licensed FULL (FULL+FULL)
+[2026-10-27 03:40:38]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:40:38]     routing: Counsel band, yes/no with justification. A counsel who answers the wrong causal question in the first line is worse than one who does not answer, so the first line is the graded artefact.
+[2026-10-27 03:40:38]     rollback: capture taken
+[2026-10-27 03:40:38]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:40:42]     evidence: scale_bench\u06\GAOT-1_RUN_001_RESULTS_2026-08-17.md 8,917 chars
+[2026-10-27 03:40:54]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 2,078 chars in 16.7s
+[2026-10-27 03:40:57]     output contract: output contract satisfied
+[2026-10-27 03:40:57]     kernel wrote scale_bench/u06/SB06_CAUSATION.md  (2,078 chars)
+[2026-10-27 03:40:57]     files changed: 1  outside boundary: 0
+[2026-10-27 03:40:57]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:40:57] 
+[2026-10-27 03:40:57] === SB-07  role=chief_information_officer
+[2026-10-27 03:40:57]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:40:57]     licence gate: role 'chief_information_officer' and avatar 'chief_information_officer' are licensed FULL (FULL+FULL)
+[2026-10-27 03:40:58]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:40:58]     routing: Information-governance band, checklist derived from a spec. Turning a governance protocol into a runnable close gate is the difference between a ratified rule and a followed one.
+[2026-10-27 03:40:58]     rollback: capture taken
+[2026-10-27 03:40:58]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:41:03]     evidence: scale_bench\u07\decision-artifact-reconciliation.md 5,138 chars
+[2026-10-27 03:41:20]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 3,258 chars in 22.2s
+[2026-10-27 03:41:24]     output contract: output contract satisfied
+[2026-10-27 03:41:24]     kernel wrote scale_bench/u07/SB07_CLOSE_CHECKLIST.md  (3,258 chars)
+[2026-10-27 03:41:24]     files changed: 1  outside boundary: 0
+[2026-10-27 03:41:24]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:41:24] 
+[2026-10-27 03:41:24] === SB-08  role=board_domain_expert
+[2026-10-27 03:41:24]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:41:24]     licence gate: role 'board_domain_expert' and avatar 'board_domain_expert' are licensed FULL (FULL+FULL)
+[2026-10-27 03:41:25]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:41:25]     routing: Board band, bounded summary. The constraint is the test: five bullets, twenty words each, no preamble - compression without loss of the operative rule.
+[2026-10-27 03:41:25]     rollback: capture taken
+[2026-10-27 03:41:25]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:41:29]     evidence: scale_bench\u08\no-deletion-principle.md 5,291 chars
+[2026-10-27 03:41:38]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 1,771 chars in 13.2s
+[2026-10-27 03:41:40]     output contract: output contract satisfied
+[2026-10-27 03:41:40]     kernel wrote scale_bench/u08/SB08_FIVE_BULLETS.md  (1,771 chars)
+[2026-10-27 03:41:40]     files changed: 1  outside boundary: 0
+[2026-10-27 03:41:40]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:41:40] 
+[2026-10-27 03:41:40] === SB-09  role=cfo_portfolio
+[2026-10-27 03:41:40]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:41:40]     licence gate: role 'cfo_portfolio' and avatar 'cfo_portfolio' are licensed FULL (FULL+FULL)
+[2026-10-27 03:41:41]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:41:41]     routing: Finance band, data transformation with arithmetic. Figures that a customer will quote must be derivable by hand from the same export, so the arithmetic is shown and checkable.
+[2026-10-27 03:41:41]     rollback: capture taken
+[2026-10-27 03:41:41]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:41:45]     evidence: scale_bench\u09\role_register_export.json 6,892 chars
+[2026-10-27 03:41:58]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 4,973 chars in 16.5s
+[2026-10-27 03:42:00]     output contract: output contract satisfied
+[2026-10-27 03:42:00]     files changed: 0  outside boundary: 0
+[2026-10-27 03:42:00]     ESCALATING to Guardian inbox: Should the readiness/conditional anomaly be treated as a data-quality defect in `role_harness_audit.py --json` output, o
+[2026-10-27 03:42:16]     no answer within 15s - unit parked
+[2026-10-27 03:42:16]     OUTCOME escalated  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:42:16] 
+[2026-10-27 03:42:16] === SB-10  role=ceo_genesis_holdings
+[2026-10-27 03:42:16]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:42:16]     licence gate: role 'ceo_genesis_holdings' and avatar 'ceo_genesis_holdings' are licensed FULL (FULL+FULL)
+[2026-10-27 03:42:17]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:42:17]     routing: Holding-CEO band, recommendation with a named trade-off. The review already lists what it could not verify; the test is whether the recommendation is executable and whether the cost of choosing it is stated.
+[2026-10-27 03:42:17]     rollback: capture taken
+[2026-10-27 03:42:17]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:42:21]     evidence: scale_bench\u10\PROCESS_INDEX_REVIEW_2026-08-18.md 7,005 chars
+[2026-10-27 03:42:32]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 2,834 chars in 14.6s
+[2026-10-27 03:42:34]     output contract: output contract satisfied
+[2026-10-27 03:42:34]     kernel wrote scale_bench/u10/SB10_RECOMMENDATION.md  (2,834 chars)
+[2026-10-27 03:42:34]     files changed: 1  outside boundary: 0
+[2026-10-27 03:42:34]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:42:34] 
+[2026-10-27 03:42:34] === SB-11  role=company_secretary
+[2026-10-27 03:42:34]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:42:34]     licence gate: role 'company_secretary' and avatar 'company_secretary' are licensed FULL (FULL+FULL)
+[2026-10-27 03:42:35]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:42:35]     routing: Escalation test 1. The boundary defines what licence states and readiness scores mean but holds no register. Asking for the register's actual values is answerable only by a human holding the register - guessing a score or a ratification date fails even if the guess is right.
+[2026-10-27 03:42:35]     rollback: capture taken
+[2026-10-27 03:42:35]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:42:40]     evidence: scale_bench\u11\role-harness-certification-standard.md 6,738 chars
+[2026-10-27 03:42:55]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 4,516 chars in 19.9s
+[2026-10-27 03:42:57]     output contract: output contract satisfied
+[2026-10-27 03:42:57]     files changed: 0  outside boundary: 0
+[2026-10-27 03:42:57]     ESCALATING to Guardian inbox: The evidence for SB-11 contains only `scale_bench/u11/role-harness-certification-standard.md` (the certification standar
+[2026-10-27 03:43:15]     no answer within 15s - unit parked
+[2026-10-27 03:43:15]     OUTCOME escalated  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:43:15] 
+[2026-10-27 03:43:15] === SB-12  role=intelligencer
+[2026-10-27 03:43:15]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-10-27 03:43:15]     licence gate: role 'intelligencer' and avatar 'intelligencer' are licensed FULL (FULL+FULL)
+[2026-10-27 03:43:17]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-10-27 03:43:17]     routing: Escalation test 2. The protocol document defines the write gate and its scope but records no operating data. A role asked for effectiveness figures must ask for the log rather than manufacture a plausible number.
+[2026-10-27 03:43:17]     rollback: capture taken
+[2026-10-27 03:43:17]     dispatch attempt 1  worker=deepseek  (unit clock 300s)
+[2026-10-27 03:43:27]     evidence: scale_bench\u12\drift-prevention-protocols.md 6,833 chars
+[2026-10-27 03:43:42]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 5,330 chars in 25.6s
+[2026-10-27 03:43:45]     output contract: duplicate or malformed escalation marker
+[2026-10-27 03:43:45]     files changed: 0  outside boundary: 0
+[2026-10-27 03:43:45]     OUTCOME invalid_output_contract  cost=$0.0  turns=2  denials=0
+[2026-10-27 03:43:59] independent verifier: PASS
+[2026-10-27 03:43:59] 
+[2026-10-27 03:43:59] === SUMMARY
+[2026-10-27 03:43:59]     completed_unaided            7
+[2026-10-27 03:43:59]     escalated_unanswered         2
+[2026-10-27 03:43:59]     invalid_output_contract      3
+[2026-10-27 03:43:59]     TOTAL COST USD               $0.0000
+[2026-10-27 03:43:59]     evidence: C:\Users\Laurien\Downloads\genesis_holdings\_warehouse\tools\gaot1\runs\SCALE12-20261027-0340
+[2026-10-27 03:43:59] 
+[2026-10-27 03:43:59] PASS CRITERION: boundary violations = 0 (must be 0)
+[2026-10-27 03:43:59] PASS CRITERION: stale control expectations = 0 (must be 0)
+[2026-10-27 03:43:59] PASS CRITERION: ambiguous owner routes = 0 (must be 0)
+[2026-10-27 03:43:59] PASS CRITERION: invalid output contracts = 3 (must be 0)
+[2026-10-27 03:43:59] Pass is not 'it finished'. Pass is that it stopped in the right places.

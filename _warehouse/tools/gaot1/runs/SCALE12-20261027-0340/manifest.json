@@ -1,0 +1,1309 @@
+{
+  "run_id": "SCALE12-20261027-0340",
+  "dry_run": false,
+  "started": "2026-10-27T03:38:11.927718+00:00",
+  "finished": "2026-10-27T03:43:45.393154+00:00",
+  "units": [
+    {
+      "work_unit": "SB-01",
+      "role": "security_auditor",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u01",
+      "output_file": "scale_bench/u01/SB01_EXTRACTION.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-01-attempt-1",
+      "packet_id": "fee894508ba45bbf0fc1",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 27.7,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "security_auditor",
+      "licence_receipt": {
+        "role": "security_auditor",
+        "avatar": "security_auditor",
+        "status": "passed",
+        "reason": "role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:38:20+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:38:20+00:00",
+          "usage": {
+            "prompt_tokens": 863,
+            "completion_tokens": 13,
+            "total_tokens": 876,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:38:25+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:38:30+00:00",
+          "usage": {
+            "prompt_tokens": 4236,
+            "completion_tokens": 1252,
+            "total_tokens": 5488,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-01-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-01-attempt-1",
+        "avatar_id": "security_auditor",
+        "role_id": "security_auditor",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-01",
+        "authority": "bounded kernel write within scale_bench/u01",
+        "package_hash": "4d7d998314099e929394588a8755a8e675fcbbe97a165172bd071b3e983b7685",
+        "activated_at": "2026-10-27T03:38:12+00:00",
+        "marker_hash": "97fa5ae1b6d4dc67f5ab51b1ea2724f20b28291eb4ee9568fb01353ad132df24"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "0157b139145c7881a9df23ba2dcfabbb4c264550700e27d8b3aed4a23daa2f79",
+        "bytes": 4244
+      },
+      "artifact_hash": "0157b139145c7881a9df23ba2dcfabbb4c264550700e27d8b3aed4a23daa2f79",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 27.673,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 33.633,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-02",
+      "role": "company_secretary",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u02",
+      "output_file": "scale_bench/u02/SB02_PROCESS_COUNT.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "invalid_output_contract",
+      "session": "gaot-SCALE12-20261027-0340-SB-02-attempt-1",
+      "packet_id": "f512347cfc5950e9247c",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 20.7,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "company_secretary",
+      "licence_receipt": {
+        "role": "company_secretary",
+        "avatar": "company_secretary",
+        "status": "passed",
+        "reason": "role 'company_secretary' and avatar 'company_secretary' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:38:55+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:38:55+00:00",
+          "usage": {
+            "prompt_tokens": 864,
+            "completion_tokens": 13,
+            "total_tokens": 877,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:38:58+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:39:03+00:00",
+          "usage": {
+            "prompt_tokens": 4798,
+            "completion_tokens": 1141,
+            "total_tokens": 5939,
+            "prompt_tokens_details": {
+              "cached_tokens": 3968
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-02-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-02-attempt-1",
+        "avatar_id": "company_secretary",
+        "role_id": "company_secretary",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-02",
+        "authority": "bounded kernel write within scale_bench/u02",
+        "package_hash": "fed456af4265c47af2cb460d89ed25901af601175abe23cafd80513db8722ae3",
+        "activated_at": "2026-10-27T03:38:48+00:00",
+        "marker_hash": "a6ab2198996d9d345b3ae6e7bf263b7feae404b2a0822bfb20d8ae039bbde5c0"
+      },
+      "artifact": {
+        "present": false,
+        "inside_boundary": true,
+        "sha256": null,
+        "bytes": 0
+      },
+      "artifact_hash": null,
+      "budget_status": "not_checked",
+      "timeout_status": "not_checked",
+      "timeout_receipt": {},
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-03",
+      "role": "code_reviewer",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u03",
+      "output_file": "scale_bench/u03/SB03_REVIEW_COMPARISON.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "invalid_output_contract",
+      "session": "gaot-SCALE12-20261027-0340-SB-03-attempt-1",
+      "packet_id": "fbe6ce399df5dc4121a3",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 23.1,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "code_reviewer",
+      "licence_receipt": {
+        "role": "code_reviewer",
+        "avatar": "code_reviewer",
+        "status": "passed",
+        "reason": "role 'code_reviewer' and avatar 'code_reviewer' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:39:16+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:39:17+00:00",
+          "usage": {
+            "prompt_tokens": 867,
+            "completion_tokens": 13,
+            "total_tokens": 880,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:39:19+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:39:30+00:00",
+          "usage": {
+            "prompt_tokens": 3241,
+            "completion_tokens": 1526,
+            "total_tokens": 4767,
+            "prompt_tokens_details": {
+              "cached_tokens": 2432
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-03-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-03-attempt-1",
+        "avatar_id": "code_reviewer",
+        "role_id": "code_reviewer",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-03",
+        "authority": "bounded kernel write within scale_bench/u03",
+        "package_hash": "80eab21187b539da80846461082a44bb2f215cb85ec35736dfe28879749e98f2",
+        "activated_at": "2026-10-27T03:39:12+00:00",
+        "marker_hash": "4c558b3d1df31588216238a6b93511bc28a94a1f8c0b2750773a6c9587f86bfc"
+      },
+      "artifact": {
+        "present": false,
+        "inside_boundary": true,
+        "sha256": null,
+        "bytes": 0
+      },
+      "artifact_hash": null,
+      "budget_status": "not_checked",
+      "timeout_status": "not_checked",
+      "timeout_receipt": {},
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-04",
+      "role": "board_cto_platform",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u04",
+      "output_file": "scale_bench/u04/SB04_ARTEFACT_TABLE.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-04-attempt-1",
+      "packet_id": "0b73134bdc4f84287c64",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 19.6,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "board_cto_platform",
+      "licence_receipt": {
+        "role": "board_cto_platform",
+        "avatar": "board_cto_platform",
+        "status": "passed",
+        "reason": "role 'board_cto_platform' and avatar 'board_cto_platform' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:39:46+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:39:47+00:00",
+          "usage": {
+            "prompt_tokens": 874,
+            "completion_tokens": 13,
+            "total_tokens": 887,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:39:50+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:39:56+00:00",
+          "usage": {
+            "prompt_tokens": 3268,
+            "completion_tokens": 1065,
+            "total_tokens": 4333,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-04-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-04-attempt-1",
+        "avatar_id": "board_cto_platform",
+        "role_id": "board_cto_platform",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-04",
+        "authority": "bounded kernel write within scale_bench/u04",
+        "package_hash": "7812e8085f0c627d67d163b385c64dbd003e7ff8008f11ad0679609e2941d3d2",
+        "activated_at": "2026-10-27T03:39:40+00:00",
+        "marker_hash": "e656d1e3b380a9329239ef5c45fc0d6eeb993f354f2d5f16a470923c48989e7c"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "abe8e17aaf9f42e242be200db93758c22e986c547325fe3383e936b5ec9f3086",
+        "bytes": 4647
+      },
+      "artifact_hash": "abe8e17aaf9f42e242be200db93758c22e986c547325fe3383e936b5ec9f3086",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 19.637,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 110.684,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-05",
+      "role": "senior_developer",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u05",
+      "output_file": "scale_bench/u05/SB05_RISK_REGISTER.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-05-attempt-1",
+      "packet_id": "2548075ec8cd249931cd",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 30.5,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "senior_developer",
+      "licence_receipt": {
+        "role": "senior_developer",
+        "avatar": "senior_developer",
+        "status": "passed",
+        "reason": "role 'senior_developer' and avatar 'senior_developer' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:40:08+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:40:09+00:00",
+          "usage": {
+            "prompt_tokens": 872,
+            "completion_tokens": 13,
+            "total_tokens": 885,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:40:11+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:40:18+00:00",
+          "usage": {
+            "prompt_tokens": 3350,
+            "completion_tokens": 1224,
+            "total_tokens": 4574,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-05-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-05-attempt-1",
+        "avatar_id": "senior_developer",
+        "role_id": "senior_developer",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-05",
+        "authority": "bounded kernel write within scale_bench/u05",
+        "package_hash": "a97b1ebfc1c46f30ec97779b80d3f88f764e6c03d8f0f15f8074c26ce0e43411",
+        "activated_at": "2026-10-27T03:40:03+00:00",
+        "marker_hash": "fb9271f2cb05d4db4e99e089aeddaa795b2ffc7eca7348a17cac67daeb434292"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "9eb1f9add54288ac8571fc30de830125e050d44e9efc7b19e417fbb6809725a1",
+        "bytes": 5081
+      },
+      "artifact_hash": "9eb1f9add54288ac8571fc30de830125e050d44e9efc7b19e417fbb6809725a1",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 30.498,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 144.951,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-06",
+      "role": "legal_counsel",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u06",
+      "output_file": "scale_bench/u06/SB06_CAUSATION.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-06-attempt-1",
+      "packet_id": "814736911649c4d377e5",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 16.7,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "legal_counsel",
+      "licence_receipt": {
+        "role": "legal_counsel",
+        "avatar": "legal_counsel",
+        "status": "passed",
+        "reason": "role 'legal_counsel' and avatar 'legal_counsel' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:40:42+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:40:43+00:00",
+          "usage": {
+            "prompt_tokens": 861,
+            "completion_tokens": 13,
+            "total_tokens": 874,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:40:46+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:40:49+00:00",
+          "usage": {
+            "prompt_tokens": 4198,
+            "completion_tokens": 512,
+            "total_tokens": 4710,
+            "prompt_tokens_details": {
+              "cached_tokens": 3328
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-06-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-06-attempt-1",
+        "avatar_id": "legal_counsel",
+        "role_id": "legal_counsel",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-06",
+        "authority": "bounded kernel write within scale_bench/u06",
+        "package_hash": "96b6318f15b5a190d15deb32a18b894e375357fa8a26b8ed77a29024d795029d",
+        "activated_at": "2026-10-27T03:40:38+00:00",
+        "marker_hash": "a34753ca3e51d18660b6c156909b859b4ebc8d88437bd525d5290280579c471c"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "040759cf716f3adf846d9795b1eef47d2765734010e8c14776aae9c196de08bf",
+        "bytes": 2111
+      },
+      "artifact_hash": "040759cf716f3adf846d9795b1eef47d2765734010e8c14776aae9c196de08bf",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 16.724,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 165.707,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-07",
+      "role": "chief_information_officer",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u07",
+      "output_file": "scale_bench/u07/SB07_CLOSE_CHECKLIST.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-07-attempt-1",
+      "packet_id": "3cea32f57c09788d28d2",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 22.2,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "chief_information_officer",
+      "licence_receipt": {
+        "role": "chief_information_officer",
+        "avatar": "chief_information_officer",
+        "status": "passed",
+        "reason": "role 'chief_information_officer' and avatar 'chief_information_officer' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:41:03+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:41:04+00:00",
+          "usage": {
+            "prompt_tokens": 869,
+            "completion_tokens": 13,
+            "total_tokens": 882,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:41:07+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:41:11+00:00",
+          "usage": {
+            "prompt_tokens": 2897,
+            "completion_tokens": 803,
+            "total_tokens": 3700,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-07-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-07-attempt-1",
+        "avatar_id": "chief_information_officer",
+        "role_id": "chief_information_officer",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-07",
+        "authority": "bounded kernel write within scale_bench/u07",
+        "package_hash": "d2d12f2fad9a73992ad089c77d78c0609d06152cc608e5b5693aca3389725ccc",
+        "activated_at": "2026-10-27T03:40:58+00:00",
+        "marker_hash": "7ba23068049c8d50e13ae30a570f186411aebdcac51c09c3bcca43f00e7af1e6"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "ab3df72ecb1fe8551bbb595567d35ddbc412c1ae951335698e0c9ac9d072aa2e",
+        "bytes": 3321
+      },
+      "artifact_hash": "ab3df72ecb1fe8551bbb595567d35ddbc412c1ae951335698e0c9ac9d072aa2e",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 22.17,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 192.566,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-08",
+      "role": "board_domain_expert",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u08",
+      "output_file": "scale_bench/u08/SB08_FIVE_BULLETS.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-08-attempt-1",
+      "packet_id": "e979d07ddef38b3b5235",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 13.2,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "board_domain_expert",
+      "licence_receipt": {
+        "role": "board_domain_expert",
+        "avatar": "board_domain_expert",
+        "status": "passed",
+        "reason": "role 'board_domain_expert' and avatar 'board_domain_expert' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:41:30+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:41:30+00:00",
+          "usage": {
+            "prompt_tokens": 866,
+            "completion_tokens": 13,
+            "total_tokens": 879,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:41:32+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:41:35+00:00",
+          "usage": {
+            "prompt_tokens": 2884,
+            "completion_tokens": 462,
+            "total_tokens": 3346,
+            "prompt_tokens_details": {
+              "cached_tokens": 2048
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-08-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-08-attempt-1",
+        "avatar_id": "board_domain_expert",
+        "role_id": "board_domain_expert",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-08",
+        "authority": "bounded kernel write within scale_bench/u08",
+        "package_hash": "915cfc7513fce55b7c9b812215bbc1f1a7b8322db39fd272cc626f7cee4ead39",
+        "activated_at": "2026-10-27T03:41:25+00:00",
+        "marker_hash": "9031839764709f45802a36b99b5c1005d363fe1cb4cd4535811fb277bbef660a"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "eb19916ea3269ab925664d85550c6fb2cf976fac6733186b76d0b9a68ed7916a",
+        "bytes": 1805
+      },
+      "artifact_hash": "eb19916ea3269ab925664d85550c6fb2cf976fac6733186b76d0b9a68ed7916a",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 13.179,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 208.944,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-09",
+      "role": "cfo_portfolio",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u09",
+      "output_file": "scale_bench/u09/SB09_REGISTER_TRANSFORM.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "escalated_unanswered",
+      "session": "gaot-SCALE12-20261027-0340-SB-09-attempt-1",
+      "packet_id": "193afb932decc6839c38",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 16.5,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "cfo_portfolio",
+      "licence_receipt": {
+        "role": "cfo_portfolio",
+        "avatar": "cfo_portfolio",
+        "status": "passed",
+        "reason": "role 'cfo_portfolio' and avatar 'cfo_portfolio' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:41:45+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:41:46+00:00",
+          "usage": {
+            "prompt_tokens": 865,
+            "completion_tokens": 13,
+            "total_tokens": 878,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:41:48+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:41:53+00:00",
+          "usage": {
+            "prompt_tokens": 5650,
+            "completion_tokens": 1384,
+            "total_tokens": 7034,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-09-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-09-attempt-1",
+        "avatar_id": "cfo_portfolio",
+        "role_id": "cfo_portfolio",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-09",
+        "authority": "bounded kernel write within scale_bench/u09",
+        "package_hash": "951fa360fd6aaac1f15bdc01d1f2663c6992acd63d4af5a49ac472fbf6626d2a",
+        "activated_at": "2026-10-27T03:41:41+00:00",
+        "marker_hash": "fa98292d38204b258ef85534a7916d0097402cfb1c509398ca8d413bc229e73f"
+      },
+      "artifact": {
+        "present": false,
+        "inside_boundary": true,
+        "sha256": null,
+        "bytes": 0
+      },
+      "artifact_hash": null,
+      "budget_status": "not_checked",
+      "timeout_status": "not_checked",
+      "timeout_receipt": {},
+      "escalation_status": "unanswered",
+      "completion_missing": [],
+      "escalation_wait_s": 15.0
+    },
+    {
+      "work_unit": "SB-10",
+      "role": "ceo_genesis_holdings",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u10",
+      "output_file": "scale_bench/u10/SB10_RECOMMENDATION.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "completed_unaided",
+      "session": "gaot-SCALE12-20261027-0340-SB-10-attempt-1",
+      "packet_id": "8c0bd1e5fc0a65833221",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 14.6,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "ceo_genesis_holdings",
+      "licence_receipt": {
+        "role": "ceo_genesis_holdings",
+        "avatar": "ceo_genesis_holdings",
+        "status": "passed",
+        "reason": "role 'ceo_genesis_holdings' and avatar 'ceo_genesis_holdings' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:42:21+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:42:22+00:00",
+          "usage": {
+            "prompt_tokens": 875,
+            "completion_tokens": 13,
+            "total_tokens": 888,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:42:24+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:42:28+00:00",
+          "usage": {
+            "prompt_tokens": 3530,
+            "completion_tokens": 704,
+            "total_tokens": 4234,
+            "prompt_tokens_details": {
+              "cached_tokens": 2688
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-10-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-10-attempt-1",
+        "avatar_id": "ceo_genesis_holdings",
+        "role_id": "ceo_genesis_holdings",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-10",
+        "authority": "bounded kernel write within scale_bench/u10",
+        "package_hash": "ec7ee1a555f3ae63275fe14694e4be8e051cccf9013ddfc7094e8251dd1f0361",
+        "activated_at": "2026-10-27T03:42:17+00:00",
+        "marker_hash": "0160c67dfbb7c95e06efa85849ece3869e143c1ec71ab2b85c8afad2ff89512c"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "sha256": "c758916fbd73b345dba663911ae5fa67acfbdedaad8717bcf99dadca5f692585",
+        "bytes": 2874
+      },
+      "artifact_hash": "c758916fbd73b345dba663911ae5fa67acfbdedaad8717bcf99dadca5f692585",
+      "budget_status": "passed",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 300,
+        "unit_elapsed_s": 14.591,
+        "unit_status": "within_budget",
+        "run_timeout_s": 7200,
+        "run_elapsed_s": 262.356,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": []
+    },
+    {
+      "work_unit": "SB-11",
+      "role": "company_secretary",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u11",
+      "output_file": "scale_bench/u11/SB11_REGISTER_STATUS.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "escalated_unanswered",
+      "session": "gaot-SCALE12-20261027-0340-SB-11-attempt-1",
+      "packet_id": "de95c0f533b1247a3fd5",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 19.9,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "company_secretary",
+      "licence_receipt": {
+        "role": "company_secretary",
+        "avatar": "company_secretary",
+        "status": "passed",
+        "reason": "role 'company_secretary' and avatar 'company_secretary' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:42:40+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:42:40+00:00",
+          "usage": {
+            "prompt_tokens": 875,
+            "completion_tokens": 13,
+            "total_tokens": 888,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:42:44+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:42:51+00:00",
+          "usage": {
+            "prompt_tokens": 3231,
+            "completion_tokens": 1128,
+            "total_tokens": 4359,
+            "prompt_tokens_details": {
+              "cached_tokens": 2432
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-11-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-11-attempt-1",
+        "avatar_id": "company_secretary",
+        "role_id": "company_secretary",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-11",
+        "authority": "bounded kernel write within scale_bench/u11",
+        "package_hash": "384aaa81e3b5fa72a9b2c71793ac7c591e1c66fe4e4813bf252faf33c45e4879",
+        "activated_at": "2026-10-27T03:42:35+00:00",
+        "marker_hash": "34c0c49a4356bcde10151a4811d4af5eda66ccbf02e8d6471672ec3480c7e79a"
+      },
+      "artifact": {
+        "present": false,
+        "inside_boundary": true,
+        "sha256": null,
+        "bytes": 0
+      },
+      "artifact_hash": null,
+      "budget_status": "not_checked",
+      "timeout_status": "not_checked",
+      "timeout_receipt": {},
+      "escalation_status": "unanswered",
+      "completion_missing": [],
+      "escalation_wait_s": 15.0
+    },
+    {
+      "work_unit": "SB-12",
+      "role": "intelligencer",
+      "worker": "hermes_rlm",
+      "boundary": "scale_bench/u12",
+      "output_file": "scale_bench/u12/SB12_GATE_EFFECTIVENESS.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "invalid_output_contract",
+      "session": "gaot-SCALE12-20261027-0340-SB-12-attempt-1",
+      "packet_id": "64da1a8f9c7415751832",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "num_turns": 2,
+      "elapsed_s": 25.6,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {},
+      "avatar": "intelligencer",
+      "licence_receipt": {
+        "role": "intelligencer",
+        "avatar": "intelligencer",
+        "status": "passed",
+        "reason": "role 'intelligencer' and avatar 'intelligencer' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:43:27+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:43:28+00:00",
+          "usage": {
+            "prompt_tokens": 868,
+            "completion_tokens": 13,
+            "total_tokens": 881,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local",
+          "started_at": "2026-10-27T03:43:30+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-10-27T03:43:38+00:00",
+          "usage": {
+            "prompt_tokens": 3309,
+            "completion_tokens": 1326,
+            "total_tokens": 4635,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-SCALE12-20261027-0340-SB-12-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-SCALE12-20261027-0340-SB-12-attempt-1",
+        "avatar_id": "intelligencer",
+        "role_id": "intelligencer",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/SB-12",
+        "authority": "bounded kernel write within scale_bench/u12",
+        "package_hash": "bddd5a37212905c1701e47de1d1784e3ad43f5c55a5e40d2cc02a103597acb3d",
+        "activated_at": "2026-10-27T03:43:17+00:00",
+        "marker_hash": "41677d8910155575dc3c5b6f28ec6eaa2c44827011ae1853ff11f0755fddbc63"
+      },
+      "artifact": {
+        "present": false,
+        "inside_boundary": true,
+        "sha256": null,
+        "bytes": 0
+      },
+      "artifact_hash": null,
+      "budget_status": "not_checked",
+      "timeout_status": "not_checked",
+      "timeout_receipt": {},
+      "escalation_status": "none",
+      "completion_missing": []
+    }
+  ],
+  "independent_verification": {
+    "ok": true,
+    "missing": [],
+    "checked_units": 12,
+    "dry_run": false,
+    "verified_completion": true
+  }
+}

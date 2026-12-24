@@ -30,6 +30,7 @@ export type LastKnownProjectionPort = {
 };
 
 type Binding = typeof genesisProjectionBindings.$inferSelect;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function createLastKnownProjectionPort(db: Db): LastKnownProjectionPort {
   return {
@@ -100,10 +101,15 @@ async function listAgents(db: Db, canonicalCompanyId: string): Promise<MyceliumC
     eq(genesisProjectionBindings.localTargetKind, "agent"),
     inArray(genesisProjectionBindings.projectionKind, ["agent", "worker"]),
   ));
-  if (!bindings.length) return [];
+  // Local target ids are uuid columns in the donor store. A binding row whose
+  // local id is not a uuid (e.g. a legacy alias) cannot address a donor row;
+  // skipping it avoids a failed uuid cast that turned the A1 outage fallback
+  // into a 500.
+  const uuidBindings = bindings.filter((item) => UUID_RE.test(item.localTargetId));
+  if (!uuidBindings.length) return [];
   const rows = await db.select().from(agents).where(and(
     eq(agents.companyId, company.companyId),
-    inArray(agents.id, bindings.map((item) => item.localTargetId)),
+    inArray(agents.id, uuidBindings.map((item) => item.localTargetId)),
   ));
   const byId = new Map(rows.map((row) => [row.id, row]));
   return bindings.flatMap((binding) => {
@@ -131,13 +137,14 @@ async function listBoundRows(
     inArray(genesisProjectionBindings.localTargetKind, targetKinds),
     inArray(genesisProjectionBindings.projectionKind, projectionKinds),
   ));
-  if (!bindings.length) return [];
+  const uuidBindings = bindings.filter((item) => UUID_RE.test(item.localTargetId));
+  if (!uuidBindings.length) return [];
   const rows = await db.select().from(table).where(and(
     eq(table.companyId, company.companyId),
-    inArray(table.id, bindings.map((item) => item.localTargetId)),
+    inArray(table.id, uuidBindings.map((item) => item.localTargetId)),
   ));
   const byId = new Map((rows as Array<{ id: string }>).map((row) => [row.id, row]));
-  return bindings.flatMap((binding) => {
+  return uuidBindings.flatMap((binding) => {
     const row = byId.get(binding.localTargetId);
     return row ? [map(row, binding)] : [];
   });

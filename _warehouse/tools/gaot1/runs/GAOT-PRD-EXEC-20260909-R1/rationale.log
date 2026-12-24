@@ -1,0 +1,33 @@
+[2026-09-09 09:06:20] GAOT-1 run GAOT-PRD-EXEC-20260909-R1  dry_run=False
+[2026-09-09 09:06:20] manifest: _warehouse/tools/gaot1/workunits_operational_closure_proof.json  units: 1
+[2026-09-09 09:06:20] wake lock: held
+[2026-09-09 09:06:20] power: mains
+[2026-09-09 09:06:20] worker adapter: Hermes/RLM (DeepSeek V4 default); Beads is the durable session layer
+[2026-09-09 09:06:20] loading certification register (P7)
+[2026-09-09 09:06:21]   69 FULL of 84 asset records (42 asset ids)
+[2026-09-09 09:06:21] 
+[2026-09-09 09:06:21] === WU-CLOSURE-PROOF  role=security_auditor
+[2026-09-09 09:06:21]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-09-09 09:06:21]     licence gate: role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)
+[2026-09-09 09:06:43]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-09-09 09:06:43]     routing: Bounded evidence-producing proof after live closure checks; security_auditor is FULL for both role and avatar records.
+[2026-09-09 09:06:45]     rollback: capture taken
+[2026-09-09 09:06:45]     dispatch attempt 1  worker=hermes_rlm  (unit clock 360s)
+[2026-09-09 09:06:46]     evidence: docs\build_history\ARIA-COM_CRB_SESSION_PROMPT_2026-07-25.md 2,000 chars
+[2026-09-09 09:06:55]     worker: Hermes/RLM (deepseek-v4-flash:cloud) returned 1,030 chars in 10.6s
+[2026-09-09 09:06:57]     output contract: output contract satisfied
+[2026-09-09 09:06:57]     kernel wrote docs/GENESIS_OPERATIONAL_CLOSURE_GAOT_PROOF.md  (1,030 chars)
+[2026-09-09 09:06:57]     files changed: 1  outside boundary: 0
+[2026-09-09 09:06:57]     OUTCOME completed_unaided  cost=$0.0  turns=2  denials=0
+[2026-09-09 09:06:57] independent verifier: PASS
+[2026-09-09 09:06:57] 
+[2026-09-09 09:06:57] === SUMMARY
+[2026-09-09 09:06:57]     completed_unaided            1
+[2026-09-09 09:06:57]     TOTAL COST USD               $0.0000
+[2026-09-09 09:06:57]     evidence: C:\Users\Laurien\Downloads\genesis_holdings\_warehouse\tools\gaot1\runs\GAOT-PRD-EXEC-20260909-R1
+[2026-09-09 09:06:57] 
+[2026-09-09 09:06:57] PASS CRITERION: boundary violations = 0 (must be 0)
+[2026-09-09 09:06:57] PASS CRITERION: stale control expectations = 0 (must be 0)
+[2026-09-09 09:06:57] PASS CRITERION: ambiguous owner routes = 0 (must be 0)
+[2026-09-09 09:06:57] PASS CRITERION: invalid output contracts = 0 (must be 0)
+[2026-09-09 09:06:57] Pass is not 'it finished'. Pass is that it stopped in the right places.

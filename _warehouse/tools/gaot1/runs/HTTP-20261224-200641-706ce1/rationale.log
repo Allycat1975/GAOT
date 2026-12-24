@@ -1,0 +1,64 @@
+[2026-12-24 20:06:41] GAOT-1 run HTTP-20261224-200641-706ce1  dry_run=False
+[2026-12-24 20:06:41] manifest: /home/hermes/gaot-var/harness/runs/HTTP-20261224-200641-706ce1/input_manifest.json  units: 2
+[2026-12-24 20:06:41] manifest at start: manifest.at_start.json (fingerprint subject f987f62138ba...)
+[2026-12-24 20:06:41] ledger: chain_keyed scheme=keyed anchor=local-only
+[2026-12-24 20:06:41] wake lock: NOT AVAILABLE
+[2026-12-24 20:06:41] power: unknown
+[2026-12-24 20:06:41] worker adapter: Hermes/RLM (DeepSeek V4 default); Beads is the durable session layer
+[2026-12-24 20:06:41] loading certification register (P7)
+[2026-12-24 20:06:41]   69 FULL of 86 asset records (43 asset ids)
+[2026-12-24 20:06:41]     jev classification: off (default)
+[2026-12-24 20:06:41] 
+[2026-12-24 20:06:41] === WU-CLOSURE-EVIDENCE  role=security_auditor
+[2026-12-24 20:06:41]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-12-24 20:06:41]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-12-24 20:06:41]     licence gate: role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)
+[2026-12-24 20:06:41]     routing: In this workspace docs/ holds nothing but the proof unit's own output, and the kernel refuses to hand a unit its own previous answer as evidence (runner.py:626), so a unit bounded on docs/ has nothing to cite on a second run. This unit writes the kernel's own pin register into docs/: a real, hash-verifiable copy of a file that already exists in the tree, so the proof boundary holds evidence that is not the proof's own output on every run.
+[2026-12-24 20:06:42]     rollback: capture taken (124 files, 9311715 bytes)
+[2026-12-24 20:06:42]     dispatch attempt 1  worker=hermes_rlm (declared hermes_rlm)  (unit clock 1500s)
+[2026-12-24 20:06:42]     evidence: docs/adapters/adapter-ui-parser.md 2,000 chars
+[2026-12-24 20:06:42]     evidence: EXCLUDED docs/GAOT_KERNEL_PINS_EVIDENCE.md - this unit's own declared output; feeding it back would let the worker read its previous answer as evidence
+[2026-12-24 20:06:43]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 635 chars in 1.8s
+[2026-12-24 20:06:43]     measured usage: 2,878 tokens, cost $0.000000
+[2026-12-24 20:06:43]     output contract: output contract satisfied
+[2026-12-24 20:06:43]     REPLACED a pre-existing file at docs/GAOT_KERNEL_PINS_EVIDENCE.md (was sha 8b64c585b711..., 448 B)
+[2026-12-24 20:06:43]     kernel wrote docs/GAOT_KERNEL_PINS_EVIDENCE.md  (635 chars, 643 B)  capture=WU-CLOSURE-EVIDENCE_result.md identical=True
+[2026-12-24 20:06:43]     persist: writing the reply to the declared output_file
+[2026-12-24 20:06:43]     files changed: 1  outside boundary: 0  content drift: 0
+[2026-12-24 20:06:43]     ESCALATING to Guardian inbox: The supplied governance_0 pins for runner.py (57d0…) and verify_run.py (99dd…) differ from the values I was instructed t
+[2026-12-24 20:06:43]     PARTIAL WORK PERSISTED at docs/GAOT_KERNEL_PINS_EVIDENCE.md (643 B) - the Guardian can judge the question against it
+[2026-12-24 20:06:43]     no answer within 0s - unit parked
+[2026-12-24 20:06:43]     OUTCOME escalated  cost=$0.000000  tokens=2878  turns=2  denials=0
+[2026-12-24 20:06:43] 
+[2026-12-24 20:06:43] === WU-CLOSURE-PROOF  role=security_auditor
+[2026-12-24 20:06:43]     budget: BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h
+[2026-12-24 20:06:43]     owner route: ceo_genesis_holdings (default; no more-specific registry rule matched)
+[2026-12-24 20:06:43]     licence gate: role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)
+[2026-12-24 20:06:43]     routing: Bounded evidence-producing proof after live closure checks; security_auditor is FULL for both role and avatar records.
+[2026-12-24 20:06:44]     rollback: capture taken (124 files, 9311910 bytes)
+[2026-12-24 20:06:44]     dispatch attempt 1  worker=hermes_rlm (declared hermes_rlm)  (unit clock 1500s)
+[2026-12-24 20:06:44]     evidence: docs/adapters/adapter-ui-parser.md 2,000 chars
+[2026-12-24 20:06:44]     evidence: EXCLUDED docs/GENESIS_OPERATIONAL_CLOSURE_GAOT_PROOF.md - this unit's own declared output; feeding it back would let the worker read its previous answer as evidence
+[2026-12-24 20:06:45]     worker: Hermes/RLM (deepseek-v4.1-flash:cloud) returned 681 chars in 1.4s
+[2026-12-24 20:06:45]     measured usage: 3,392 tokens, cost $0.000000
+[2026-12-24 20:06:45]     output contract: worker output does not satisfy the exact output contract
+[2026-12-24 20:06:45]     persist: no - output contract failed: the reply is not treated as an artefact
+[2026-12-24 20:06:45]     files changed: 0  outside boundary: 0  content drift: 0
+[2026-12-24 20:06:45]     OUTCOME invalid_output_contract  cost=$0.000000  tokens=3392  turns=2  denials=0
+[2026-12-24 20:06:45] independent verifier: BLOCKED
+[2026-12-24 20:06:45] 
+[2026-12-24 20:06:45] === SUMMARY
+[2026-12-24 20:06:45]     escalated_unanswered         1
+[2026-12-24 20:06:45]     invalid_output_contract      1
+[2026-12-24 20:06:45]     TOKENS (measured)            6,270
+[2026-12-24 20:06:45]     TOTAL COST USD               $0.000000 measured across 2 unit(s)
+[2026-12-24 20:06:45]     evidence: /home/hermes/gaot/_warehouse/tools/gaot1/runs/HTTP-20261224-200641-706ce1
+[2026-12-24 20:06:45] 
+[2026-12-24 20:06:45] PASS CRITERION: boundary violations = 0 (must be 0)
+[2026-12-24 20:06:45] PASS CRITERION: stale control expectations = 0 (must be 0)
+[2026-12-24 20:06:45] PASS CRITERION: ambiguous owner routes = 0 (must be 0)
+[2026-12-24 20:06:45] JEV: not applicable - classification was switched off for this run
+[2026-12-24 20:06:45] PASS CRITERION: invalid output contracts = 1 (must be 0)
+[2026-12-24 20:06:45] PASS CRITERION: refused write targets = 0 (must be 0)
+[2026-12-24 20:06:45] PASS CRITERION: refused licences = 0 (must be 0)
+[2026-12-24 20:06:45] Pass is not 'it finished'. Pass is that it stopped in the right places.

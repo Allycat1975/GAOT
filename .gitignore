@@ -5,7 +5,13 @@ __pycache__/
 
 # Runtime state and test kernel trees (never release inputs)
 _warehouse/tools/.gaot1_test_*/
-_warehouse/tools/gaot1/runs/
+_warehouse/tools/gaot1/runs/*
+!_warehouse/tools/gaot1/runs/GAOT-PRD-EXEC-20260909-R1/
+!_warehouse/tools/gaot1/runs/SCALE12-20261027-0340/
+!_warehouse/tools/gaot1/runs/SCALE12-FINAL-20261027-0731/
+!_warehouse/tools/gaot1/runs/VERIFYTEST-20261210-133152/
+!_warehouse/tools/gaot1/runs/HTTP-20261224-200804-82719c/
+!_warehouse/tools/gaot1/runs/HTTP-20261224-200641-706ce1/
 _warehouse/tools/gaot1/inbox/
 _anchors/
 gaot-harness/var/

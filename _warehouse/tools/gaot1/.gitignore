@@ -10,7 +10,15 @@
 # Evidence is preserved in place and referenced by path. Only source lives here.
 
 # Runtime evidence
-runs/
+runs/*
+# Named release evidence runs tracked for contract/regression tests and the
+# acceptance record (their prompts/raw replies were scanned for secrets).
+!runs/GAOT-PRD-EXEC-20260909-R1/
+!runs/SCALE12-20261027-0340/
+!runs/SCALE12-FINAL-20261027-0731/
+!runs/VERIFYTEST-20261210-133152/
+!runs/HTTP-20261224-200804-82719c/
+!runs/HTTP-20261224-200641-706ce1/
 inbox/open/
 inbox/answered/
 

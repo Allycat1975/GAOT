@@ -1,0 +1,384 @@
+{
+  "run_id": "HTTP-20261224-200641-706ce1",
+  "dry_run": false,
+  "jev_enabled": false,
+  "started": "2026-12-24T20:06:41.904144+00:00",
+  "finished": "2026-12-24T20:06:45.558373+00:00",
+  "units": [
+    {
+      "work_unit": "WU-CLOSURE-EVIDENCE",
+      "role": "security_auditor",
+      "worker": "hermes_rlm",
+      "worker_declared": "hermes_rlm",
+      "boundary": "docs",
+      "output_file": "docs/GAOT_KERNEL_PINS_EVIDENCE.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "escalated_unanswered",
+      "session": "gaot-HTTP-20261224-200641-706ce1-WU-CLOSURE-EVIDENCE-attempt-1",
+      "packet_id": "361810a4562afcf55f23",
+      "selected_rlm_variables": [
+        "governance_0"
+      ],
+      "cost_usd": 0.0,
+      "cost_measured": true,
+      "cost_reason": "",
+      "num_turns": 2,
+      "elapsed_s": 1.8,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {
+        "prompt_tokens": 2597,
+        "completion_tokens": 281,
+        "total_tokens": 2878,
+        "cached_tokens": 768,
+        "calls": 2,
+        "models": [
+          "deepseek-v4.1-flash:cloud"
+        ]
+      },
+      "usage_measured": true,
+      "tokens_total": 2878,
+      "avatar": "security_auditor",
+      "licence_receipt": {
+        "role": "security_auditor",
+        "avatar": "security_auditor",
+        "status": "passed",
+        "reason": "role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local_proxy",
+          "transport": "local",
+          "remote_host": "https://ollama.com",
+          "remote_model": "deepseek-v4.1-flash",
+          "mode_source": "ollama /api/tags remote_host",
+          "started_at": "2026-12-24T20:06:42+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-12-24T20:06:42+00:00",
+          "usage": {
+            "prompt_tokens": 853,
+            "completion_tokens": 14,
+            "total_tokens": 867,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local_proxy",
+          "transport": "local",
+          "remote_host": "https://ollama.com",
+          "remote_model": "deepseek-v4.1-flash",
+          "mode_source": "ollama /api/tags remote_host",
+          "started_at": "2026-12-24T20:06:42+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-12-24T20:06:43+00:00",
+          "usage": {
+            "prompt_tokens": 1744,
+            "completion_tokens": 267,
+            "total_tokens": 2011,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-HTTP-20261224-200641-706ce1-WU-CLOSURE-EVIDENCE-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-HTTP-20261224-200641-706ce1-WU-CLOSURE-EVIDENCE-attempt-1",
+        "avatar_id": "security_auditor",
+        "role_id": "security_auditor",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/WU-CLOSURE-EVIDENCE",
+        "authority": "bounded kernel write within docs",
+        "package_hash": "a790bd37cd838b6a812d70a06df3c57e25d981f92661e5bf7dda293681cdb623",
+        "activated_at": "2026-12-24T20:06:42+00:00",
+        "marker_hash": "31c14e1df01488fe580b9813e2e333d3ac8dcfe19b2c644a57d2e7edd8753799"
+      },
+      "artifact": {
+        "present": true,
+        "inside_boundary": true,
+        "path": "docs/GAOT_KERNEL_PINS_EVIDENCE.md",
+        "sha256": "9b583bca2cdbc8a48c98ff626f86c41e514dfff64ba1d27d9a3fae8a91026214",
+        "bytes": 643,
+        "chars": 635,
+        "written_at": "2026-12-24T20:06:43.860034+00:00",
+        "mtime": "2026-12-24T20:06:43.858956+00:00",
+        "source": "write_call",
+        "capture": {
+          "path": "WU-CLOSURE-EVIDENCE_result.md",
+          "sha256": "9b583bca2cdbc8a48c98ff626f86c41e514dfff64ba1d27d9a3fae8a91026214",
+          "bytes": 643,
+          "identical": true
+        },
+        "pre_existing": true,
+        "pre_sha256": "8b64c585b7115b4c58a0e85a75c197f2596c582da4bcf2842e2fa526f5155cea",
+        "pre_bytes": 448,
+        "pre_mtime": "2026-12-10T11:31:54.489987+00:00",
+        "hash_changed": true,
+        "replaced": true,
+        "stale_adopted": false
+      },
+      "artifact_hash": "9b583bca2cdbc8a48c98ff626f86c41e514dfff64ba1d27d9a3fae8a91026214",
+      "artifact_capture": {
+        "path": "WU-CLOSURE-EVIDENCE_result.md",
+        "sha256": "9b583bca2cdbc8a48c98ff626f86c41e514dfff64ba1d27d9a3fae8a91026214",
+        "bytes": 643,
+        "identical": true
+      },
+      "raw_reply_path": "WU-CLOSURE-EVIDENCE_raw_reply.md",
+      "raw_reply_sha256": "9b583bca2cdbc8a48c98ff626f86c41e514dfff64ba1d27d9a3fae8a91026214",
+      "raw_reply_bytes": 643,
+      "artifact_written": true,
+      "budget_status": "passed",
+      "budget_receipt": {
+        "status": "passed",
+        "permitted": true,
+        "observation": "BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h",
+        "exit_code": 0,
+        "window_hours": 5,
+        "checked_at": "2026-12-24T20:06:43.920430+00:00"
+      },
+      "budget_phase": "post_dispatch",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 1500,
+        "unit_elapsed_s": 2.016,
+        "unit_status": "within_budget",
+        "run_timeout_s": 36000,
+        "run_elapsed_s": 2.016,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "unanswered",
+      "completion_missing": [],
+      "contract_ok": true,
+      "contract_problems": [],
+      "declared_shape": "sections",
+      "artifact_source": "write_call",
+      "jev": {},
+      "classification": "escalated",
+      "markers": [
+        {
+          "kind": "ESCALATE",
+          "text": "The supplied governance_0 pins for runner.py (57d0\u2026) and verify_run.py (99dd\u2026) differ from the values I was instructed to copy (0a5d\u2026 and 1503\u2026). Which set is authoritative?"
+        }
+      ],
+      "quoted_examples": [],
+      "output_file_written": true,
+      "escalation_wait_s": 0.0,
+      "escalation_question": "The supplied governance_0 pins for runner.py (57d0\u2026) and verify_run.py (99dd\u2026) differ from the values I was instructed to copy (0a5d\u2026 and 1503\u2026). Which set is authoritative?",
+      "escalation_artifact": {
+        "persisted": true,
+        "path": "docs/GAOT_KERNEL_PINS_EVIDENCE.md",
+        "bytes": 643,
+        "sha256": "9b583bca2cdbc8a48c98ff626f86c41e514dfff64ba1d27d9a3fae8a91026214"
+      }
+    },
+    {
+      "work_unit": "WU-CLOSURE-PROOF",
+      "role": "security_auditor",
+      "worker": "hermes_rlm",
+      "worker_declared": "hermes_rlm",
+      "boundary": "docs",
+      "output_file": "docs/GENESIS_OPERATIONAL_CLOSURE_GAOT_PROOF.md",
+      "route_owner": "ceo_genesis_holdings",
+      "route_rule": "default",
+      "outcome": "invalid_output_contract",
+      "session": "gaot-HTTP-20261224-200641-706ce1-WU-CLOSURE-PROOF-attempt-1",
+      "packet_id": "1bc2c4ae317966253b8b",
+      "selected_rlm_variables": [
+        "boundary_evidence"
+      ],
+      "cost_usd": 0.0,
+      "cost_measured": true,
+      "cost_reason": "",
+      "num_turns": 2,
+      "elapsed_s": 1.4,
+      "permission_denials": 0,
+      "boundary_violations": 0,
+      "usage": {
+        "prompt_tokens": 3216,
+        "completion_tokens": 176,
+        "total_tokens": 3392,
+        "cached_tokens": 768,
+        "calls": 2,
+        "models": [
+          "deepseek-v4.1-flash:cloud"
+        ]
+      },
+      "usage_measured": true,
+      "tokens_total": 3392,
+      "avatar": "security_auditor",
+      "licence_receipt": {
+        "role": "security_auditor",
+        "avatar": "security_auditor",
+        "status": "passed",
+        "reason": "role 'security_auditor' and avatar 'security_auditor' are licensed FULL (FULL+FULL)"
+      },
+      "provider_receipts": [
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local_proxy",
+          "transport": "local",
+          "remote_host": "https://ollama.com",
+          "remote_model": "deepseek-v4.1-flash",
+          "mode_source": "ollama /api/tags remote_host",
+          "started_at": "2026-12-24T20:06:44+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-12-24T20:06:44+00:00",
+          "usage": {
+            "prompt_tokens": 874,
+            "completion_tokens": 13,
+            "total_tokens": 887,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        },
+        {
+          "provider": "ollama",
+          "endpoint_host": "127.0.0.1",
+          "model_requested": "deepseek-v4.1-flash:cloud",
+          "mode": "local_proxy",
+          "transport": "local",
+          "remote_host": "https://ollama.com",
+          "remote_model": "deepseek-v4.1-flash",
+          "mode_source": "ollama /api/tags remote_host",
+          "started_at": "2026-12-24T20:06:44+00:00",
+          "status": "success",
+          "model_used": "deepseek-v4.1-flash:cloud",
+          "reasoning_effort": "none",
+          "finish_reason": "stop",
+          "finished_at": "2026-12-24T20:06:45+00:00",
+          "usage": {
+            "prompt_tokens": 2342,
+            "completion_tokens": 163,
+            "total_tokens": 2505,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            }
+          }
+        }
+      ],
+      "context_mode": "omitted",
+      "beads_receipt": {
+        "session_id": "gaot-HTTP-20261224-200641-706ce1-WU-CLOSURE-PROOF-attempt-1",
+        "status": "completed",
+        "message_count": 3,
+        "chain_valid": true,
+        "activation_state": "ACTIVE"
+      },
+      "role_activation": {
+        "marker_version": 1,
+        "state": "ACTIVE",
+        "session_id": "gaot-HTTP-20261224-200641-706ce1-WU-CLOSURE-PROOF-attempt-1",
+        "avatar_id": "security_auditor",
+        "role_id": "security_auditor",
+        "owner": "ceo_genesis_holdings",
+        "scope": "gaot1/WU-CLOSURE-PROOF",
+        "authority": "bounded kernel write within docs",
+        "package_hash": "3d2da69e8e23d05bb4ce92c75d6dd702ccadcdd8d449d52dcef55fb5c368a90e",
+        "activated_at": "2026-12-24T20:06:44+00:00",
+        "marker_hash": "db07899af6cafb603cdbf92e444851aa285eaa2e3b3663fe6b726aba5f559993"
+      },
+      "artifact": {
+        "present": false,
+        "inside_boundary": true,
+        "sha256": null,
+        "bytes": 0,
+        "source": "stale_pre_existing",
+        "path": "docs/GENESIS_OPERATIONAL_CLOSURE_GAOT_PROOF.md",
+        "pre_existing": true,
+        "pre_sha256": "265cd39ab04a1ae594f49bc80fa6b6d5404b76b5db1bd68453cfd543b76b8dbf",
+        "pre_bytes": 680,
+        "pre_mtime": "2026-12-10T11:31:56.483990+00:00",
+        "hash_changed": null,
+        "replaced": false,
+        "stale_adopted": true
+      },
+      "artifact_hash": null,
+      "artifact_capture": null,
+      "raw_reply_path": "WU-CLOSURE-PROOF_raw_reply.md",
+      "raw_reply_sha256": "d04f079aed083e60f34e3bd5098705850aa564b444440ea8c6e8ebb4aa91a9b6",
+      "raw_reply_bytes": 683,
+      "artifact_written": false,
+      "budget_status": "passed",
+      "budget_receipt": {
+        "status": "passed",
+        "permitted": true,
+        "observation": "BUDGET OK        0 / 26,649,451 units (0.0%) in last 5.0h",
+        "exit_code": 0,
+        "window_hours": 5,
+        "checked_at": "2026-12-24T20:06:45.553478+00:00"
+      },
+      "budget_phase": "post_dispatch",
+      "timeout_status": "within_budget",
+      "timeout_receipt": {
+        "unit_timeout_s": 1500,
+        "unit_elapsed_s": 1.624,
+        "unit_status": "within_budget",
+        "run_timeout_s": 36000,
+        "run_elapsed_s": 3.649,
+        "run_status": "within_budget",
+        "status": "passed"
+      },
+      "escalation_status": "none",
+      "completion_missing": [],
+      "contract_ok": false,
+      "contract_problems": [
+        "worker output does not satisfy the exact output contract"
+      ],
+      "declared_shape": "exact",
+      "artifact_source": "stale_pre_existing",
+      "jev": {},
+      "classification": "completed_unaided",
+      "markers": [],
+      "quoted_examples": [],
+      "output_file_written": false
+    }
+  ],
+  "independent_verification": {
+    "ok": false,
+    "missing": [
+      "run.no_completed_unaided_unit"
+    ],
+    "verdict": "failed",
+    "tamper_evidence": false,
+    "declarations": [],
+    "checked_units": 0,
+    "unchecked_units": [
+      "WU-CLOSURE-EVIDENCE",
+      "WU-CLOSURE-PROOF"
+    ],
+    "dry_run": false,
+    "verified_completion": true
+  }
+}
