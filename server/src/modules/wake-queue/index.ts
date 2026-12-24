@@ -1,4 +1,5 @@
 import type { Db } from "@paperclipai/db";
+import { retiredCapability } from "../../console-authority-removed.js";
 import {
   createAdmissionTransactionScope as buildAdmissionTransactionScope,
   createPostgresWakeQueueAdapter,
@@ -85,6 +86,12 @@ export type WakeQueueDeps = {
  * transaction that admits a wake behind an active issue execution, so it
  * builds a `TransactionScope` through `createAdmissionTransactionScope`
  * before it calls `admitWakeBehindIssueExecution`.
+ *
+ * PRD §7.1 removes the donor queue. `admitWakeBehindIssueExecution` (queues a
+ * wake = creates work) and `releaseIssueExecution` (promotes the next queued
+ * wake = dispatches it) are refused at entry, with invariant 5.
+ * `createAdmissionTransactionScope` stays callable: it only wraps a `Db` in a
+ * transaction scope and mints nothing on its own.
  */
 export function createWakeQueue(db: Db, deps: WakeQueueDeps) {
   const issueLock = createPostgresWakeQueueAdapter(db, {
@@ -94,12 +101,22 @@ export function createWakeQueue(db: Db, deps: WakeQueueDeps) {
   });
 
   return {
-    releaseIssueExecution: createReleaseIssueExecution({ issueLock, recovery: deps.recovery }),
-    admitWakeBehindIssueExecution: createAdmitWakeBehindIssueExecution({
-      reader: createWakeAdmissionReader(),
-      writer: createWakeAdmissionWriter(),
-      helpers: deps.wakeAdmissionHelpers,
-    }),
+    releaseIssueExecution: retiredCapability(
+      "createWakeQueue().releaseIssueExecution",
+      "5",
+      "Releasing an issue execution promotes the next queued wake into a run.",
+      createReleaseIssueExecution({ issueLock, recovery: deps.recovery }),
+    ),
+    admitWakeBehindIssueExecution: retiredCapability(
+      "createWakeQueue().admitWakeBehindIssueExecution",
+      "5",
+      "Admitting a wake mints a queued run for an issue with no WorkUnit behind it.",
+      createAdmitWakeBehindIssueExecution({
+        reader: createWakeAdmissionReader(),
+        writer: createWakeAdmissionWriter(),
+        helpers: deps.wakeAdmissionHelpers,
+      }),
+    ),
     createAdmissionTransactionScope(companyId: string, tx: Db): TransactionScope {
       return buildAdmissionTransactionScope(companyId, tx);
     },

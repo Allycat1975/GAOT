@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, not, or, sql } from "drizzle-orm";
 import type { Db } from "@paperclipai/db";
+import { refuseConsoleAuthority } from "../console-authority-removed.js";
 import {
   agents,
   activityLog,
@@ -2818,7 +2819,17 @@ export function routineService(
       return result;
     },
 
+    /**
+     * PRD §7.1: a routine run mints a donor issue and wakes an agent — work
+     * with no WorkUnit behind it (invariants 5 and 9). Refused at entry, before
+     * the routine is read, so no row is touched.
+     */
     runRoutine: async (id: string, input: RunRoutine, actor?: Actor) => {
+      refuseConsoleAuthority<void>(
+        "routineService().runRoutine",
+        "9",
+        "A routine run mints an issue and wakes an agent outside any WorkUnit.",
+      );
       const routine = await getRoutineById(id);
       if (!routine) throw notFound("Routine not found");
       if (routine.status === "archived") throw conflict("Routine is archived");
@@ -2847,6 +2858,11 @@ export function routineService(
     },
 
     runPipelineStageEntryRoutine: async (id: string, input: RunRoutine & { descriptionAppendix?: string | null }, actor?: Actor) => {
+      refuseConsoleAuthority<void>(
+        "routineService().runPipelineStageEntryRoutine",
+        "9",
+        "A pipeline stage entry dispatches a routine run outside any WorkUnit.",
+      );
       const routine = await getRoutineById(id);
       if (!routine) throw notFound("Routine not found");
       if (routine.status === "archived") throw conflict("Routine is archived");
@@ -2881,6 +2897,11 @@ export function routineService(
       rawBody?: Buffer | null;
       payload?: Record<string, unknown> | null;
     }) => {
+      refuseConsoleAuthority<void>(
+        "routineService().firePublicTrigger",
+        "9",
+        "An inbound webhook fires a run; work must originate in a confirmed WorkUnit.",
+      );
       const trigger = await db
         .select()
         .from(routineTriggers)
@@ -3054,6 +3075,11 @@ export function routineService(
     },
 
     tickScheduledTriggers: async (now: Date = new Date()) => {
+      refuseConsoleAuthority<void>(
+        "routineService().tickScheduledTriggers",
+        "5",
+        "The cron tick enqueues runs for due triggers — a timer path with no WorkUnit.",
+      );
       const worktreeActivation = isTruthyRuntimeEnvValue(runtimeEnv.PAPERCLIP_IN_WORKTREE)
         ? await resolveWorktreeRunExecutionActivationState({
           getExperimental: instanceSettings.getExperimental,

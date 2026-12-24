@@ -1,0 +1,48 @@
+{
+  "apply_v3": {
+    "status": 200,
+    "body": {
+      "result": "applied"
+    }
+  },
+  "apply_v4": {
+    "status": 200,
+    "body": {
+      "result": "applied"
+    }
+  },
+  "replay_v4": {
+    "status": 202,
+    "body": {
+      "result": "duplicate"
+    }
+  },
+  "stale_v3": {
+    "status": 202,
+    "body": {
+      "result": "stale"
+    }
+  },
+  "divergent_v4": {
+    "status": 409,
+    "body": {
+      "error": "projection_write_rejected",
+      "reason": "A canonical version may not resolve to different projection content"
+    }
+  },
+  "repoint_v4": {
+    "status": 409,
+    "body": {
+      "error": "projection_write_rejected",
+      "reason": "A canonical projection binding may not be re-pointed to a different GAOT target"
+    }
+  },
+  "no_bearer": {
+    "status": 401,
+    "body": {
+      "error": "unauthorized"
+    }
+  },
+  "db_after": "4|h4|e4",
+  "issue_after": "A7 work unit v4|done"
+}

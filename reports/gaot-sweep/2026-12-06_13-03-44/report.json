@@ -1,0 +1,83 @@
+{
+  "stamp": "2026-12-06_13-03-44",
+  "commit": "1795a2d0b",
+  "branch": "genesis/mycelium-surface",
+  "prefix": "/E2E",
+  "baseUrl": "http://127.0.0.1:3197",
+  "totals": {
+    "routes": 2,
+    "rendered": 1,
+    "stuckLoading": 0,
+    "blank": 0,
+    "errorPages": 0,
+    "failed": 1,
+    "consoleErrorRoutes": 1,
+    "pageErrorRoutes": 0,
+    "apiErrorRoutes": 1,
+    "buttonsFound": 0,
+    "buttonsClicked": 0,
+    "buttonsErrored": 0,
+    "buttonsOsDialog": 0,
+    "buttonsNoEffect": 0,
+    "buttonsNotPresent": 0
+  },
+  "routes": [
+    {
+      "path": "/",
+      "slug": "root",
+      "httpStatus": 200,
+      "landedUrl": "http://127.0.0.1:3197/E2E/dashboard",
+      "title": "E2E Test Company • Paperclip",
+      "heading": "Command Palette",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 463,
+      "counts": {
+        "buttons": 5,
+        "roleButtons": 0,
+        "links": 13,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrors": [],
+      "apiErrors": [
+        {
+          "method": "GET",
+          "url": "http://127.0.0.1:3197/api/companies/11111111-1111-4111-8111-111111111111/approvals",
+          "status": 404
+        }
+      ],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-03-44/shots/root.png",
+      "buttons": []
+    },
+    {
+      "path": "/dashboard",
+      "slug": "dashboard",
+      "httpStatus": 0,
+      "landedUrl": "",
+      "title": "",
+      "heading": "",
+      "stuckLoading": false,
+      "blank": false,
+      "errorPage": false,
+      "settleMs": 0,
+      "counts": {
+        "buttons": 0,
+        "roleButtons": 0,
+        "links": 0,
+        "inputs": 0,
+        "dialogs": 0
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "apiErrors": [],
+      "screenshot": "/home/hermes/gaot/reports/gaot-sweep/2026-12-06_13-03-44/shots/dashboard.png",
+      "buttons": [],
+      "routeError": "page.waitForTimeout: Target page, context or browser has been closed"
+    }
+  ]
+}

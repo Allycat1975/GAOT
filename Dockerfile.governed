@@ -1,0 +1,28 @@
+# Source + tsx is intentional: workspace packages export TypeScript.
+# Build from an archived release tree, never a live checkout containing state.
+ARG NODE_IMAGE=node:24.11.1-trixie-slim@sha256:4623e8ac1eb5f35b0a91b85424283c1b97a416a77375dfa6a2e9bfb0b2c351c9
+FROM ${NODE_IMAGE} AS build
+WORKDIR /app
+RUN npm install --global pnpm@9.15.4
+COPY . .
+RUN pnpm install --frozen-lockfile
+RUN pnpm --filter @paperclipai/plugin-sdk build \
+ && pnpm --filter @paperclipai/db check:migrations \
+ && pnpm --filter @paperclipai/ui build
+
+FROM ${NODE_IMAGE} AS runtime
+WORKDIR /app
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=3100 \
+    SERVE_UI=true \
+    PAPERCLIP_DEPLOYMENT_MODE=authenticated \
+    PAPERCLIP_DISABLE_CWD_ENV_FILE=true \
+    PAPERCLIP_TELEMETRY_DISABLED=1 \
+    HEARTBEAT_SCHEDULER_ENABLED=false \
+    PAPERCLIP_HOME=/var/lib/gaot
+COPY --from=build --chown=node:node /app /app
+RUN mkdir -p /var/lib/gaot && chown node:node /var/lib/gaot
+USER node
+EXPOSE 3100
+CMD ["node", "--import", "./server/node_modules/tsx/dist/loader.mjs", "server/src/index.ts"]

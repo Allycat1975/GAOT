@@ -180,7 +180,7 @@ describe("workProductService", () => {
     const transaction = vi.fn(async (callback: (input: typeof tx) => Promise<unknown>) => await callback(tx));
 
     const svc = workProductService({ transaction } as any);
-    const result = await svc.update("work-product-1", {
+    const result = await svc.update("work-product-1", "issue-1", {
       isPrimary: true,
       reviewState: "ready_for_review",
     });

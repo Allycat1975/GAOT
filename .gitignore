@@ -78,3 +78,11 @@ tests/storybook-visual/playwright-report/
 .vercel/
 .env.local
 test-results/
+
+# GAOT local runtime state (database, dev home) - never commit
+.local-state/
+
+# Stage 0: never commit environment backups or live env files
+.env.*
+!.env.example
+!.env.runner-e2e.example

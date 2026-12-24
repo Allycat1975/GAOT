@@ -171,7 +171,14 @@ async function createApp(storage: StorageService, options?: { companyIds?: strin
     };
     next();
   });
-  app.use("/api", issueRoutes({} as any, storage));
+  const routeDb = {
+    select: () => ({
+      from: () => ({
+        where: () => ({ limit: async () => [] }),
+      }),
+    }),
+  };
+  app.use("/api", issueRoutes(routeDb as any, storage));
   app.use(errorHandler);
   return app;
 }
@@ -830,6 +837,7 @@ describe("issue attachment routes", () => {
     expect(res.status).toBe(200);
     expect(mockWorkProductService.update).toHaveBeenCalledWith(
       "work-product-1",
+      issue.id,
       expect.objectContaining({
         metadata: {
           attachmentId: "22222222-2222-4222-8222-222222222222",

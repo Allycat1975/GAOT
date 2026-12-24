@@ -1,4 +1,5 @@
 import type { Db } from "@paperclipai/db";
+import { retiredCapability } from "../../console-authority-removed.js";
 import { createPostgresRunDispatchAdapter } from "./adapters/postgres.js";
 import {
   createCancelStaleQueuedRun,
@@ -53,6 +54,16 @@ export type RunDispatchDeps = {
  * use cases. `heartbeat.ts` holds the only caller: it builds one
  * instance per process and delegates the scheduled-retry promotion gate and
  * the queued-run staleness gate to it.
+ *
+ * PRD §7.1: scheduled-retry promotion and resolved-interaction dispatch mint
+ * runs without a route, so they are refused here, at the composition root, and
+ * not at the use case — `heartbeat.ts` constructs this module while building
+ * the engine, so a throw in the factory would take the whole server down with
+ * it (projection reads included). Construction stays; the four run-minting
+ * capabilities throw.
+ *
+ * `cancelStaleQueuedRun` is deliberately left callable: it only withdraws a
+ * queued run. It cannot mint, dispatch, wake or approve work.
  */
 export function createRunDispatch(db: Db, deps: RunDispatchDeps = {}) {
   const adapter = deps.adapter ?? createPostgresRunDispatchAdapter(db);
@@ -62,19 +73,40 @@ export function createRunDispatch(db: Db, deps: RunDispatchDeps = {}) {
   });
 
   return {
-    evaluateScheduledRetryGate: createEvaluateScheduledRetryGate({ reader: adapter }),
-    promoteScheduledRetry,
-    promoteDueScheduledRetries: createPromoteDueScheduledRetries({
-      reader: adapter,
+    evaluateScheduledRetryGate: retiredCapability(
+      "createRunDispatch().evaluateScheduledRetryGate",
+      "5",
+      "A retry gate authorises a heartbeat to dispatch again without a WorkUnit.",
+      createEvaluateScheduledRetryGate({ reader: adapter }),
+    ),
+    promoteScheduledRetry: retiredCapability(
+      "createRunDispatch().promoteScheduledRetry",
+      "5",
+      "Promoting a scheduled retry starts a run outside any WorkUnit claim.",
       promoteScheduledRetry,
-    }),
+    ),
+    promoteDueScheduledRetries: retiredCapability(
+      "createRunDispatch().promoteDueScheduledRetries",
+      "5",
+      "The sweep mints runs for every due retry — a timer path with no WorkUnit.",
+      createPromoteDueScheduledRetries({
+        reader: adapter,
+        promoteScheduledRetry,
+      }),
+    ),
     cancelStaleQueuedRun: createCancelStaleQueuedRun({
       writer: adapter,
     }),
-    dispatchResolvedInteractionIfCurrent: createDispatchResolvedInteractionIfCurrent({
-      writer: adapter,
-    }),
+    dispatchResolvedInteractionIfCurrent: retiredCapability(
+      "createRunDispatch().dispatchResolvedInteractionIfCurrent",
+      "5",
+      "Dispatching a resolved interaction wakes an agent without a WorkUnit.",
+      createDispatchResolvedInteractionIfCurrent({
+        writer: adapter,
+      }),
+    ),
   };
 }
 
 export type RunDispatch = ReturnType<typeof createRunDispatch>;
+

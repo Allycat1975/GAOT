@@ -7,6 +7,8 @@
  * tree so published server packages have no workspace runtime dependency.
  * Keep server imports pointed at this relative boundary.
  */
+import { refuseConsoleAuthority } from "../../console-authority-removed.js";
+
 type RunnerModule = typeof import("@paperclipai/paperclip-runner");
 
 export type {
@@ -96,7 +98,27 @@ export const createRunnerdCodexTransport: (
   runner.createRunnerdCodexTransport;
 export const defaultCapabilityRunnerdBinary =
   runner.defaultCapabilityRunnerdBinary;
-export const executeNativeSession = runner.executeNativeSession;
+/**
+ * PRD §7.1: "agent runtime spawn — harness dispatches; console must not", and
+ * `vendor/paperclip-runner` is named as a dispatch/runtime path that never
+ * appears as a route.
+ *
+ * This shim is the console's only boundary to the runner package: exactly one
+ * non-test call site (`services/native-runtime/native-session-executor.ts`)
+ * reaches `executeNativeSession`, and it is the call that launches the agent
+ * process. The package itself is untouched, so the harness can keep using it.
+ *
+ * `createNativeSessionBackend` and `createRunnerdCodexTransport` stay
+ * constructible: they build objects and register an `onSpawn` callback, but the
+ * session starts inside `executeNativeSession`, which now refuses.
+ */
+export const executeNativeSession = (() => {
+  refuseConsoleAuthority(
+    "vendor/paperclip-runner.executeNativeSession",
+    "5",
+    "Spawning an agent session is the harness's dispatch, not the console's.",
+  );
+}) as unknown as typeof runner.executeNativeSession;
 export const applyNativeSessionGoalControl =
   runner.applyNativeSessionGoalControl;
 export const completeRetainedNativeSessionCleanup = runner.completeRetainedNativeSessionCleanup;
