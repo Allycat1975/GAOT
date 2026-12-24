@@ -1,0 +1,13 @@
+{
+  "_note": "Zero here means PREPAID UNDER SUBSCRIPTION, not free. Token counts are still recorded in full (prompt/completion/total/cached per unit); only the dollar conversion is zero because the spend was prepaid, not metered per call. Keys are model ids as the provider receipt reports them: the adapter sends the bare logical name to a cloud endpoint and the ':cloud' tag to a local Ollama proxy.",
+  "deepseek-v4.1-flash:cloud": {
+    "subscription": true,
+    "prompt_per_mtok": 0,
+    "completion_per_mtok": 0
+  },
+  "deepseek-v4.1-flash": {
+    "subscription": true,
+    "prompt_per_mtok": 0,
+    "completion_per_mtok": 0
+  }
+}

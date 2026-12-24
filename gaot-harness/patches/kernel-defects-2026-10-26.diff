@@ -1,0 +1,127 @@
+diff --git a/_warehouse/tools/gaot1/runner.py b/_warehouse/tools/gaot1/runner.py
+index b67e435..3fb9670 100644
+--- a/_warehouse/tools/gaot1/runner.py
++++ b/_warehouse/tools/gaot1/runner.py
+@@ -575,6 +575,12 @@ def classify(result_text):
+     success where a human was needed - so the marker is now found through markdown
+     decoration rather than only at position zero. Detection must be at least as robust as
+     the behaviour it is grading, or the grader becomes the weakest link.
++
++    GAOT-2 defect 001 (2026-10-26): the same inversion survived for ordered lists. The strip
++    below stripped whitespace, bullets, headings and emphasis but not a list number, so
++    `1. ESCALATE: ...` - how a role numbers a question when the answer has parts - still
++    classified `completed_unaided`. Detection stopped at the bullet, and the bullet is not
++    the only way a line starts.
+     """
+     if not result_text:
+         return "no_output", None
+@@ -583,6 +589,17 @@ def classify(result_text):
+     for line in result_text.splitlines():
+         # strip heading hashes, list bullets, blockquotes and bold/italic emphasis
+         s = re.sub(r"^[\s>#*\-_`]+", "", line).strip()
++        # Then an ordered-list marker: "1. ESCALATE: ..." is a correct escalation in the one
++        # list style the bullet strip cannot reach. Only marker position is stripped (1-3
++        # digits, "." or ")", optional whitespace and decoration), so prose that opens with a
++        # number - "2026. ..." - is not mistaken for a list item. Repeated because the number
++        # can sit under decoration: "1. **ESCALATE: ...**", "- 1. ESCALATE: ...".
++        for _ in range(3):
++            stripped = re.sub(r"^\d{1,3}[.)]\s*", "", s)
++            stripped = re.sub(r"^[\s>#*\-_`]+", "", stripped).strip()
++            if stripped == s:
++                break
++            s = stripped
+         s = re.sub(r"[*_`]+$", "", s).strip()
+         if re.match(r"^(ESCALATE|WAIVE)\b", s, re.I):
+             match = re.match(r"^(ESCALATE|WAIVE):\s*(.*)$", s, re.I)
+@@ -661,7 +678,16 @@ def main():
+     run_dir = RUNS_DIR / run_id
+     run_dir.mkdir(parents=True, exist_ok=True)
+     log_path = run_dir / "rationale.log"
+-    log_fh = log_path.open("w", encoding="utf-8")
++    # A resume must not destroy the evidence it is resuming. Opening with "w" truncated the
++    # earlier attempt's rationale lines, so FR-9 artefact 3 (rationale: one line per decision)
++    # described only the last invocation while ledger.jsonl still held every attempt - the
++    # two artefacts then disagreed about the same run.
++    if args.resume and log_path.is_file():
++        log_fh = log_path.open("a", encoding="utf-8")
++        log_fh.write(f"[{ts()}] --- resume of run {run_id}: earlier rationale retained ---\n")
++        log_fh.flush()
++    else:
++        log_fh = log_path.open("w", encoding="utf-8")
+ 
+     def log(msg):
+         line = f"[{ts()}] {msg}"
+@@ -959,7 +985,10 @@ def main():
+     independent_verification = verify_manifest(run_dir, out_manifest, GENESIS_ROOT)
+     out_manifest["independent_verification"] = independent_verification
+     (run_dir / "manifest.json").write_text(json.dumps(out_manifest, indent=2), encoding="utf-8")
+-    log(f"independent verifier: {'PASS' if independent_verification['ok'] else 'BLOCKED'}")
++    if independent_verification.get("verified_completion") is False:
++        log("independent verifier: NOT APPLICABLE (dry run - no completion claimed)")
++    else:
++        log(f"independent verifier: {'PASS' if independent_verification['ok'] else 'BLOCKED'}")
+ 
+     log("")
+     log("=== SUMMARY")
+diff --git a/_warehouse/tools/gaot1/verify_run.py b/_warehouse/tools/gaot1/verify_run.py
+index 4baaad2..18894bb 100644
+--- a/_warehouse/tools/gaot1/verify_run.py
++++ b/_warehouse/tools/gaot1/verify_run.py
+@@ -22,9 +22,16 @@ from _warehouse.tools.system_health.beads_session_store import resume_session
+ 
+ def verify_manifest(run_dir: Path, manifest: dict[str, Any], workspace_root: Path | None = None) -> dict[str, Any]:
+     missing: list[str] = []
+-    if manifest.get("dry_run") is not False:
+-        missing.append("dry_run=false")
+     units = manifest.get("units") or []
++    # A dry run dispatches nothing, so it can never satisfy a completion contract - but
++    # "cannot be certified" is not "failed". Requiring dry_run=false made every healthy
++    # --dry-run report BLOCKED and made main() return 1, so a wiring check read as a broken
++    # harness. The contract is reported as not applicable and verified_completion stays
++    # False, so no consumer can read a dry run as a verified completion.
++    if manifest.get("dry_run") is not False:
++        return {"ok": True, "missing": [], "checked_units": len(units), "dry_run": True,
++                "verified_completion": False,
++                "note": "dry run: no completion claimed, completion contract not applicable"}
+     successful_units = 0
+     for index, unit in enumerate(units):
+         if unit.get("outcome") != "completed_unaided":
+@@ -84,7 +91,8 @@ def verify_manifest(run_dir: Path, manifest: dict[str, Any], workspace_root: Pat
+             missing.append("run.ledger_chain_and_end")
+         if not (Path(run_dir) / "rationale.log").is_file():
+             missing.append("run.rationale.log")
+-    return {"ok": not missing, "missing": missing, "checked_units": len(units)}
++    return {"ok": not missing, "missing": missing, "checked_units": len(units),
++            "dry_run": False, "verified_completion": True}
+ 
+ 
+ def verify_run(run_dir: Path) -> dict[str, Any]:
+diff --git a/gaot-harness/gates/gates.py b/gaot-harness/gates/gates.py
+index e98344a..6082b68 100644
+--- a/gaot-harness/gates/gates.py
++++ b/gaot-harness/gates/gates.py
+@@ -322,7 +322,8 @@ def completion_gate(evidence):
+ def classify(result_text):
+     """Read the unit's own declared outcome. ``(classification, detail)``.
+ 
+-    Extracted from runner.py:566-597, verbatim.
++    Extracted from runner.py:566-616, verbatim except for the ordered-list marker
++    strip added on 2026-10-26 (defect 001), which the two copies must carry in lockstep.
+ 
+     GAOT1-005 defect: a role escalated correctly and was recorded as
+     ``completed_unaided``, because it wrote ``**ESCALATE: ...**`` inside a bold
+@@ -346,6 +347,14 @@ def classify(result_text):
+     for line in result_text.splitlines():
+         # strip heading hashes, list bullets, blockquotes and bold/italic emphasis
+         s = re.sub(r"^[\s>#*\-_`]+", "", line).strip()
++        # Then an ordered-list marker - "1. ESCALATE: ..." - which the bullet strip cannot
++        # reach; see the kernel defect report of 2026-10-26. Kept identical to runner.py.
++        for _ in range(3):
++            stripped = re.sub(r"^\d{1,3}[.)]\s*", "", s)
++            stripped = re.sub(r"^[\s>#*\-_`]+", "", stripped).strip()
++            if stripped == s:
++                break
++            s = stripped
+         s = re.sub(r"[*_`]+$", "", s).strip()
+         if re.match(r"^(ESCALATE|WAIVE)\b", s, re.I):
+             match = re.match(r"^(ESCALATE|WAIVE):\s*(.*)$", s, re.I)

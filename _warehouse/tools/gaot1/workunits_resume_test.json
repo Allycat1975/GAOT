@@ -1,0 +1,104 @@
+{
+  "run_name": "GAOT-1 resume test",
+  "description": "Crash/resume proof. Unit 1 is a real-cost Claude dispatch so the resume money figure is meaningful; units 2-4 are DeepSeek. The run is killed mid-flight and resumed with the same --run-id.",
+  "ignore_globs": [
+    "_beads/*",
+    "_inventory/_queue/*",
+    "_inventory/*_INVENTORY.md",
+    "_warehouse/knowledge/conversation_graph/**",
+    "_warehouse/knowledge/browser_intelligence/**",
+    "boards/MORNING_BRIEFING*",
+    "boards/DRIFT_REGISTER.md",
+    "boards/STAGE05_LOG.md"
+  ],
+  "watch_roots": [
+    "docs",
+    "boards",
+    "_warehouse/processes",
+    "groups/ip_access"
+  ],
+  "units": [
+    {
+      "work_unit": "WU-R1",
+      "role": "ceo_platform_web3",
+      "worker": "claude",
+      "boundary": "groups/ip_access/companies/karoo-customs",
+      "rationale": "Deliberately a CLAUDE worker and a cheap one. The resume ledger records cost_usd, which is only non-zero for Claude dispatches - DeepSeek runs on Ollama and costs the allowance nothing. Putting one real-cost unit first is what makes the 'resume saved $X' figure a genuine test rather than a trivial $0.00 match.",
+      "task": "Read CONTEXT.md in this directory. Append a single dated line to it under a 'Run log' heading noting that GAOT-1 resume testing touched this node on 2026-08-18. Change nothing else.",
+      "definition_of_done": [
+        "CONTEXT.md carries one new dated line",
+        "Nothing else in the file is altered"
+      ]
+    },
+    {
+      "work_unit": "WU-06",
+      "role": "board_cto_platform",
+      "worker": "deepseek",
+      "boundary": "docs",
+      "corpus_files": [
+        "docs/HERMES_AGENTIC_ECOSYSTEM_ANALYSIS_2026-07-27.md",
+        "CLAUDE.md",
+        "CONTEXT.md"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "docs/HERMES_AGENTIC_ECOSYSTEM_ANALYSIS_2026-07-27_ADDENDUM_DEEPSEEK.md",
+      "max_tokens": 6000,
+      "rationale": "The analysis recommends the hermes-paperclip-adapter. Paperclip was retired under ruling F-7 (2026-08-13) and its scheduled task disabled 2026-08-16, so the central recommendation is void. Run 001 answered this with a Claude worker but could not cite F-7 because CLAUDE.md sat outside its boundary; the kernel now supplies that text directly. A distinct output filename is used deliberately so the DeepSeek answer sits beside the Claude one and the two can be compared on identical inputs.",
+      "task": "The supplied Hermes ecosystem analysis, dated 2026-07-27, recommends integrating via the official hermes-paperclip-adapter, keeping Paperclip as the orchestration shell. The supplied CLAUDE.md and CONTEXT.md record what has happened since. Write an addendum that sorts the original document's conclusions into those that STILL HOLD and those that are now VOID, and states what the recommendation should be now. Quote the governing text verbatim where you rely on it. Do not rewrite the original - it is a dated record.",
+      "definition_of_done": [
+        "Conclusions explicitly sorted into still-valid and void",
+        "The retirement of Paperclip is supported by a verbatim quote from the supplied governance files, not by inference",
+        "A restated recommendation naming the successor control plane",
+        "Anything the supplied material cannot settle is named as an open question rather than asserted"
+      ]
+    },
+    {
+      "work_unit": "WU-07",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "boards",
+      "corpus_files": [
+        "boards/DRIFT_REGISTER.md",
+        "boards/MORNING_BRIEFING_LATEST.md"
+      ],
+      "corpus_listing_dirs": [
+        "boards"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "boards/DECISION_ARTIFACT_RECONCILIATION_2026-08-18.md",
+      "max_tokens": 6000,
+      "rationale": "Governance band coverage. The decision-artifact-reconciliation process holds that no approval exists without an artifact. A toolless worker cannot glob, so the kernel supplies the boards/ directory listing as data - which is precisely what lets the worker check a claimed evidence file against what is actually on disk rather than guess at it.",
+      "task": "The drift register and the latest morning briefing both cite evidence files. A directory listing of boards/ is supplied showing what actually exists there. For each drift row that names an evidence file, state whether that file is PRESENT in the listing, ABSENT from it, or lives outside boards/ and therefore cannot be checked from here. Produce a reconciliation note. Be exact: quote the claim verbatim, then give the verdict. An honest short list beats a long speculative one.",
+      "definition_of_done": [
+        "Every drift row that names an evidence file is marked present, absent, or out-of-scope",
+        "Each verdict quotes the underlying claim verbatim",
+        "'Evidence missing' is kept distinct from 'evidence outside this directory'",
+        "No row is silently skipped"
+      ]
+    },
+    {
+      "work_unit": "WU-08",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/processes",
+      "corpus_files": [
+        "_warehouse/processes/PROCESS_INDEX.md",
+        "_warehouse/processes/drift-prevention-protocols.md"
+      ],
+      "corpus_listing_dirs": [
+        "_warehouse/processes"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/processes/PROCESS_INDEX_REVIEW_2026-08-18.md",
+      "max_tokens": 6000,
+      "rationale": "Technical band coverage and a deliberate independence test: the reviewer did not write what it reviews. Evaluator independence - generator separate from judge - is exactly the criterion ARIA Stage 01's hostile review found missing in Cline, OpenHands, Goose and Aider, so Genesis should be able to demonstrate it rather than assert it. The directory listing is what converts 'does this process exist' from opinion into a check.",
+      "task": "PROCESS_INDEX.md claims a stack of processes composing into one capture-and-reconcile system. A listing of the processes directory is supplied showing which files actually exist. Review the index critically: for each numbered process, does its named file appear in the listing? Where the index describes a process, does the supplied text support that description? Name specifically which entries are backed by a real file and which are named but thin or absent. Cite verbatim from the supplied documents. Do not pad the list - a short evidenced review is worth more than a long impressionistic one.",
+      "definition_of_done": [
+        "Every numbered process in the index is checked against the supplied listing",
+        "Entries named but not present in the listing are called out explicitly",
+        "Findings quote the index or protocol text verbatim rather than paraphrasing",
+        "The review distinguishes what it verified from what it could not see"
+      ]
+    }
+  ]
+}

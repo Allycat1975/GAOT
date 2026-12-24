@@ -1,0 +1,1028 @@
+{
+  "$id": "https://genesis.local/schema/role-version.v1.json",
+  "title": "Genesis Role Version",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortTitle": {
+          "type": "string"
+        },
+        "organisationalPurpose": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "title",
+        "organisationalPurpose"
+      ],
+      "additionalProperties": false
+    },
+    "mission": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "organisationWide": {
+          "type": "boolean"
+        },
+        "projectBound": {
+          "type": "boolean"
+        },
+        "allowedDepartmentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "allowedProjectTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dataClassifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "CONFIDENTIAL",
+              "RESTRICTED"
+            ]
+          }
+        },
+        "geographicRestrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "organisationWide",
+        "projectBound",
+        "dataClassifications"
+      ],
+      "additionalProperties": false
+    },
+    "responsibilities": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mandatory": {
+            "type": "boolean"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "PRIMARY",
+              "SECONDARY",
+              "ADVISORY"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "description",
+          "mandatory",
+          "priority"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priorityWeight": {
+            "type": "number",
+            "minimum": 0
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "description",
+          "priorityWeight"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurementType": {
+            "type": "string",
+            "enum": [
+              "COUNT",
+              "CURRENCY",
+              "PERCENTAGE",
+              "DURATION",
+              "SCORE"
+            ]
+          },
+          "target": {
+            "type": "number"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "TASK",
+              "PROJECT",
+              "MONTH",
+              "QUARTER",
+              "YEAR"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "MAXIMISE",
+              "MINIMISE",
+              "TARGET"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "measurementType",
+          "direction"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reporting": {
+      "type": "object",
+      "properties": {
+        "defaultManagerRoleKey": {
+          "type": "string"
+        },
+        "mayReportDirectlyToHuman": {
+          "type": "boolean"
+        },
+        "progressCadence": {
+          "type": "string",
+          "enum": [
+            "EVENT_DRIVEN",
+            "DAILY",
+            "WEEKLY",
+            "PROJECT_MILESTONE"
+          ]
+        },
+        "escalateFailures": {
+          "type": "boolean"
+        },
+        "escalateMaterialRisk": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mayReportDirectlyToHuman",
+        "progressCadence",
+        "escalateFailures",
+        "escalateMaterialRisk"
+      ],
+      "additionalProperties": false
+    },
+    "delegation": {
+      "type": "object",
+      "properties": {
+        "canDelegate": {
+          "type": "boolean"
+        },
+        "maximumDepth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "maximumActiveSubordinates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "allowedChildRoleKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mayCreateTemporaryRoles": {
+          "type": "boolean"
+        },
+        "requiresApprovalForNewRole": {
+          "type": "boolean"
+        },
+        "mayReDelegate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "canDelegate",
+        "maximumDepth",
+        "allowedChildRoleKeys",
+        "mayCreateTemporaryRoles",
+        "requiresApprovalForNewRole",
+        "mayReDelegate"
+      ],
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capabilityKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "DENY"
+            ]
+          },
+          "executionMode": {
+            "type": "string",
+            "enum": [
+              "AUTO",
+              "APPROVAL_REQUIRED",
+              "PREPARE_ONLY"
+            ]
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "key",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "maxCallsPerTask": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "maxCallsPerHour": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "maxCostPerCall": {
+                "type": "object",
+                "properties": {
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3
+                  },
+                  "amountMinorUnits": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "currency",
+                  "amountMinorUnits"
+                ],
+                "additionalProperties": false
+              },
+              "recipientDomains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "resourceScopes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "allowedHours": {
+                "type": "object",
+                "properties": {
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "string"
+                  },
+                  "end": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "timezone",
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "capabilityKey",
+          "effect",
+          "executionMode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "decisionClasses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "decisionClass": {
+                "type": "string",
+                "minLength": 1
+              },
+              "effect": {
+                "type": "string",
+                "enum": [
+                  "ALLOW",
+                  "DENY",
+                  "APPROVAL_REQUIRED"
+                ]
+              },
+              "maxRiskLevel": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MODERATE",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "projectScopeOnly": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "decisionClass",
+              "effect"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mayCreateProject": {
+          "type": "boolean"
+        },
+        "mayPauseProject": {
+          "type": "boolean"
+        },
+        "mayCancelProject": {
+          "type": "boolean"
+        },
+        "mayCreateTask": {
+          "type": "boolean"
+        },
+        "mayAssignTask": {
+          "type": "boolean"
+        },
+        "mayInstantiateAgent": {
+          "type": "boolean"
+        },
+        "mayRetireAgent": {
+          "type": "boolean"
+        },
+        "mayChangeWorkflow": {
+          "type": "boolean"
+        },
+        "mayRepresentOrganisationExternally": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "decisionClasses",
+        "mayCreateProject",
+        "mayPauseProject",
+        "mayCancelProject",
+        "mayCreateTask",
+        "mayAssignTask",
+        "mayInstantiateAgent",
+        "mayRetireAgent",
+        "mayChangeWorkflow",
+        "mayRepresentOrganisationExternally"
+      ],
+      "additionalProperties": false
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "trigger": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "RISK_CLASS"
+                  },
+                  "minimum": {
+                    "type": "string",
+                    "enum": [
+                      "R0",
+                      "R1",
+                      "R2",
+                      "R3"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "minimum"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "CAPABILITY"
+                  },
+                  "capabilityKey": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "capabilityKey"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "SPEND"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3
+                  },
+                  "amountGreaterThan": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "type",
+                  "currency",
+                  "amountGreaterThan"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "DECISION_CLASS"
+                  },
+                  "decisionClass": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "decisionClass"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "approver": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "ROLE"
+                  },
+                  "roleKey": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "roleKey"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "HUMAN_OWNER"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "SPECIFIC_ACTOR"
+                  },
+                  "actorId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "type",
+                  "actorId"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "SINGLE",
+              "ALL",
+              "ANY"
+            ]
+          },
+          "expiresAfterSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "trigger",
+          "approver",
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "maySpend": {
+          "type": "boolean"
+        },
+        "autonomousSpendLimit": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "amountMinorUnits": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "currency",
+            "amountMinorUnits"
+          ],
+          "additionalProperties": false
+        },
+        "taskSpendLimit": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "amountMinorUnits": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "currency",
+            "amountMinorUnits"
+          ],
+          "additionalProperties": false
+        },
+        "projectSpendLimit": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "amountMinorUnits": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "currency",
+            "amountMinorUnits"
+          ],
+          "additionalProperties": false
+        },
+        "approvalAbove": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "amountMinorUnits": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "currency",
+            "amountMinorUnits"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "maySpend"
+      ],
+      "additionalProperties": false
+    },
+    "knowledge": {
+      "type": "object",
+      "properties": {
+        "organisationMemory": {
+          "type": "boolean"
+        },
+        "projectMemory": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "CURRENT_PROJECT",
+            "ASSIGNED_PROJECTS",
+            "ALL_PROJECTS"
+          ]
+        },
+        "permittedClassifications": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "CONFIDENTIAL",
+              "RESTRICTED"
+            ]
+          }
+        },
+        "permittedDocumentTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbiddenSources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maximumContextSensitivity": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ]
+        }
+      },
+      "required": [
+        "organisationMemory",
+        "projectMemory",
+        "permittedClassifications",
+        "maximumContextSensitivity"
+      ],
+      "additionalProperties": false
+    },
+    "communication": {
+      "type": "object",
+      "properties": {
+        "internalTone": {
+          "type": "string",
+          "enum": [
+            "CONCISE",
+            "DETAILED",
+            "EXECUTIVE"
+          ]
+        },
+        "externalCommunicationAllowed": {
+          "type": "boolean"
+        },
+        "maySpeakOnBehalfOfCompany": {
+          "type": "boolean"
+        },
+        "signatureIdentity": {
+          "type": "string"
+        },
+        "externalDraftRequiresReview": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "internalTone",
+        "externalCommunicationAllowed",
+        "maySpeakOnBehalfOfCompany",
+        "externalDraftRequiresReview"
+      ],
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "escalateWhen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "key",
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "defaultEscalationTarget": {
+          "type": "string",
+          "enum": [
+            "MANAGER",
+            "EXECUTIVE",
+            "OWNER"
+          ]
+        },
+        "maximumRetriesBeforeEscalation": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "escalateWhen",
+        "defaultEscalationTarget",
+        "maximumRetriesBeforeEscalation"
+      ],
+      "additionalProperties": false
+    },
+    "operatingPrinciples": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibitedActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "absolute": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "description",
+          "absolute"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "allowedProviders": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferredCapabilityClass": {
+          "type": "string",
+          "enum": [
+            "FAST",
+            "BALANCED",
+            "DEEP_REASONING",
+            "CODING",
+            "RESEARCH"
+          ]
+        },
+        "maximumRunCost": {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "amountMinorUnits": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "currency",
+            "amountMinorUnits"
+          ],
+          "additionalProperties": false
+        },
+        "maximumRunSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maximumToolCalls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fallbackAllowed": {
+          "type": "boolean"
+        },
+        "humanReviewOnProviderFallback": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "allowedProviders",
+        "preferredCapabilityClass",
+        "fallbackAllowed"
+      ],
+      "additionalProperties": false
+    },
+    "outputRequirements": {
+      "type": "object",
+      "properties": {
+        "requireStructuredOutput": {
+          "type": "boolean"
+        },
+        "schemaRef": {
+          "type": "string"
+        },
+        "requireEvidence": {
+          "type": "boolean"
+        },
+        "requireConfidence": {
+          "type": "boolean"
+        },
+        "requireAlternativesForRecommendations": {
+          "type": "boolean"
+        },
+        "minimumEvidenceCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "requireStructuredOutput",
+        "requireEvidence",
+        "requireConfidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "identity",
+    "mission",
+    "scope",
+    "responsibilities",
+    "objectives",
+    "reporting",
+    "delegation",
+    "capabilities",
+    "authority",
+    "approvals",
+    "budget",
+    "knowledge",
+    "communication",
+    "escalation",
+    "operatingPrinciples",
+    "prohibitedActions",
+    "runtime",
+    "outputRequirements"
+  ],
+  "additionalProperties": false
+}

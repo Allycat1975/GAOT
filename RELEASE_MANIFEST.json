@@ -1,0 +1,77 @@
+{
+  "schema": "gaot.release-manifest.v0",
+  "created_utc": "2026-12-24T18:25:16.970266+00:00",
+  "stage": "Stage 0 source consolidation (components present but not yet wired/built as one application)",
+  "source_root": "C:/Users/Laurien/Downloads/genesis_holdings/GAOT",
+  "deployment_root": "/home/hermes/gaot",
+  "components": {
+    "console": {
+      "repo": "Allycat1975/GAOT",
+      "commit": "9d64fdb7701a38162e550f1732393f907067da9b",
+      "branch": "fix/security-p0",
+      "remote_branch": "rescue/production-baseline"
+    },
+    "mycelium": {
+      "source": "MYCI Company",
+      "commit": "fc86b5772973ad9818d985b25fc27fed6c7f2ea7",
+      "path": "mycelium",
+      "migration_count": 28
+    },
+    "gaot_harness": {
+      "source": "/home/hermes/gaot-verify/gaot-harness",
+      "commit": "3e27af271bb5a6c2dc46b5083e3ea827e1f078bc",
+      "path": "gaot-harness",
+      "contract_version": "1.4.0"
+    },
+    "gaot_kernel": {
+      "source": "/home/hermes/gaot-verify/_warehouse/tools/gaot1",
+      "path": "_warehouse/tools/gaot1",
+      "actual_sha256": {
+        "runner.py": "0a5d4a7a62711729c0d1dbd0f441a4d573f73a5ef47047287a7898426c64585a",
+        "inbox.py": "4d46b763ca13e9d75828aa2f65292f87e27558b21e3118ae27a0b5e5cb84db34",
+        "benchmark.py": "26a515c1231970cc2e3b224febe56e2eb805efe5bd5f57b321ba0ff0563f8552",
+        "verify_run.py": "99ddb59a6799f052d5ffd92290c596b956d6899f8927cc28f78ae1f734327778",
+        "boundary_control.py": "abb5574606363334752756a312468c5824248fc728436956fa95aaced6404578"
+      },
+      "declared_pins": {
+        "runner.py": "0a5d4a7a62711729c0d1dbd0f441a4d573f73a5ef47047287a7898426c64585a",
+        "inbox.py": "4d46b763ca13e9d75828aa2f65292f87e27558b21e3118ae27a0b5e5cb84db34",
+        "benchmark.py": "26a515c1231970cc2e3b224febe56e2eb805efe5bd5f57b321ba0ff0563f8552",
+        "verify_run.py": "15035b2b7ca6a6dd6e7f617f96a5abf61ed881e882ac22a84828770673cb4a7f"
+      },
+      "drift": {
+        "runner.py": {
+          "declared": "0a5d4a7a62711729c0d1dbd0f441a4d573f73a5ef47047287a7898426c64585a",
+          "actual": "0a5d4a7a62711729c0d1dbd0f441a4d573f73a5ef47047287a7898426c64585a",
+          "matches": true
+        },
+        "inbox.py": {
+          "declared": "4d46b763ca13e9d75828aa2f65292f87e27558b21e3118ae27a0b5e5cb84db34",
+          "actual": "4d46b763ca13e9d75828aa2f65292f87e27558b21e3118ae27a0b5e5cb84db34",
+          "matches": true
+        },
+        "benchmark.py": {
+          "declared": "26a515c1231970cc2e3b224febe56e2eb805efe5bd5f57b321ba0ff0563f8552",
+          "actual": "26a515c1231970cc2e3b224febe56e2eb805efe5bd5f57b321ba0ff0563f8552",
+          "matches": true
+        },
+        "verify_run.py": {
+          "declared": "15035b2b7ca6a6dd6e7f617f96a5abf61ed881e882ac22a84828770673cb4a7f",
+          "actual": "99ddb59a6799f052d5ffd92290c596b956d6899f8927cc28f78ae1f734327778",
+          "matches": false
+        },
+        "boundary_control.py": {
+          "declared": null,
+          "actual": "abb5574606363334752756a312468c5824248fc728436956fa95aaced6404578",
+          "matches": false
+        }
+      }
+    }
+  },
+  "stage0_notes": [
+    "Console commit is the clean remote branch with credentials removed.",
+    "Mycelium source is the laptop MYCI Company copy at fc86b57; it is not yet deployed to the VPS.",
+    "Harness and kernel are source snapshots from the VPS gaot-verify tree; kernel verify_run.py differs from KERNEL_PINS.json and must be re-pinned after review.",
+    "Separate database, real Mycelium deployment, harness/kernel wiring, build artifact and A1-A10 evidence are Stages 1-4."
+  ]
+}

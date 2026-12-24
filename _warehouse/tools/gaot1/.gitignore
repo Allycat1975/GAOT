@@ -1,0 +1,41 @@
+# GAOT harness kernel -- ignore rules
+#
+# runs/ and inbox/ are RUNTIME EVIDENCE, not source. The kernel writes them as it
+# executes (one directory per run under runs/, one question file per escalation
+# under inbox/open/, answered/ once the planner responds). They are cited by path
+# from run logs, verify_run.py output and the incident record, and they are
+# hundreds of megabytes of tool output. Putting them under version control would
+# bury the ~80 KB of kernel source in ~9 MB of transcripts, make every diff
+# unreadable, and imply the evidence is reconstructible from source -- it is not.
+# Evidence is preserved in place and referenced by path. Only source lives here.
+
+# Runtime evidence
+runs/
+inbox/open/
+inbox/answered/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+
+# Pre-patch backup copies (runner.py.pre-<tag>-<date>). These are ad-hoc rescue
+# copies, not history -- git is now the store of record for prior states, so these
+# must never be committed alongside the file they shadow.
+*.pre-*
+
+# Local-only / machine-specific state
+.local-*
+*.local
+
+# Temp and editor debris
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+*.swp
+.DS_Store
+Thumbs.db

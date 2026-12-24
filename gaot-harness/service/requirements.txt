@@ -1,0 +1,8 @@
+# gaot-harness service — runtime dependencies.
+# Python 3.11+ (this tree is exercised on 3.14). Tests use stdlib unittest.
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.5
+
+# Test client transport (imported by fastapi.testclient).
+httpx>=0.27

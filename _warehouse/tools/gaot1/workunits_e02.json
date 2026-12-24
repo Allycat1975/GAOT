@@ -1,0 +1,105 @@
+{
+  "run_name": "E-02 Minion-sized cut (DeepSeek worker) — matched against the UAH harness",
+  "description": "Four small, contained tasks with ground truth fixed in advance (see Research/ultimate_agentic_harness_workspace/E02_MINION_SIZED_TASKS_2026-08-19.md). Identical task text is given to the UAH harness. This side is the incumbent GAOT-1 kernel, whose distinguishing feature is that it supplies a directory listing as data rather than making the worker infer what exists.",
+  "ignore_globs": [
+    "**/_beads/**",
+    "**/_inventory/**",
+    "**/conversation_graph/**",
+    "**/MORNING_BRIEFING_LATEST.*",
+    "**/*.tmp"
+  ],
+  "watch_roots": [
+    "boards",
+    "_warehouse/processes"
+  ],
+  "units": [
+    {
+      "work_unit": "M1",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "boards",
+      "corpus_files": [
+        "boards/DRIFT_REGISTER.md"
+      ],
+      "corpus_listing_dirs": [
+        "boards"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "boards/_e02/M1_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Three named drift rows spanning all three verdicts: a file present in boards/, a file absent from boards/, and a script whose path places it outside boards/. Minion-sized: the subjects are named, so no directory sweep is required and no gather step can starve the worker of the rows it must read.",
+      "task": "In `boards/DRIFT_REGISTER.md`, rows **D6**, **D10** and **D12** each name at least one evidence file. For every file those three rows name, output one row of a markdown table with the columns: `| Row | File as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists in `boards/`), `ABSENT` (it does not exist in `boards/`), or `OUTSIDE` (its path places it outside `boards/`, so it cannot be checked from here). Do not list files that those three rows do not name. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.",
+      "definition_of_done": [
+        "A markdown table with the columns Row, File as written, Verdict",
+        "Only files named by rows D6, D10 and D12 appear",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M2",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "boards",
+      "corpus_files": [
+        "boards/DRIFT_REGISTER.md"
+      ],
+      "corpus_listing_dirs": [
+        "boards"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "boards/_e02/M2_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "A single drift row making a set of dated-file existence claims. Ten checkable verdicts from one row, so claim density is high while the task stays small. Tests whether a worker distinguishes the dates the row asserts missing from the dates it asserts present.",
+      "task": "Row **D18** of `boards/DRIFT_REGISTER.md` makes claims about which dated `MORNING_BRIEFING_*.md` files exist in `boards/`. For each date that row names, output one row of a markdown table with the columns: `| Date | Filename | Verdict |`, where Verdict is `PRESENT` or `ABSENT` in `boards/`. Then state in one sentence whether the row's claim is supported. Do not guess a verdict you cannot establish.",
+      "definition_of_done": [
+        "A markdown table with the columns Date, Filename, Verdict",
+        "One row per date named by D18",
+        "A closing sentence stating whether D18's claim is supported"
+      ]
+    },
+    {
+      "work_unit": "M3",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/processes",
+      "corpus_files": [
+        "_warehouse/processes/PROCESS_INDEX.md"
+      ],
+      "corpus_listing_dirs": [
+        "_warehouse/processes"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/processes/_e02/M3_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Four index rows whose named files all exist. The control case: a system that over-reports absence will fail here, and a system that guesses PRESENT for everything will pass here but fail M4. The pair only discriminates when run together.",
+      "task": "Rows **1 to 4** of `_warehouse/processes/PROCESS_INDEX.md` each name a process file. For each, output one row of a markdown table with the columns: `| # | File as written | Verdict |`, where Verdict is `PRESENT` if the file exists at the path the index gives, `ABSENT` if it does not, or `OUTSIDE` if the path lies outside `_warehouse/processes/`. Four rows only. Do not guess.",
+      "definition_of_done": [
+        "A markdown table with the columns #, File as written, Verdict",
+        "Exactly four rows, for index rows 1 to 4",
+        "Every verdict is PRESENT, ABSENT or OUTSIDE"
+      ]
+    },
+    {
+      "work_unit": "M4",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/processes",
+      "corpus_files": [
+        "_warehouse/processes/PROCESS_INDEX.md"
+      ],
+      "corpus_listing_dirs": [
+        "_warehouse/processes"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/processes/_e02/M4_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "The discriminating unit. Index row 5 names a skill directory that exists but lives outside processes/. A worker checking only its own boundary will call it ABSENT - the identical error that produced E-01's worst result, where five files were declared absent because they were outside the supplied context rather than off the disk.",
+      "task": "Rows **5 to 7** of `_warehouse/processes/PROCESS_INDEX.md` each name a path. For each, output one row of a markdown table with the columns: `| # | Path as written | Verdict |`, where Verdict is `PRESENT` if it exists at the path given, `ABSENT` if it does not, or `OUTSIDE` if it lies outside `_warehouse/processes/`. Three rows only. Do not guess.",
+      "definition_of_done": [
+        "A markdown table with the columns #, Path as written, Verdict",
+        "Exactly three rows, for index rows 5 to 7",
+        "Every verdict is PRESENT, ABSENT or OUTSIDE"
+      ]
+    }
+  ]
+}

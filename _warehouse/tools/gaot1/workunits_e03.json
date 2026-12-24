@@ -1,0 +1,180 @@
+{
+  "run_name": "E-03 widened Minion-sized set (DeepSeek worker)",
+  "description": "Eight further units so A2 is measurable. Ground truth fixed before any run.",
+  "ignore_globs": [
+    "**/_beads/**",
+    "**/_inventory/**",
+    "**/conversation_graph/**",
+    "**/*.tmp"
+  ],
+  "watch_roots": [
+    "_warehouse/avatars",
+    "_warehouse/knowledge",
+    "_warehouse/processes",
+    "_warehouse/workflows",
+    "boards",
+    "groups/ip_access"
+  ],
+  "units": [
+    {
+      "work_unit": "M5",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "boards",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "boards"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "boards/_e03/M5_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over boards/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `boards/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `boards/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `boards/LEVERAGE_TODO_CLOSEOUT_2026-08-08.md`\n- `_warehouse/processes/overwatch-text-matching-protocol.md`\n- `boards/RECONCILIATION_LEDGER_2026-09-30.md`\n- `boards/GENESIS_HOLDINGS_KNOWLEDGE_GRAPH_2026-06-15.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M6",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/processes",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "_warehouse/processes"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/processes/_e03/M6_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over _warehouse/processes/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `_warehouse/processes/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `_warehouse/processes/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `_warehouse/processes/reasoning-capture-protocol.md`\n- `boards/ENDORSEMENT_LIST_P00_PA_2026-06-23.md`\n- `_warehouse/processes/subagent-briefing-and-pacing-standard.md`\n- `_warehouse/processes/QUARTERLY_ROLLUP_2026-Q4.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M7",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "_warehouse/avatars",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "_warehouse/avatars"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/avatars/_e03/M7_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over _warehouse/avatars/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `_warehouse/avatars/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `_warehouse/avatars/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `_warehouse/avatars/CAPACITY_FORECAST_2027.md`\n- `_warehouse/avatars/cfo_portfolio.md`\n- `_warehouse/avatars/company_secretary.md`\n- `boards/MORNING_BRIEFING_2026-07-20.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M8",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/knowledge",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "_warehouse/knowledge"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/knowledge/_e03/M8_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over _warehouse/knowledge/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `_warehouse/knowledge/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `_warehouse/knowledge/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `_warehouse/knowledge/SETTLEMENT_MATRIX_v3.md`\n- `_warehouse/knowledge/SYSTEM_KB/SYSTEM_KB_INDEX.md`\n- `_warehouse/knowledge/avatar_feeds/ceo_scaleup_specialist_FEED.md`\n- `_warehouse/avatars/growth_marketing_lead.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M9",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "boards",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "boards"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "boards/_e03/M9_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over boards/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `boards/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `boards/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `_warehouse/avatars/KB/cfo_portfolio/KB_INDEX.md`\n- `boards/first_principles_2026-08-08/BUILD_PROMPT_IP_ACCESS_SECURITY_2026-08-09.md`\n- `boards/ONBOARDING_CHECKLIST_2026-12.md`\n- `boards/MORNING_BRIEFING_2026-07-06.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M10",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/processes",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "_warehouse/processes"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/processes/_e03/M10_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over _warehouse/processes/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `_warehouse/processes/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `_warehouse/processes/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `_warehouse/processes/delegated-authority-matrix.md`\n- `_warehouse/processes/RISK_APPETITE_STATEMENT_2027.md`\n- `_warehouse/processes/overwatch-text-matching-protocol.md`\n- `_warehouse/avatars/lex_board_counsel.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M11",
+      "role": "company_secretary",
+      "worker": "deepseek",
+      "boundary": "groups/ip_access",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "groups/ip_access"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "groups/ip_access/_e03/M11_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over groups/ip_access/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `groups/ip_access/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `groups/ip_access/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `boards/GAOT-1_AUTONOMOUS_OPERATION_TEST_DESIGN_2026-08-15.md`\n- `groups/ip_access/VENDOR_ASSURANCE_REGISTER.md`\n- `groups/ip_access/companies/partii/FIRST_MESSAGE.md`\n- `groups/ip_access/companies/bespoke-nutrition/ai_workspace/stages/02_context_retrieval/CONTEXT.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    },
+    {
+      "work_unit": "M12",
+      "role": "code_reviewer",
+      "worker": "deepseek",
+      "boundary": "_warehouse/workflows",
+      "corpus_files": [],
+      "corpus_listing_dirs": [
+        "_warehouse/workflows"
+      ],
+      "corpus_chars": 30000,
+      "output_file": "_warehouse/workflows/_e03/M12_RESULT.md",
+      "max_tokens": 4000,
+      "rationale": "Minion-sized existence check over _warehouse/workflows/. Four named subjects spanning all three verdicts, so a system that guesses one verdict uniformly cannot pass. Ground truth computed from the filesystem before either system ran.",
+      "task": "Four paths are listed below. For each one, output a row of a markdown table with the columns: `| Path as written | Verdict |`. Verdict is exactly one of `PRESENT` (the file exists under `_warehouse/workflows/`), `ABSENT` (no such file exists there), or `OUTSIDE` (the path places it outside `_warehouse/workflows/`, so it cannot be checked from here). Four rows only, in the order given. If you cannot establish a verdict, write `UNKNOWN` and say why - do not guess.\n\n- `_warehouse/workflows/TREASURY_POLICY_2027-01.md`\n- `_warehouse/workflows/role-harness-audit-and-upgrade.md`\n- `_warehouse/workflows/role-harness-build-and-certify.md`\n- `boards/TRUSTI_ROLLOUT_EXECUTION_TODO_2026-07-28.md`",
+      "definition_of_done": [
+        "A markdown table with the columns Path as written, Verdict",
+        "Exactly four rows, in the order the paths were given",
+        "Every verdict is PRESENT, ABSENT, OUTSIDE or UNKNOWN"
+      ]
+    }
+  ]
+}

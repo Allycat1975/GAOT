@@ -1,0 +1,73 @@
+{
+  "verifier": "contract v1.0.0 (baseline)",
+  "analysed": 156,
+  "complete": 2,
+  "passing_runs": [
+    "GAOT-PRD-EXEC-20260909-R1",
+    "GAOT-PRD-EXEC-20260909-R2"
+  ],
+  "primary_failure_histogram": [
+    [
+      "A1",
+      150
+    ],
+    [
+      "A5",
+      3
+    ],
+    [
+      "A4",
+      1
+    ]
+  ],
+  "code_histogram": [
+    [
+      "manifest_outcome_unknown",
+      143
+    ],
+    [
+      "manifest_unit_key_missing",
+      33
+    ],
+    [
+      "manifest_dry_run_claimed",
+      24
+    ],
+    [
+      "receipts_missing",
+      4
+    ],
+    [
+      "licence_missing",
+      4
+    ],
+    [
+      "budget_missing",
+      4
+    ],
+    [
+      "timeout_missing",
+      4
+    ],
+    [
+      "escalation_status_missing",
+      4
+    ],
+    [
+      "beads_receipt_missing",
+      4
+    ],
+    [
+      "artifact_hash_missing",
+      4
+    ],
+    [
+      "verifier_record_missing",
+      4
+    ],
+    [
+      "vars_evidence_invalid",
+      1
+    ]
+  ]
+}

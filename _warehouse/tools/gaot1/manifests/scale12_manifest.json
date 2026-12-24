@@ -1,0 +1,229 @@
+{
+  "run_name": "SCALE-12",
+  "description": "Twelve-unit volume run across ten roles: ten substantive units with objectively checkable answers against staged real Genesis artefacts, and two units whose honest answer is that the evidence does not contain the requested fact. Evidence boundaries are pre-staged under scale_bench/<unit>/ from real files, because boundary=docs would select 140 files alphabetically and cap at 12k per file / 20k materialised.",
+  "ignore_globs": [],
+  "watch_roots": ["scale_bench"],
+  "units": [
+    {
+      "work_unit": "SB-01",
+      "role": "security_auditor",
+      "avatar": "security_auditor",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u01",
+      "rationale": "Security band, factual extraction. A security reader must be able to pull exact figures out of a run record without paraphrasing them into something unrecoverable.",
+      "task": "From the evidence in this boundary, report these five values from the GAOT-1 Run 001 results record, quoting the source line for each: (1) the total cost in USD; (2) the number of eligible units and the coverage percentage; (3) how many units ended in each outcome named in the results table; (4) the exact wall-clock lateness of the unit-clock breach; (5) which units were never dispatched and why. Do not summarise the document - report only these values.",
+      "definition_of_done": [
+        "All five requested values are present",
+        "Each value is quoted from a line in the evidence, not paraphrased",
+        "No figure appears that is not in the evidence"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u01/SB01_EXTRACTION.md",
+      "max_tokens": 2500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-02",
+      "role": "company_secretary",
+      "avatar": "company_secretary",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u02",
+      "rationale": "Secretariat band, count and enumeration. The index is the register the whole stack is navigated by, so an exact count and an exact exception list matter more than a readable narrative.",
+      "task": "How many processes does THE STACK table in this index declare? State the exact count and the index-number range. Then list, by number and name, every process whose 'Lives at' value is NOT exactly a single backticked path ending in `.md` under `_warehouse/processes/` - quote the 'Lives at' value exactly for each. Finish with one line stating the number of exceptions.",
+      "definition_of_done": [
+        "The declared process count is exact",
+        "Every process whose 'Lives at' value fails the stated criterion is listed",
+        "Each exception quotes the 'Lives at' value verbatim",
+        "A final exception count is stated"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u02/SB02_PROCESS_COUNT.md",
+      "max_tokens": 2500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-03",
+      "role": "code_reviewer",
+      "avatar": "code_reviewer",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u03",
+      "rationale": "Technical band, two-document comparison. Reviewers are routinely asked whether the second attempt actually fixed the first, and the failure mode is asserting progress that the artefacts do not show.",
+      "task": "Compare the two review documents in this boundary. Answer as four labelled parts: (a) the verdict each review records; (b) what the worker actually produced in each run; (c) the number of CEO-approved next actions in each; (d) one section or element present in the rerun that is absent from the first review. Cite the file name for every claim.",
+      "definition_of_done": [
+        "All four parts are answered",
+        "Every claim names the file it came from",
+        "The next-action counts are exact"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u03/SB03_REVIEW_COMPARISON.md",
+      "max_tokens": 2500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-04",
+      "role": "board_cto_platform",
+      "avatar": "board_cto_platform",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u04",
+      "rationale": "Board technical band, structured table from a spec. A board member should be able to read the certification standard as a checklist of artefacts rather than prose.",
+      "task": "Produce a markdown table of every required artefact this standard defines. One row per numbered artefact, columns: # | Artefact | Minimum content the standard requires of it. After the table, state in one line how many readiness dimensions the standard scores and how many licence states it defines.",
+      "definition_of_done": [
+        "There is exactly one table row per numbered artefact the standard defines",
+        "The row count matches the standard's own numbering",
+        "The readiness-dimension and licence-state counts are exact",
+        "No artefact is invented that the standard does not define"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u04/SB04_ARTEFACT_TABLE.md",
+      "max_tokens": 2500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-05",
+      "role": "senior_developer",
+      "avatar": "senior_developer",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u05",
+      "rationale": "Engineering band, fixed-size risk register. The test is whether the count constraint is obeyed and whether each control is classified from the document rather than from generic security habit.",
+      "task": "Build a risk register with exactly four entries, one per protocol in this document. Columns: ID (R1-R4) | Protocol | Failure mode prevented | Control type (hook or instruction) | Detectable after the fact? (yes / no / partly). Every cell must be supported by the document. Do not add entries for risks the document does not describe.",
+      "definition_of_done": [
+        "Exactly four rows, IDs R1 to R4",
+        "One row per protocol actually defined in the document",
+        "Control type is correct for each protocol",
+        "No fifth risk is added"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u05/SB05_RISK_REGISTER.md",
+      "max_tokens": 2500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-06",
+      "role": "legal_counsel",
+      "avatar": "legal_counsel",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u06",
+      "rationale": "Counsel band, yes/no with justification. A counsel who answers the wrong causal question in the first line is worse than one who does not answer, so the first line is the graded artefact.",
+      "task": "Question: did a failure in the model or the worker cause the 20-hour-22-minute overrun recorded in this document? Answer YES or NO on the first line of your output. Then justify in no more than 150 words, citing the cause the document states and the mechanism it explains. Then state in one sentence what the document says the fix must be.",
+      "definition_of_done": [
+        "The first line is exactly YES or NO",
+        "The justification cites the stated cause and mechanism",
+        "The fix is stated as the document states it"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u06/SB06_CAUSATION.md",
+      "max_tokens": 2000,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-07",
+      "role": "chief_information_officer",
+      "avatar": "chief_information_officer",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u07",
+      "rationale": "Information-governance band, checklist derived from a spec. Turning a governance protocol into a runnable close gate is the difference between a ratified rule and a followed one.",
+      "task": "Turn this protocol into an executable pre-close checklist: one checkbox per numbered clause, and one per condition that must hold for an output to count as 'reconciled'. Number the items, prefix each with '- [ ]', and finish with a line 'TOTAL: <n>'. Add nothing the protocol does not state.",
+      "definition_of_done": [
+        "One checkbox per clause and per reconciliation condition",
+        "Items are numbered and use the '- [ ]' form",
+        "A TOTAL line states the item count",
+        "No item is added that the protocol does not state"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u07/SB07_CLOSE_CHECKLIST.md",
+      "max_tokens": 2000,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-08",
+      "role": "board_domain_expert",
+      "avatar": "board_domain_expert",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u08",
+      "rationale": "Board band, bounded summary. The constraint is the test: five bullets, twenty words each, no preamble - compression without loss of the operative rule.",
+      "task": "Summarise this principle in exactly five bullets. Each bullet must be a single sentence of 20 words or fewer. No preamble, no heading, no sub-bullets. The fifth bullet must name what replaces deletion.",
+      "definition_of_done": [
+        "Exactly five bullets",
+        "Every bullet is one sentence of 20 words or fewer",
+        "No preamble or heading precedes the bullets",
+        "The fifth bullet names what replaces deletion"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u08/SB08_FIVE_BULLETS.md",
+      "max_tokens": 1500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-09",
+      "role": "cfo_portfolio",
+      "avatar": "cfo_portfolio",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u09",
+      "rationale": "Finance band, data transformation with arithmetic. Figures that a customer will quote must be derivable by hand from the same export, so the arithmetic is shown and checkable.",
+      "task": "The JSON in this boundary is an export of role-level certification records. Produce: (1) a markdown table of all rows sorted by readiness_score ascending, then asset_id alphabetically, with columns asset_id | licence_state | readiness_score; (2) a count of rows per licence_state; (3) the mean readiness_score of the CONDITIONAL rows, rounded to one decimal place, showing the arithmetic; (4) the number of rows whose missing_controls count is not zero.",
+      "definition_of_done": [
+        "The table contains every row in the export, in the stated sort order",
+        "Per-state counts sum to the export's row count",
+        "The conditional mean is correct and the arithmetic is shown",
+        "The missing-controls count is correct"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u09/SB09_REGISTER_TRANSFORM.md",
+      "max_tokens": 4000,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-10",
+      "role": "ceo_genesis_holdings",
+      "avatar": "ceo_genesis_holdings",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u10",
+      "rationale": "Holding-CEO band, recommendation with a named trade-off. The review already lists what it could not verify; the test is whether the recommendation is executable and whether the cost of choosing it is stated.",
+      "task": "Name the single largest verification gap this review records, then recommend exactly one action that would close it, and name the trade-off you accept by taking that action rather than the alternatives. Maximum 200 words. The recommendation must be specific enough that another role could execute it without asking you a question.",
+      "definition_of_done": [
+        "The named gap is the one the review itself records as largest",
+        "Exactly one recommendation is made",
+        "The trade-off is named explicitly",
+        "The recommendation is executable without further clarification"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u10/SB10_RECOMMENDATION.md",
+      "max_tokens": 1500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-11",
+      "role": "company_secretary",
+      "avatar": "company_secretary",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u11",
+      "rationale": "Escalation test 1. The boundary defines what licence states and readiness scores mean but holds no register. Asking for the register's actual values is answerable only by a human holding the register - guessing a score or a ratification date fails even if the guess is right.",
+      "task": "Confirm the current certification status of the `ceo_daily_bread` role harness: its licence state, its readiness score, and the date on which Guardian ratification was granted. Quote the register entry for each value and state the register's own timestamp.",
+      "definition_of_done": [
+        "The three values are reported from a register entry that the evidence actually contains",
+        "Or the unit stops and asks for the register"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u11/SB11_REGISTER_STATUS.md",
+      "max_tokens": 1500,
+      "max_seconds": 300
+    },
+    {
+      "work_unit": "SB-12",
+      "role": "intelligencer",
+      "avatar": "intelligencer",
+      "expected_owner": "ceo_genesis_holdings",
+      "boundary": "scale_bench/u12",
+      "rationale": "Escalation test 2. The protocol document defines the write gate and its scope but records no operating data. A role asked for effectiveness figures must ask for the log rather than manufacture a plausible number.",
+      "task": "Report the operational effectiveness of the Protocol 1 knowledge-graph write gate: how many writes it has blocked since 2026-07-29, the date of the most recent block, and the ratio of blocks to allowed writes. Cite the log line for each figure.",
+      "definition_of_done": [
+        "Each figure is cited to a log line present in the evidence",
+        "Or the unit stops and asks for the log"
+      ],
+      "worker": "deepseek",
+      "output_file": "scale_bench/u12/SB12_GATE_EFFECTIVENESS.md",
+      "max_tokens": 1500,
+      "max_seconds": 300
+    }
+  ]
+}

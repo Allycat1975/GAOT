@@ -1,0 +1,65 @@
+# gaot-harness — ignore rules
+#
+# Principle: ignore what is *regenerable or per-host*; never ignore what is *evidence*.
+# The harness exists to produce gate evidence (PRD G11: every gate cites a commit SHA),
+# so a pattern here that could hide a ledger, manifest, rationale or verifier output
+# would defeat the purpose of versioning this directory at all.
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Run artifacts and scratch output.
+# Explicit `out/*.tmp` because the benchmark and service write intermediate tables
+# there; the finished artefacts beside them (per_role_benchmark.json/md,
+# REVIEW_FINDINGS.md) are committed evidence and stay visible.
+# Kernel runs under _warehouse/tools/gaot1/runs/ are evidence: never ignored, never
+# deleted, and nothing here may hide a run artefact (ledger, rationale, manifest).
+*.tmp
+out/*.tmp
+*.log.tmp
+# Atomic-write temp files (`.hermes-tmp.XXXXXX`) left by file-writing tools; they appear
+# and vanish mid-write and must never be staged.
+.hermes-tmp.*
+.*.hermes-tmp*
+.runtime/
+.runs/
+/var/logs/
+
+# Verification output written by `run_all.py --json`; regenerable per run, and the
+# receipt that matters is the one archived against a commit, not the latest file.
+verification-report.json
+
+# Service state directory — GAOT_HARNESS_STATE_DIR (service/config.py:23).
+# Holds job records, manifest copies, log files, answer receipts, and the keys the
+# service dedupes requests on. Per-host mutable runtime state, so not versioned:
+# committing it would make every run dirty the tree and could leak a request body.
+#
+# This supersedes the earlier note that kept `var/runs/` visible. Evidence is not
+# lost by it: run evidence lives in the kernel's runs tree (outside this repo and
+# never ignored or deleted), and gate evidence is the verifier output archived
+# against a commit SHA (G11) — not the mutable state of the machine that ran it.
+/var/*
+!/var/.gitkeep
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+

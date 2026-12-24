@@ -1,0 +1,117 @@
+# /v1/health tenancy fix — apply with:  git apply docs/health-tenant-fix.patch
+#
+# Why a patch and not an edit: apps/mycelium-api/src/main.ts:60-83 (the health
+# port's counter query) is owned by another workstream. Nothing else in the tree
+# changes.
+#
+# Part 1 adds mycelium.health_snapshot(): a SECURITY DEFINER function that reads
+# the three counters across tenants on purpose, so the answer does not depend on
+# which role the API happens to connect as. Part 2 makes the health port call it
+# instead of running the subselects itself.
+#
+# Apply and verify:
+#   git apply docs/health-tenant-fix.patch
+#   turbo run typecheck
+#   curl -s -H "authorization: Bearer <token>" localhost:8787/v1/health | jq
+#      -> status "live" and counts that match a direct service-wide count
+# The patch is additive: without migration 000027 the call fails, the endpoint
+# reports "degraded" (never "live"), which is the same fail-closed shape the
+# existing code has.
+
+diff --git a/migrations/000027_health_snapshot.sql b/migrations/000027_health_snapshot.sql
+new file mode 100644
+--- /dev/null
++++ b/migrations/000027_health_snapshot.sql
+@@ -0,0 +1,43 @@
++-- 000027_health_snapshot.sql
++-- Service-wide counters for GET /v1/health.
++--
++-- Why a function and not three subselects in the API: /v1/health is an
++-- unauthenticated probe that names no tenant, so its numbers are aggregates over
++-- every organisation. Read as plain SQL from the API's connection they were
++-- neither: under a non-owner role `current_organisation_id()` is unset, the
++-- `tenant_isolation` policy on mycelium.runs / .escalations / .run_receipts
++-- compares against NULL and every row is filtered out, so the endpoint reported
++-- zeros however much work was pending; under the owner role — which is what
++-- DATABASE_URL usually is, and migrations 000014/000022/000023 ENABLE but never
++-- FORCE row security — the same query counted every tenant's rows and reported
++-- them as one organisation's. The same code therefore meant two different things
++-- depending on the deployment.
++--
++-- SECURITY DEFINER makes the reading explicit and stable: the function runs with
++-- the rights of the role that applied this migration, so row security does not
++-- filter it in either direction, whichever role the API connects as. It returns
++-- three numbers and no identifier, so it cannot be used to address or discover
++-- another tenant. If the API is ever deployed under a role other than the
++-- migration owner, grant it explicitly:
++--   GRANT EXECUTE ON FUNCTION mycelium.health_snapshot() TO <api_role>;
++
++CREATE OR REPLACE FUNCTION mycelium.health_snapshot()
++RETURNS TABLE (last_run_at timestamptz, pending_escalations bigint, unreceipted_runs bigint)
++LANGUAGE sql
++STABLE
++SECURITY DEFINER
++-- Hardened search_path: every object below is schema-qualified, so the only
++-- thing this can resolve through the path is the catalogue itself.
++SET search_path = pg_catalog, pg_temp
++AS $$
++    SELECT
++        -- lastRunAt is when a run last started; terminality is read from
++        -- completed_at, not a status list, so a widening of
++        -- mycelium.runs.status (000024) cannot quietly drop rows from the count.
++        (SELECT max(coalesce(started_at, created_at)) FROM mycelium.runs),
++        (SELECT count(*) FROM mycelium.escalations WHERE status = 'PENDING'),
++        (SELECT count(*) FROM mycelium.runs r
++           WHERE r.completed_at IS NOT NULL
++             AND r.status <> 'SUCCEEDED'
++             AND NOT EXISTS (SELECT 1 FROM mycelium.run_receipts rr WHERE rr.run_id = r.id));
++$$;
+diff --git a/apps/mycelium-api/src/main.ts b/apps/mycelium-api/src/main.ts
+--- a/apps/mycelium-api/src/main.ts
++++ b/apps/mycelium-api/src/main.ts
+@@ -58,14 +58,22 @@
+       return { status: "offline", version: API_VERSION, observedAt, lastRunAt: null, pendingEscalations: 0, unreceiptedRuns: 0 };
+     }
+     try {
++      // Service-wide operational counters, read through
++      // `mycelium.health_snapshot()` (migration 000027). /v1/health is
++      // unauthenticated and names no tenant, so these numbers are aggregates for
++      // a probe or a dashboard — deliberately across tenants, which is exactly
++      // why they cannot be plain table reads from here. Under a non-owner role
++      // `current_organisation_id()` is unset and the tenant_isolation policy
++      // filtered every row out, so the endpoint reported zeros however much work
++      // was pending; under the owner role — what DATABASE_URL normally is, and
++      // 000014/000022/000023 only ENABLE, never FORCE, row security — the same
++      // query counted every tenant's rows and reported them as if they were one
++      // organisation's. Neither reading is the one this endpoint claims. The
++      // function is SECURITY DEFINER, so it returns the same three numbers
++      // whichever role the process connects as, and returns no identifier that
++      // could address another tenant.
+       const { rows } = await sql<{ last_run_at: Date | null; pending_escalations: string; unreceipted_runs: string }>`
+-        select
+-          (select max(coalesce(started_at, created_at)) from mycelium.runs) as last_run_at,
+-          (select count(*) from mycelium.escalations where status = 'PENDING') as pending_escalations,
+-          (select count(*) from mycelium.runs r
+-             where r.completed_at is not null
+-               and r.status <> 'SUCCEEDED'
+-               and not exists (select 1 from mycelium.run_receipts rr where rr.run_id = r.id)) as unreceipted_runs
++        select last_run_at, pending_escalations, unreceipted_runs from mycelium.health_snapshot()
+       `.execute(db);
+       const row = rows[0];
+       return {
+@@ -77,8 +85,13 @@
+         unreceiptedRuns: Number(row?.unreceipted_runs ?? 0),
+       };
+     } catch {
+-      // The harness-contract tables arrive with migration 000023; until then the
+-      // service is up but its harness fields are unknown.
++      // Not measured — and not a measurement of zero either. `status` is the
++      // signal: `degraded` says the harness counters are unknown (a database
++      // without 000027, or the function refusing), `offline` above says the
++      // database itself is unreachable. The two zeros are placeholders that keep
++      // the wire shape stable for existing consumers; a client that reads the
++      // numbers without reading `status` is looking at an all-clear that was
++      // never measured, which is why the two states are never merged.
+       return { status: "degraded", version: API_VERSION, observedAt, lastRunAt: null, pendingEscalations: 0, unreceiptedRuns: 0 };
+     }
+   },

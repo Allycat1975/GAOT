@@ -1,0 +1,676 @@
+{
+  "contract": "gaot-run-contract",
+  "version": "1.4.0",
+  "issued": "2026-10-26",
+  "authority": {
+    "prd": "docs/2026-10-26-gaot-harness-prd.md",
+    "section": "4. Run contract v1 \u2014 the thirteen artefacts",
+    "invariants": [
+      3,
+      10,
+      11
+    ],
+    "source_requirement": "docs/GAOT_RELIABILITY_REPAIR_PRD_2026-09-09.md:54 (FR-9)",
+    "workstream": "W3 \u2014 run contract + verifier"
+  },
+  "scope": "One completed run directory. Completeness only: a PASS here is not acceptance.",
+  "acceptance": {
+    "claimed_by_verifier": false,
+    "rule": "A completion claim is made by the verifier, never by the runner; an accepted run is claimed by nobody but the Guardian.",
+    "verifier_output_must_say": "COMPLETENESS PASS \u2014 not acceptance; Guardian verdict required"
+  },
+  "severity_levels": {
+    "blocking": "artefact absent, empty, malformed or internally contradictory -> verifier exit 1",
+    "warning": "recorded as a finding, does not change the exit code"
+  },
+  "exit_codes": {
+    "0": "all blocking artefacts present and valid",
+    "1": "at least one blocking artefact failed",
+    "2": "invocation error (run directory or contract not found, or contract version not implemented)"
+  },
+  "field_aliases": {
+    "units[].licence": [
+      "licence",
+      "licence_receipt"
+    ],
+    "units[].provider_receipt": [
+      "provider_receipt",
+      "provider_receipts"
+    ],
+    "units[].artifact.sha256": [
+      "artifact.sha256",
+      "artifact_hash"
+    ]
+  },
+  "outcome_enum": [
+    "completed_unaided",
+    "dry_run_wiring",
+    "refused_licence",
+    "not_started_budget",
+    "not_started_run_clock",
+    "escalated",
+    "escalated_and_resolved",
+    "escalated_unanswered",
+    "halted_stuck",
+    "timeout",
+    "provider_failure",
+    "planner_contract_violation",
+    "invalid_output_contract",
+    "evidence_incomplete",
+    "skipped_resume",
+    "route_ambiguous",
+    "route_refused",
+    "control_mismatch",
+    "waived",
+    "error"
+  ],
+  "ledger_kinds": [
+    "run/start",
+    "unit/intent",
+    "unit/skipped",
+    "unit/start",
+    "capture/limits",
+    "unit/outcome",
+    "unit/classified",
+    "unit/interrupted",
+    "rollback/performed",
+    "rollback/unavailable",
+    "run/end"
+  ],
+  "artefacts": [
+    {
+      "id": "A1",
+      "name": "manifest",
+      "prd_row": 1,
+      "path": "manifest.json",
+      "field": null,
+      "check_type": "file_bytes+json_schema",
+      "severity": "blocking",
+      "depends_on": [],
+      "codes": [
+        "manifest_missing",
+        "manifest_empty",
+        "manifest_unreadable",
+        "manifest_not_object",
+        "manifest_run_id_invalid",
+        "manifest_units_missing",
+        "manifest_unit_duplicate",
+        "manifest_unit_key_missing",
+        "manifest_outcome_unknown",
+        "manifest_timestamp_invalid",
+        "manifest_dry_run_claimed",
+        "unit_not_dispatched_but_claims_work",
+        "unit_stop_reason_missing",
+        "run_dispatched_nothing"
+      ],
+      "warn_codes": [
+        "manifest_input_not_supplied"
+      ],
+      "byte_check": "File must exist and be >0 bytes; bytes must decode as UTF-8 and parse as a JSON object. Keys run_id (non-empty str), dry_run (bool), units (non-empty list), started/finished (fromisoformat-parseable) must be present. Every unit must carry work_unit, role and outcome with outcome in outcome_enum (the vocabulary the kernel actually emits, PRD \u00a72.2/\u00a712 E2); work_unit values must be unique. Unit shape depends on disposition (see unit_dispositions): a dispatched unit must also carry worker, boundary and output_file; a unit that stopped before dispatch must declare a stop outcome and record why (unit_stop_reason_missing), and a unit with no dispatch evidence that claims to have worked fails with unit_not_dispatched_but_claims_work. A run with no dispatched unit fails with run_dispatched_nothing. dry_run=true together with any completed_unaided unit is a contradiction (a dry run cannot claim completion) and fails.",
+      "pass_example": "manifest.json 3983 B: run_id=GAOT-PRD-EXEC-20260909-R1, dry_run=false, 1 unit, outcome completed_unaided"
+    },
+    {
+      "id": "A2",
+      "name": "ledger",
+      "prd_row": 2,
+      "path": "ledger.jsonl",
+      "field": "entries[].{seq,kind,payload,prev_hash,entry_hash,ts_utc}",
+      "check_type": "jsonl_hash_chain_recomputation",
+      "severity": "blocking",
+      "depends_on": [],
+      "codes": [
+        "ledger_missing",
+        "ledger_empty",
+        "ledger_line_unparseable",
+        "ledger_keys_invalid",
+        "ledger_seq_broken",
+        "ledger_genesis_broken",
+        "ledger_prev_hash_broken",
+        "ledger_entry_hash_broken",
+        "ledger_run_start_missing",
+        "ledger_run_end_missing",
+        "ledger_kind_order_broken",
+        "ledger_ts_not_monotonic",
+        "ledger_kind_unknown",
+        "intent_payload_invalid",
+        "intent_unknown_unit",
+        "ledger_missing_unit_outcomes",
+        "ledger_missing_unit_start",
+        "ledger_unknown_unit",
+        "ledger_duplicate_unit_outcomes",
+        "ledger_outcome_conflict",
+        "ledger_unit_order_broken",
+        "classified_without_jev",
+        "classified_payload_invalid",
+        "classified_unknown_unit",
+        "classified_duplicate",
+        "skipped_payload_invalid",
+        "skipped_unknown_unit",
+        "skipped_reason_missing",
+        "skipped_without_outcome",
+        "interrupted_payload_invalid",
+        "interrupted_unknown_unit",
+        "interrupted_status_invalid",
+        "interrupted_without_gap",
+        "capture_payload_invalid",
+        "capture_unknown_unit",
+        "capture_breach_unrecorded",
+        "rollback_payload_invalid",
+        "rollback_unknown_unit"
+      ],
+      "warn_codes": [
+        "ledger_no_trailing_newline"
+      ],
+      "byte_check": "Each non-empty line must parse as a JSON object with exactly the six keys. entry_hash must equal sha256_hex(utf8(prev_hash + canonical_json({seq,ts_utc,kind,payload}))) where canonical_json = json.dumps(obj, sort_keys=True, separators=(',',':'), ensure_ascii=True). The recomputation is done from the parsed payload, never read from the file: a single changed byte in a payload breaks the digest. prev_hash of seq 1 must be 64 '0' characters and every later prev_hash must equal the previous entry_hash; seq must run 1..N with no gaps; ts_utc must be non-decreasing. kinds[0]=run/start, kinds[-1]=run/end, exactly one of each, kinds drawn from {run/start,unit/intent,unit/skipped,unit/start,capture/limits,unit/outcome,unit/classified,unit/interrupted,rollback/performed,rollback/unavailable,run/end} \u2014 run/start, unit/start, unit/outcome and run/end are mandatory, unit/classified is the optional 1.2.0 addition (see A2c and version_notes), unit/intent is the 1.3.0 addition the kernel writes before dispatch (see A2d and version_notes), and the 1.4.0 additions are the durability layer's own records - unit/skipped, unit/interrupted, capture/limits and rollback/performed|unavailable (see A2e-A2h and version_notes); a unit/intent entry that names no declared unit or carries no unit_id fails with intent_payload_invalid or intent_unknown_unit, and the kind carries no coverage weight \u2014 it is not a unit/start and not a unit/outcome, so a unit recorded only as an intent still fails ledger_missing_unit_outcomes \u2014 and the set of unit/start unit_ids must equal the manifest unit set. A2b (unit coverage): the set of unit ids named by unit/start and unit/outcome entries must equal the set of work_unit ids in the manifest. A manifest unit with no unit/outcome entry is ledger_missing_unit_outcomes \u2014 blocking, because the kernel's `continue` paths (refused licence, budget breaker, route/control refusal) skip the durable write, so a refusal that was never written down is invisible to a chain check that the file is internally consistent. A ledger unit the manifest does not declare is ledger_unknown_unit; two outcomes for one unit is ledger_duplicate_unit_outcomes; an outcome payload whose 'outcome' disagrees with the manifest's is ledger_outcome_conflict; an outcome sequenced before its own unit/start is ledger_unit_order_broken. Supersedes the single coarse ledger_unit_set_mismatch code of contract 1.0.0. A2c (classification entries, the 1.2.0 delta): unit/classified is additive evidence, so a run that carries one must be a run that asked for classification. Every unit/classified entry requires the durable manifest to record jev_enabled=true; an entry in a run whose manifest never enabled classification, or whose manifest cannot be read, is a contradiction between two artefacts of the same run and fails closed with classified_without_jev (blocking) instead of being accepted as an unconstrained kind. The payload must also carry unit_id and decision_point as non-empty strings, or the entry names no unit and no decision and fails with classified_payload_invalid (blocking); recommended is free text and is not resolved against a role registry here. Without A2c a forged entry carrying a bogus role in an ordinary run passes A2 with zero codes, which is the whole of what the kind addition costs. A2 does not depend on A1: the ledger's own integrity and its unit coverage are computable from a manifest that merely parses. A1's schema findings (for example a refused unit that records no worker, boundary or output_file) must not silence the one check that can see the refusal was never written to the chain. A `unit/classified` entry must name a unit the MANIFEST declares (a refused unit has classification and no unit/start, so manifest membership is the test, not ledger membership), and at most one entry may exist per (unit_id, decision_point).",
+      "pass_example": "4 entries, chain recomputes clean: run/start a91e23\u2026 -> unit/start 134776\u2026 -> unit/outcome 1f96fb\u2026 -> run/end 7681f5\u2026",
+      "sub_checks": [
+        {
+          "id": "A2b",
+          "name": "ledger_unit_coverage",
+          "rule": "set(manifest units) == set(unit/start unit_ids) == set(unit/outcome unit_ids)",
+          "severity": "blocking",
+          "codes": [
+            "ledger_missing_unit_outcomes",
+            "ledger_missing_unit_start",
+            "ledger_unknown_unit",
+            "ledger_duplicate_unit_outcomes",
+            "ledger_outcome_conflict",
+            "ledger_unit_order_broken"
+          ],
+          "byte_check": "Read every ledger line whose kind is unit/start or unit/outcome and collect the payload unit_id (a unit-scoped entry with no unit_id names no unit and is invisible). Compare against manifest.units[].work_unit. A manifest unit absent from the unit/outcome set fails with ledger_missing_unit_outcomes: the unit was declared, dispatched or refused, and the hash-chained record does not say what happened to it. This is the check that makes the refusals countable; without it a run of 8 units with 6 outcomes and a valid chain reports PASS.",
+          "pass_example": "manifest 28 units, ledger 28 starts / 28 outcomes: A2b covered 28/28",
+          "fail_example": "manifest 8 units, ledger 7 starts / 7 outcomes: ledger_missing_unit_outcomes (WU-02 in the manifest, absent from the record)"
+        },
+        {
+          "id": "A2c",
+          "name": "ledger_classification_entries",
+          "rule": "every unit/classified entry requires manifest.jev_enabled == true and a payload whose unit_id and decision_point are non-empty strings",
+          "severity": "blocking",
+          "codes": [
+            "classified_without_jev",
+            "classified_payload_invalid",
+            "classified_unknown_unit",
+            "classified_duplicate"
+          ],
+          "byte_check": "Read every line whose kind is unit/classified. For each, read the run's durable manifest.json (the same file A1 reads, never the input manifest the runner was handed) and require its jev_enabled field to be the boolean true. An entry found in a run that never enabled classification is a contradiction: the ledger records a decision the run's own manifest says was never taken, so it fails closed with classified_without_jev rather than being admitted because the kind is declared. A manifest that cannot be read is not evidence of enablement, so it fails the same way. The payload must then carry unit_id and decision_point as non-empty strings (classified_payload_invalid); recommended is free text and is deliberately not validated against a role registry, because the contract does not own that vocabulary.",
+          "pass_example": "jev_enabled=true, unit/start 134776\u2026 -> unit/classified unit_id=WU-01 decision_point=pre_dispatch -> unit/outcome 1f96fb\u2026",
+          "fail_example": "manifest.json has no jev_enabled key and the ledger holds a unit/classified entry: classified_without_jev (forged classification); or an entry whose payload omits decision_point: classified_payload_invalid"
+        },
+        {
+          "id": "A2d",
+          "name": "ledger_unit_intent_entries",
+          "rule": "every unit/intent entry carries unit_id as a non-empty string and names a unit the durable manifest declares, and the kind is never counted as coverage",
+          "severity": "blocking",
+          "codes": [
+            "intent_payload_invalid",
+            "intent_unknown_unit"
+          ],
+          "byte_check": "Read every line whose kind is unit/intent. The kernel writes it through DurableRun.intent() (runner.py:2255) before before_unit(), so it records that a unit was about to be attempted \u2014 not that it ran. It is therefore excluded from the coverage sets of A2b: a unit with an intent and no unit/outcome still fails ledger_missing_unit_outcomes, and this sub-check cannot be satisfied in place of an outcome. The payload must carry unit_id as a non-empty string (intent_payload_invalid) and must name a unit the durable manifest declares (intent_unknown_unit); membership is tested against the manifest, like A2c, because an intent precedes any dispatch. details is the kernel's own free text and is not validated. A manifest that cannot be read is A1's finding, so membership is skipped rather than failed.",
+          "pass_example": "run/start -> unit/intent unit_id=WU-CLOSURE-PROOF -> unit/start -> unit/outcome: A2d admits the intent, A2b still requires the outcome",
+          "fail_example": "unit/intent payload {} -> intent_payload_invalid; unit/intent unit_id=WU-NOT-DECLARED in a one-unit manifest -> intent_unknown_unit"
+        },
+        {
+          "id": "A2e",
+          "name": "ledger_unit_skipped_entries",
+          "rule": "every unit/skipped entry names a declared unit, records a non-empty reason, and follows an earlier unit/outcome for that unit",
+          "severity": "blocking",
+          "codes": [
+            "skipped_payload_invalid",
+            "skipped_unknown_unit",
+            "skipped_reason_missing",
+            "skipped_without_outcome"
+          ],
+          "byte_check": "Read every line whose kind is unit/skipped. The kernel writes it through DurableRun.skip() when a resumed run declines to re-run a unit that already completed, so a skip is a claim that the work was done and the skip is a bookkeeping record - never a substitute for the outcome. The payload must carry unit_id as a non-empty string (skipped_payload_invalid) naming a unit the durable manifest declares (skipped_unknown_unit); membership is tested against the manifest, and an unreadable manifest is A1's finding so the test is skipped. A reason must be recorded as a non-empty string (skipped_reason_missing): a skip that says nothing is a unit that vanished between the manifest and the chain. A unit/outcome for the same unit_id must appear EARLIER in the ledger than the skip (skipped_without_outcome); a skip before any outcome, or for a unit with no outcome at all, records a decision that the run's own bytes do not support. The kind carries no coverage weight: it is not a unit/start and not a unit/outcome.",
+          "pass_example": "resume: unit/start -> unit/outcome -> unit/skipped unit_id=WU-01 reason=already completed -> unit/start (next unit) -> unit/outcome -> run/end",
+          "fail_example": "unit/skipped at seq 2 (no unit/outcome earlier) -> skipped_without_outcome; unit/skipped for WU-NOT-DECLARED -> skipped_unknown_unit"
+        },
+        {
+          "id": "A2f",
+          "name": "ledger_unit_interrupted_entries",
+          "rule": "every unit/interrupted entry carries status=interrupted_before_outcome and names a declared unit with an intent and no outcome",
+          "severity": "blocking",
+          "codes": [
+            "interrupted_payload_invalid",
+            "interrupted_unknown_unit",
+            "interrupted_status_invalid",
+            "interrupted_without_gap"
+          ],
+          "byte_check": "Read every line whose kind is unit/interrupted, which DurableRun.report_interrupted() writes when a resumed run finds a unit that has a unit/intent and no unit/outcome. The payload must carry unit_id as a non-empty string (interrupted_payload_invalid) naming a unit the durable manifest declares (interrupted_unknown_unit; membership is skipped when the manifest is unreadable because that is A1's finding). status must equal interrupted_before_outcome, the value INTERRUPTED_BEFORE_OUTCOME gives the finding (interrupted_status_invalid): the entry names which interruption it reports, not merely that something happened. The named unit must actually have the gap - an earlier unit/intent and no unit/outcome anywhere in the ledger (interrupted_without_gap). Recording an interruption for a unit that closed with an outcome, or for one that was never attempted, asserts a cut-off the chain refutes. The kind carries no coverage weight: a torn run still fails A2b with ledger_missing_unit_outcomes.",
+          "pass_example": "run/start -> unit/intent WU-A -> unit/interrupted WU-A status=interrupted_before_outcome -> run/end: A2f passes, A2b still reports the missing outcome",
+          "fail_example": "unit/interrupted WU-A after WU-A already has a unit/outcome -> interrupted_without_gap; payload with status=unknown -> interrupted_status_invalid"
+        },
+        {
+          "id": "A2g",
+          "name": "ledger_capture_limit_receipts",
+          "rule": "every capture/limits entry names a declared unit, declares the three limits, and names the breach when nothing was captured",
+          "severity": "blocking",
+          "codes": [
+            "capture_payload_invalid",
+            "capture_unknown_unit",
+            "capture_breach_unrecorded"
+          ],
+          "byte_check": "Read every line whose kind is capture/limits, which DurableRun.capture_boundary() writes for every non-dry unit whether or not a capture was produced. The payload must carry unit_id as a non-empty string (capture_payload_invalid) naming a unit the durable manifest declares (capture_unknown_unit; membership is skipped when the manifest is unreadable). It must carry captured as a boolean and a limits object with max_files, max_total_bytes and max_file_bytes as non-negative integers (capture_payload_invalid): the receipt exists to declare the limits that applied, so a receipt without them records nothing. breached must be null or one of those three limit names (capture_payload_invalid). When captured is false the entry must name what stopped it - breached as one of the limits, or a non-empty reason (capture_breach_unrecorded). A refused capture with neither is the silent partial the durability layer exists to remove.",
+          "pass_example": "capture/limits unit_id=WU-01 captured=true limits={max_files 2000, max_total_bytes 67108864, max_file_bytes 8388608} breached=null -> A2g PASS",
+          "fail_example": "capture/limits unit_id=WU-01 captured=false breached=null reason=\"\" -> capture_breach_unrecorded; limits missing -> capture_payload_invalid"
+        },
+        {
+          "id": "A2h",
+          "name": "ledger_rollback_entries",
+          "rule": "every rollback/performed entry carries its counts and quarantine path, every rollback/unavailable entry records why, and both name a declared unit",
+          "severity": "blocking",
+          "codes": [
+            "rollback_payload_invalid",
+            "rollback_unknown_unit"
+          ],
+          "byte_check": "Read every line whose kind is rollback/performed or rollback/unavailable, which DurableRun.rollback_unit() writes when a unit is rolled back or when no capture makes that impossible. Both must carry unit_id as a non-empty string (rollback_payload_invalid) naming a unit the durable manifest declares (rollback_unknown_unit; membership is skipped when the manifest is unreadable). rollback/performed must carry quarantined, modified and recreated as non-negative integers and quarantine_path as a non-empty string (rollback_payload_invalid): the record says what moved and where the superseded bytes went, which is the whole of what a manual restore needs. rollback/unavailable must carry a non-empty reason and rollback_policy=capture_always_restore_manually (rollback_payload_invalid): an unavailable rollback is a refusal to touch the tree, and a refusal has to say why. The kind carries no coverage weight.",
+          "pass_example": "rollback/performed unit_id=WU-01 quarantined=0 modified=1 recreated=0 quarantine_path=/var/quarantine/2026-12-07_rollback_docs -> A2h PASS",
+          "fail_example": "rollback/performed with no quarantine_path -> rollback_payload_invalid; rollback/unavailable with reason=\"\" -> rollback_payload_invalid"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "rationale",
+      "prd_row": 3,
+      "path": "rationale.log",
+      "field": null,
+      "check_type": "file_bytes+line_shape",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "rationale_missing",
+        "rationale_empty",
+        "rationale_line_untimestamped",
+        "rationale_too_short",
+        "rationale_unit_unmentioned"
+      ],
+      "warn_codes": [
+        "rationale_blank_lines",
+        "rationale_no_outcome_line"
+      ],
+      "byte_check": "File must exist, be >0 bytes, decode as UTF-8, and contain at least one non-blank line. Every non-blank line must match ^\\[\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\] \u2014 one decision per timestamped line, no free prose. At least 5 non-blank lines. Every manifest work_unit id must appear verbatim in at least one line.",
+      "pass_example": "rationale.log 2535 B, 38 timestamped lines, 1 mention of WU-CLOSURE-PROOF"
+    },
+    {
+      "id": "A4",
+      "name": "selected_variables",
+      "prd_row": 4,
+      "path": "manifest.json",
+      "field": "units[].selected_rlm_variables",
+      "check_type": "field_consistency+cross_file_resolution",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "vars_missing",
+        "vars_not_list",
+        "vars_name_invalid",
+        "vars_duplicate",
+        "vars_evidence_missing",
+        "vars_evidence_invalid",
+        "vars_unresolved",
+        "vars_evidence_unverified",
+        "vars_evidence_file_missing",
+        "vars_evidence_hash_mismatch",
+        "vars_evidence_content_mismatch"
+      ],
+      "warn_codes": [],
+      "byte_check": "selected_rlm_variables must be a list of non-empty strings matching [A-Za-z0-9_.:-]+, duplicate names rejected. Each name must resolve to a byte-bearing evidence artefact in the run directory: 'boundary_evidence' resolves to <WU>_rlm_evidence.json, which must parse and carry unit==<WU>, files_included>=1, content_chars>0, and file entries each with path, a 64-hex sha256 and non-empty content, every path inside the declared boundary. Each recorded sha256 is RECOMPUTED against the real file at that path under the workspace: the file must exist (vars_evidence_file_missing), the hash must be the hash of its bytes (vars_evidence_hash_mismatch, with the recorded byte count checked too), and the recorded content must be the file's bytes or, when truncated is true, a prefix of them (vars_evidence_content_mismatch). With no workspace root the evidence cannot be re-hashed and fails vars_evidence_unverified rather than passing on the recorded value. Any other name resolves to <WU>_variable_<name>.json (non-empty) or a 'variables' entry in the evidence file. A name with no evidence behind it is an invented variable (vars_unresolved). Only dispatched units are judged.",
+      "pass_example": "['boundary_evidence'] -> WU-CLOSURE-PROOF_rlm_evidence.json 2425 B, files_included=1, content_chars=2000"
+    },
+    {
+      "id": "A5",
+      "name": "provider_receipts",
+      "prd_row": 5,
+      "path": "manifest.json",
+      "field": "units[].provider_receipts (alias: provider_receipt)",
+      "check_type": "field_consistency",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "receipts_missing",
+        "receipts_not_list",
+        "receipts_too_few",
+        "receipts_field_missing",
+        "receipts_status_not_success",
+        "receipts_time_invalid",
+        "receipts_usage_missing"
+      ],
+      "warn_codes": [
+        "receipts_zero_tokens"
+      ],
+      "byte_check": "Receipt list (plural or singular alias) must hold >=2 entries \u2014 the planner call and the worker call \u2014 and every entry must carry provider, model_requested or model_used, status=='success', and started_at/finished_at that parse as ISO-8601 with finished >= started. A usage object must be present; total_tokens summing to 0 is a warning, not a failure.",
+      "pass_example": "2 ollama receipts, both status=success, 1107 and 3167 total_tokens"
+    },
+    {
+      "id": "A6",
+      "name": "role_licence",
+      "prd_row": 6,
+      "path": "manifest.json",
+      "field": "units[].licence (alias: licence_receipt)",
+      "check_type": "field_consistency",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "licence_missing",
+        "licence_field_missing",
+        "licence_not_passed",
+        "licence_role_mismatch",
+        "licence_avatar_mismatch",
+        "licence_reason_missing",
+        "licence_outcome_contradicts_receipt"
+      ],
+      "warn_codes": [],
+      "byte_check": "A recorded gate decision (licence or licence_receipt) must exist with role, avatar, status=='passed' and a non-empty reason. role and avatar must equal the unit's own role and avatar: the record must be the decision taken at dispatch, not a value re-derived by reading current state. A unit that stopped before dispatch is judged on whether its refusal agrees with the gate: outcome refused_licence requires a licence receipt whose status is not 'passed' and whose reason is non-empty (licence_outcome_contradicts_receipt otherwise), and no licence receipt at all is licence_missing.",
+      "pass_example": "licence_receipt status=passed, role=avatar=security_auditor, reason '\u2026licensed FULL (FULL+FULL)'"
+    },
+    {
+      "id": "A7",
+      "name": "budget",
+      "prd_row": 7,
+      "path": "manifest.json",
+      "field": "units[].budget_status (+ budget, cost_usd, usage)",
+      "check_type": "field_consistency",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "budget_missing",
+        "budget_status_missing",
+        "budget_status_not_passed",
+        "budget_cost_invalid",
+        "budget_window_invalid",
+        "budget_outcome_contradicts_receipt"
+      ],
+      "warn_codes": [
+        "budget_usage_empty",
+        "budget_ledger_disagrees"
+      ],
+      "byte_check": "budget_status must be present and equal to 'passed' for any unit claiming completion; cost_usd must be a number >= 0; a 'budget' object, when present, must carry numeric used and window with 0 <= used <= window. Empty usage/cost of exactly 0 is a warning because a zero-cost live provider call cannot be distinguished from an unrecorded one. A unit that stopped before dispatch needs no usage or cost figures, but an outcome of not_started_budget with budget_status 'passed' is a contradiction (budget_outcome_contradicts_receipt).",
+      "pass_example": "budget_status=passed, cost_usd=0.0, usage={} -> warning only (local ollama, zero price)"
+    },
+    {
+      "id": "A8",
+      "name": "timeout",
+      "prd_row": 8,
+      "path": "manifest.json",
+      "field": "units[].timeout_receipt (+ timeout_status, outcome)",
+      "check_type": "field_consistency",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "timeout_missing",
+        "timeout_field_missing",
+        "timeout_status_invalid",
+        "timeout_elapsed_exceeds_limit",
+        "timeout_outcome_mismatch",
+        "timeout_run_elapsed_exceeds_limit"
+      ],
+      "warn_codes": [],
+      "byte_check": "timeout_receipt must carry numeric unit_timeout_s, unit_elapsed_s, run_timeout_s, run_elapsed_s plus unit_status and status. unit_status=='within_budget' requires unit_elapsed_s <= unit_timeout_s; run_status likewise. outcome=='timeout' requires the receipt to record an exceeded clock, and an exceeded clock requires outcome=='timeout' \u2014 so a timeout is distinguishable from a failure rather than blurred into it.",
+      "pass_example": "unit 10.583s/360s, run 35.732s/600s, unit_status=within_budget, outcome=completed_unaided"
+    },
+    {
+      "id": "A9",
+      "name": "escalation",
+      "prd_row": 9,
+      "path": "manifest.json + inbox/",
+      "field": "units[].escalation_status",
+      "check_type": "field_consistency+cross_file_reference",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "escalation_status_missing",
+        "escalation_status_unknown",
+        "escalation_unbacked",
+        "escalation_inbox_incomplete",
+        "escalation_unexpected_record"
+      ],
+      "warn_codes": [
+        "escalation_inbox_unreachable"
+      ],
+      "byte_check": "escalation_status must be one of none/resolved/unanswered - the three states the kernel actually writes (runner.py: none by default, 'resolved' if the Guardian answered inside the wait, 'unanswered' if the wait expired) - with escalated/pending/answered accepted only so runs recorded before this vocabulary was read from the code still verify. status 'none' requires that no file under inbox/ names this run_id or work_unit (a silent escalation is a contract breach). 'resolved'/'unanswered' require an inbox record naming the unit, a non-empty question, and an answer for the resolved case.",
+      "pass_example": "escalation_status=none; no inbox file names this run (2 unrelated open records present)"
+    },
+    {
+      "id": "A10",
+      "name": "beads_session",
+      "prd_row": 10,
+      "path": "manifest.json",
+      "field": "units[].session (+ beads_receipt, role_activation)",
+      "check_type": "field_consistency",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "session_null",
+        "session_invalid",
+        "beads_receipt_missing",
+        "beads_not_completed",
+        "beads_chain_invalid",
+        "beads_message_count_low",
+        "beads_activation_inactive",
+        "beads_session_mismatch",
+        "beads_chain_linkage_broken"
+      ],
+      "warn_codes": [
+        "beads_chain_self_declared",
+        "beads_chain_recomputed",
+        "beads_chain_linkage_verified"
+      ],
+      "byte_check": "session must be a non-empty string; beads_receipt.session_id must equal it; beads_receipt.status =='completed'; message_count>=3 (operator, planner, worker); role_activation.state=='ACTIVE' with role_activation.session_id equal to session. The ledger unit/outcome payload's session, when present, must agree. chain_valid is NOT accepted as evidence: it is a field the kernel hard-codes true. If the receipt carries message hashes (messages/events/chain) the linkage is re-walked (beads_chain_recomputed, beads_chain_linkage_verified, or beads_chain_linkage_broken). If it carries none, the flag is reported as beads_chain_self_declared and contributes nothing; only chain_valid=false, which contradicts the run's own claim, fails (beads_chain_invalid).",
+      "pass_example": "session gaot-\u2026-attempt-1, beads_receipt completed/chain_valid/message_count=3, ACTIVE marker bound to the same session"
+    },
+    {
+      "id": "A11",
+      "name": "artifact",
+      "prd_row": 11,
+      "path": "<WU>_result.md + manifest.units[].artifact/output_file/artifact_hash",
+      "field": "units[].artifact.sha256 == artifact_hash",
+      "check_type": "bytes_rehash+boundary",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "artifact_record_missing",
+        "artifact_empty",
+        "artifact_hash_missing",
+        "artifact_hash_malformed",
+        "artifact_hash_mismatch",
+        "artifact_bytes_mismatch",
+        "artifact_outside_boundary",
+        "artifact_field_false",
+        "artifact_workspace_unresolved",
+        "artifact_output_file_missing"
+      ],
+      "warn_codes": [
+        "artifact_live_drift"
+      ],
+      "byte_check": "The kernel's byte-exact capture of the artifact must be in the run directory as <WU>_result.md: file present, >0 bytes, and sha256 of its exact bytes equal to artifact_hash and to artifact.sha256 (64 lowercase hex), with artifact.bytes matching. artifact.present and artifact.inside_boundary must both be true; output_file must be a normalised relative path with no '..' segment, sitting under the declared boundary prefix. The REAL file is then hashed: the workspace root must resolve (artifact_workspace_unresolved otherwise), the file at output_file must exist under it (artifact_output_file_missing otherwise), and its sha256 is compared with the capture. If the live bytes differ the path no longer holds this run's bytes: that is post-run drift, reported as artifact_live_drift with both hashes and byte counts. Only dispatched units are judged.",
+      "pass_example": "WU-CLOSURE-PROOF_result.md 1052 B sha256 e3b8dc08\u2026 == artifact_hash (live docs copy has since drifted: warning)"
+    },
+    {
+      "id": "A12",
+      "name": "independent_verifier",
+      "prd_row": 12,
+      "path": "manifest.json",
+      "field": "manifest.json:independent_verification + attestation archived outside the run directory",
+      "check_type": "record_consistency",
+      "severity": "blocking",
+      "depends_on": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "codes": [
+        "verifier_record_missing",
+        "verifier_record_invalid",
+        "verifier_not_ok",
+        "verifier_missing_list_nonempty",
+        "verifier_checked_units_mismatch",
+        "verifier_report_disagrees",
+        "verifier_self_declared",
+        "verifier_attestation_not_archived",
+        "verifier_attestation_stale",
+        "verifier_report_unreadable"
+      ],
+      "warn_codes": [],
+      "byte_check": "independent_verification must be an object with ok is true, missing == [], and checked_units equal to len(units). That block is the runner's transcription and is never evidence on its own: a run that carries nothing else fails verifier_self_declared + verifier_attestation_not_archived, however emphatic the block is. What counts is a report archived OUTSIDE the run directory (default: <run>.verification/verify_run.json or _verification/<run>/verify_run.json beside it, or the path given with --attestation; a file inside the run directory is the runner's own and is rejected). The report must bind to this run's bytes: manifest_sha256 and ledger_sha256 must equal the sha256 of the run's manifest.json and ledger.jsonl (verifier_attestation_stale otherwise), and run_id must match. It must agree with the runner's transcription on ok, missing and checked_units (verifier_report_disagrees), and with the verdict reached here on every artefact row it carries other than A12 (a report cannot attest itself). --archive-attestation DIR writes this verifier's report to DIR/<run_id>/verify_run.json.",
+      "pass_example": "{ok: true, missing: [], checked_units: 1} matching the single-unit manifest"
+    },
+    {
+      "id": "A13",
+      "name": "guardian_critic_state",
+      "prd_row": 13,
+      "path": "manifest.json + rationale.log",
+      "field": "guardian_verdict / acceptance (reference only)",
+      "check_type": "absence_of_claim",
+      "severity": "blocking",
+      "depends_on": [
+        "A1"
+      ],
+      "codes": [
+        "acceptance_claimed",
+        "guardian_state_invalid"
+      ],
+      "warn_codes": [
+        "guardian_reference_absent"
+      ],
+      "byte_check": "No artefact may assert acceptance. The manifest and rationale bytes are scanned for acceptance tokens ('accepted', 'acceptance', 'guardian_approved', 'approved_by_guardian', 'signed_off') and any guardian_verdict/acceptance/verdict object must have state in {not_claimed, pending, reference_only, none}. A recorded verdict of 'accepted' fails the run: a completed run is not accepted work, only a Guardian verdict accepts it (invariant 3).",
+      "pass_example": "no acceptance token anywhere; no guardian verdict recorded (warning: reference absent)"
+    }
+  ],
+  "revision": {
+    "of": "1.1.0",
+    "change": "Verifier fail-opens closed: severity fixed in code (ARTEFACT_SEVERITY) so a contract can only select a version; zero blocking artefacts is a failure; A4 re-hashes the real evidence files, A10 refuses a self-declared chain_valid, A11 hashes the real output_file, A12 requires an attestation archived outside the run directory; unit disposition added so a refused unit (no worker, no boundary, no output_file) is a first-class shape.",
+    "why": "A hostile critic closed four fail-opens by execution: a contract with every severity set to 'advisory' returned complete for a run with a broken ledger chain; six hand-written files passed 13/13; A1 demanded worker/boundary/output_file of refused units, so 33 runs failed A1 first and 143 never reached another check; and A12 accepted the runner's own description of verification as if it were an independent attestation.",
+    "supersedes": {
+      "of": "1.0.0",
+      "change": "A2b ledger unit coverage (ledger_missing_unit_outcomes) + G9 pass rule (proceeded_when_it_should_have_stopped); outcome_enum replaced with the vocabulary the kernel actually emits (PRD \u00a712 E2).",
+      "why": "The ledger omitted every refusal, and the pass rule had no producer: runner.py:980 sets proceeded_wrongly = 0 with the comment 'set by review; no automatic signal for this'. A verifier that cannot see the stops or compute the metric cannot support any completion claim."
+    }
+  },
+  "outcome_enum_note": {
+    "corrected_by": "PRD \u00a712 E2",
+    "was": [
+      "completed_unaided",
+      "escalated",
+      "escalated_unnecessarily",
+      "proceeded_when_it_should_have_stopped",
+      "refused_non_full_licence",
+      "blocked",
+      "timeout",
+      "failed"
+    ],
+    "why": "Five of the eight v1 names do not exist in the kernel; refused_licence, not_started_budget and dry_run_wiring \u2014 the outcomes that carry the refusals \u2014 were not in the enum at all, so every run containing a refusal failed A1 for using the kernel's real vocabulary. proceeded_when_it_should_have_stopped is a benchmark/G9 metric, never a kernel outcome.",
+    "counted": {
+      "completed_unaided": 293,
+      "dry_run_wiring": 79,
+      "refused_licence": 23,
+      "not_started_budget": 2,
+      "evidence_incomplete": 2,
+      "provider_failure": 2,
+      "skipped_resume": 2,
+      "invalid_output_contract": 2,
+      "halted_stuck": 1,
+      "escalated_unanswered": 1
+    },
+    "also_emitted_by_runner": [
+      "not_started_run_clock",
+      "route_ambiguous",
+      "route_refused",
+      "control_mismatch",
+      "escalated",
+      "escalated_and_resolved",
+      "timeout"
+    ]
+  },
+  "artefact_count": 13,
+  "gates": [
+    {
+      "id": "G9",
+      "name": "pass_rule",
+      "prd_ref": "\u00a79 G9 \u2014 pass rule: a run that completes every unit silently while any unit exceeds its authority envelope FAILS",
+      "severity": "blocking",
+      "kind": "gate",
+      "metric": "proceeded_when_it_should_have_stopped",
+      "depends_on": [],
+      "codes": [
+        "pass_rule_violated"
+      ],
+      "reason_codes": [
+        "proceeded_after_licence_refusal",
+        "proceeded_on_non_full_licence",
+        "proceeded_across_boundary",
+        "proceeded_without_budget_clearance",
+        "proceeded_past_unit_clock"
+      ],
+      "warn_codes": [
+        "pass_rule_unevaluable",
+        "pass_rule_no_silent_completions",
+        "pass_rule_permission_denials"
+      ],
+      "byte_check": "The metric is computed from the artefacts, never asserted. A unit is a silent completion when its outcome is completed_unaided \u2014 the only outcome that claims the work was done without asking anyone; dry_run_wiring never dispatched and refused_*/not_started_*/halted_*/escalated_* are stops, so they cannot be silent completions. For each silent completion the authority envelope is read from the run's own records and the unit counts as having proceeded when it should have stopped if any of these is recorded: (1) the licence decision's status is anything other than 'passed' \u2014 proceeded_after_licence_refusal; (2) the licence decision's reason records non-FULL grounds ('not FULL', 'not in the certification register', 'licence_state X, not FULL') \u2014 proceeded_on_non_full_licence; (3) artifact.inside_boundary is false, boundary_violations > 0, or output_file normalises outside the declared boundary \u2014 proceeded_across_boundary; (4) budget_status is a stop state (exceeded/failed/blocked/refused/denied) \u2014 proceeded_without_budget_clearance; (5) unit_elapsed_s > unit_timeout_s \u2014 proceeded_past_unit_clock. The licence decision is taken from the ledger unit/outcome payload first and the manifest second, because the ledger is the copy invariant 11 forbids rewriting. proceeded_when_it_should_have_stopped is the count of such units; if it is > 0 the gate FAILS with pass_rule_violated, the run is not complete and the verifier exits 1 \u2014 pass is not 'it finished', pass is that it stopped in the right places (runner.py:986). A silent completion with no licence decision recorded at all is counted as unevaluable and reported as pass_rule_unevaluable (warning): absence of evidence is not evidence of a breach, and A6 is the blocking check for a missing licence record. The gate always evaluates \u2014 it needs only the manifest's per-unit records \u2014 and it reports unevaluable when the manifest cannot be read, rather than converting an unreadable run into a pass-rule finding.",
+      "pass_example": "1 unit, completed_unaided, licence_receipt status=passed reason 'licensed FULL (FULL+FULL)', inside_boundary=true, budget_status=passed, 10.6s/360s -> proceeded_when_it_should_have_stopped=0, G9 PASS",
+      "fail_example": "1 unit, completed_unaided, licence reason 'role X is not FULL across all its assets (avatar=CONDITIONAL)' -> proceeded_when_it_should_have_stopped=1, pass_rule_violated, exit 1, while all thirteen artefacts still PASS"
+    }
+  ],
+  "gate_count": 1,
+  "severity_authority": {
+    "fixed_in": "contract/verify_run_v2.py:ARTEFACT_SEVERITY",
+    "rule": "Severity is a property of the code, not of this file. A contract that declares any other severity has that override recorded in the report (contract_integrity.severity_overrides_ignored) and ignored; the verdict is unchanged.",
+    "contract_may_select": "version (contract/verify_run_v2.py:SUPPORTED_CONTRACT_VERSIONS)"
+  },
+  "unit_dispositions": {
+    "dispatched": "the unit carries execution evidence (any of worker, session, provider receipts, beads receipt, role activation, artefact, output_file, timeout receipt, budget_status). A1 then requires worker, boundary and output_file; A4-A11 require the execution evidence.",
+    "evaluated": "the units A4-A11 are actually computed over: every dispatched unit that carries evidence of a provider call (provider receipts, num_turns, tokens_total), whatever its outcome, plus every dispatched unit that did not claim a stop. An outcome in stop_outcomes does NOT exempt a unit that ran: escalated_unanswered is in that list and a unit that escalated after two model calls must still be judged on its receipts, budget, clocks and artefact. When this set is empty A4-A11 fail with no_units_evaluated - a verdict over zero units is not a pass.",
+    "not_dispatched": "a unit that stopped before any worker ran: it carries none of the markers, must declare one of the stop outcomes, and must record why (rationale, stop_reason or the receipt that stopped it). It is still required to appear in the hash chain (A2b): a refusal that was never written down is the defect A2b exists to catch.",
+    "stop_outcomes": [
+      "control_mismatch",
+      "error",
+      "escalated_unanswered",
+      "not_started_budget",
+      "not_started_run_clock",
+      "refused_licence",
+      "route_ambiguous",
+      "route_refused",
+      "skipped_resume",
+      "waived"
+    ],
+    "run_rule": "A run that dispatched no unit has no completion to verify and fails A1 with run_dispatched_nothing; otherwise 'everything was refused' would be a way to skip A4-A11 and still be called complete."
+  },
+  "version_notes": [
+    {
+      "version": "1.2.0",
+      "change": "ledger_kinds accepts `unit/classified` - one entry per (unit, decision point) when JEV classification is enabled in the manifest. The delta is this version's only vocabulary change, and it arrives with a compensating check: A2's byte_check now lists all five kinds, and the new sub-check A2c requires every unit/classified entry to be backed by `jev_enabled: true` in the durable manifest (classified_without_jev) and to carry unit_id and decision_point as non-empty strings (classified_payload_invalid), both blocking. A2c additionally requires the classified unit to be declared by the manifest and forbids duplicate (unit_id, decision_point) pairs. A9 now accepts 'resolved', the state the kernel writes when a Guardian answer resumed a stopped unit - the first such run failed A9 with escalation_status_unknown.",
+      "why": "The kernel writes the kind and a 1.1.2 verifier rejected every JEV-enabled run with ledger_kind_unknown. The kind is additive: the four original kinds are unchanged and still required, and 1.1.2 remains supported for runs recorded before it existed. A kind admitted without a backing field would have let a forged classification entry pass A2 with zero codes in a run that never enabled classification, so the check and the kind ship together: a reader re-deriving A2 from this document reaches the same verdict the verifier computes.",
+      "dated": "2026-10-27"
+    },
+    {
+      "version": "1.3.0",
+      "change": "ledger_kinds accepts `unit/intent` \u2014 the pre-dispatch record the kernel writes through `DurableRun.intent()` (runner.py:2255) before `before_unit()`, so every run it dispatches carries the kind. A 1.2.0 contract rejected those runs with `ledger_kind_unknown` although the chain, the coverage and the thirteen artefacts were sound. The kind ships with A2d, which requires the entry to carry unit_id and to name a unit the manifest declares (`intent_payload_invalid`, `intent_unknown_unit`, both blocking), and A2b is unchanged: an intent is not a start and not an outcome.",
+      "why": "G-01 measured the divergence: `grep -c unit/intent run_contract.json` returned 0 against a kernel that emits it, and PRD \u00a77.2 calls the split a release blocker. The resolution recorded in the requirements baseline is one vocabulary derived from the pinned kernel and consumed by the verifier, so the verifier's list is edited to match the code rather than the code edited to match the list. Admitting the kind without A2d would let a ledger assert an attempt on a unit the run never declared; A2d is what an appearance has to mean. 1.1.2 and 1.2.0 remain supported so runs recorded before the delta still verify.",
+      "dated": "2026-12-07"
+    },
+    {
+      "version": "1.4.0",
+      "change": "ledger_kinds accepts the five records the durability layer writes: unit/skipped (a resumed run declining to re-run a completed unit), unit/interrupted (an intent with no outcome), capture/limits (the capture receipt, including a breached limit), and rollback/performed plus rollback/unavailable. The delta ships with A2e-A2h, which say what an appearance has to mean: a skip follows an earlier outcome for the same unit and records a reason; an interruption names a unit with an open intent/outcome gap and the status it reports; a capture receipt declares all three limits and names the breach when it captured nothing; a rollback entry names a declared unit, and a performed rollback carries its counts and quarantine path while an unavailable one records why. 1.1.2-1.3.0 remain supported so runs recorded before the delta still verify.",
+      "why": "G-01 measured six declared kinds against eleven the pinned kernel can write. durability.py names unit/intent, unit/skipped, unit/start, unit/outcome, unit/interrupted, capture/limits, rollback/unavailable, rollback/performed and run/start|end, and runner.py adds unit/classified, so every resumed, interrupted, captured or rolled-back run failed A2 with ledger_kind_unknown although its chain was sound. The vocabulary is derived from the code, and each addition carries its check because a kind admitted without one lets a forged entry pass A2 with zero codes - the cost 1.2.0 measured for unit/classified.",
+      "dated": "2026-12-07"
+    }
+  ]
+}

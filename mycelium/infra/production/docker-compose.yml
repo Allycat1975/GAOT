@@ -1,0 +1,22 @@
+services:
+  mycelium-api:
+    build:
+      context: ../..
+      dockerfile: apps/mycelium-api/Dockerfile
+    env_file:
+      - .env.production
+    environment:
+      MYCELIUM_API_HOST: 0.0.0.0
+      MYCELIUM_API_PORT: 3200
+      SUPABASE_JWKS_URL: ${SUPABASE_JWKS_URL:-https://edlzrketqepqvnjhrbrm.supabase.co/auth/v1/.well-known/jwks.json}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-deepseek-v4-flash:cloud}
+    ports:
+      - "${MYCELIUM_API_PUBLIC_PORT:-3200}:3200"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3200/v1/health',{headers:{authorization:'Bearer '+process.env.MYCELIUM_API_TOKEN}}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s

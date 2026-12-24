@@ -1,0 +1,5 @@
+# Byte-exact repository. KERNEL_PINS.json pins the kernel by sha256, so git must
+# never rewrite line endings on checkin or checkout: a CRLF-normalised checkout would
+# produce files whose hashes differ from the pins and the gate would fail on a file
+# nobody edited. `-text` disables all end-of-line conversion for every path.
+* -text
