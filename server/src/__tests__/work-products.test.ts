@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it, vi } from "vitest";
 import {
   enrichWorkProductMetadataWithDiff,
@@ -190,4 +192,35 @@ describe("workProductService", () => {
     expect(txUpdate).toHaveBeenCalledTimes(2);
     expect(result?.reviewState).toBe("ready_for_review");
   });
+});
+
+describe("SW-1 bound work-product projection guard", () => {
+  // The PATCH and DELETE handlers live in the monolithic issues router; a source
+  // assertion proves the guard is mounted in both handlers and ordered before the
+  // service call. The runtime refusal for issue routes is covered by the same
+  // isMyceliumBoundIssue middleware.
+  const source = readFileSync(
+    fileURLToPath(new URL("../routes/issues.ts", import.meta.url)),
+    "utf8",
+  );
+
+  for (const [method, serviceCall] of [
+    [/router\.patch\(\s*"\/work-products\/:id"/, "workProductsSvc.update"],
+    [/router\.delete\("\/work-products\/:id"/, "workProductsSvc.remove"],
+  ] as const) {
+    it(`refuses a bound projection in ${serviceCall.split(".")[1]} before the service call`, () => {
+      const match = method.exec(source);
+      expect(match, `${String(method)} handler must exist`).not.toBeNull();
+      const start = match!.index;
+      const rest = source.slice(start + match![0].length);
+      const nextRouter = /\r?\n  router\./.exec(rest);
+      const handler = source.slice(start, nextRouter ? start + match![0].length + nextRouter.index : undefined);
+      const guard = handler.indexOf("isMyceliumBoundIssue(existing.issueId)");
+      const call = handler.indexOf(serviceCall);
+      expect(guard, "bound-projection guard must be present").toBeGreaterThanOrEqual(0);
+      expect(call, "service call must be present").toBeGreaterThan(guard);
+      expect(handler.slice(guard, call)).toContain("mycelium_projection_target_locked");
+      expect(handler.slice(guard, call)).toContain("return;");
+    });
+  }
 });

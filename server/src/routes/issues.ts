@@ -11006,6 +11006,15 @@ export function issueRoutes(
         "Work product not found",
       );
       if (!existing) return;
+      // SW-1: a work product whose parent issue is a Mycelium-bound projection is a
+      // presentation target only; refusal happens before body parsing or any write.
+      if (await isMyceliumBoundIssue(existing.issueId)) {
+        res.status(409).json({
+          error: "mycelium_projection_target_locked",
+          reason: "Mycelium is the sole writer for this bound WorkUnit",
+        });
+        return;
+      }
       const issue = await svc.getById(existing.issueId);
       if (!issue) {
         res.status(404).json({ error: "Issue not found" });
@@ -11101,6 +11110,14 @@ export function issueRoutes(
       "Work product not found",
     );
     if (!existing) return;
+    // SW-1: refuse delete of a work product attached to a Mycelium-bound projection.
+    if (await isMyceliumBoundIssue(existing.issueId)) {
+      res.status(409).json({
+        error: "mycelium_projection_target_locked",
+        reason: "Mycelium is the sole writer for this bound WorkUnit",
+      });
+      return;
+    }
     const issue = await svc.getById(existing.issueId);
     if (!issue) {
       res.status(404).json({ error: "Issue not found" });

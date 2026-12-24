@@ -22,3 +22,4 @@ dist/
 *.tsbuildinfo
 .paperclip/
 _warehouse/tools/jev/bakeoff/data/
+tests/*/test-results/
